@@ -8,9 +8,7 @@
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "db:setup": "node --env-file=.env scripts/migrate-from-mongo.mjs --schema-only",
-    "db:migrate": "node --env-file=.env scripts/migrate-from-mongo.mjs",
-    "db:import-live": "node --env-file=.env scripts/migrate-from-mongo.mjs --from-live",
+    "db:setup": "node --env-file=.env scripts/setup-db.mjs",
     "db:admin": "node --env-file=.env scripts/create-admin.mjs"
   },
   "dependencies": {
@@ -18,7 +16,6 @@
     "bcryptjs": "^2.4.3",
     "cloudinary": "^2.5.1",
     "jsonwebtoken": "^9.0.2",
-    "mongoose": "^8.8.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "react-router-dom": "^7.13.0"

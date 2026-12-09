@@ -17,7 +17,8 @@ No separate server to run in production.
 | `api/health.js` | Uptime ping (`{ ok: true }`) |
 | `api/_lib/` | Shared Turso client, JWT verify, login rate limiting |
 | `scripts/schema.sql` | Tables: `products`, `categories`, `users` |
-| `scripts/migrate-from-mongo.mjs` | One-time MongoDB → Turso import (slugs + admin passwords preserved) |
+| `scripts/setup-db.mjs` | Applies the schema to Turso |
+| `scripts/create-admin.mjs` | Creates/resets the single admin user |
 
 Production behaviour is configured entirely by environment variables in the
 Vercel project dashboard (Settings → Environment Variables):
@@ -25,13 +26,11 @@ Vercel project dashboard (Settings → Environment Variables):
 - `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN`, `JWT_SECRET`, `JWT_REFRESH_SECRET`
 - `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`
 
-Database setup / one-time migration from the old MongoDB database:
+Database setup (`.env` needs `TURSO_DATABASE_URL` + `TURSO_AUTH_TOKEN`):
 
 ```bash
-# .env needs TURSO_DATABASE_URL, TURSO_AUTH_TOKEN (Turso dashboard -> Create Token)
-# and MONGODB_URI (Atlas connection string, import only)
-npm run db:setup    # create tables only
-npm run db:migrate  # create tables + import products/categories/users
+npm run db:setup   # create tables
+npm run db:admin   # create the admin user (needs ADMIN_EMAIL / ADMIN_PASSWORD in .env)
 ```
 
 ## Local development

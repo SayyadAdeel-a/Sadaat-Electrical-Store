@@ -1,5 +1,5 @@
 -- Sadaat Electrical Store — Turso (libSQL/SQLite) schema
--- Applied by scripts/migrate-from-mongo.mjs (also safe to run standalone).
+-- Applied by scripts/setup-db.mjs (safe to run anytime).
 
 CREATE TABLE IF NOT EXISTS products (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
