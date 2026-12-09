@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
-export default function Navigation({ cartCount, favCount, categories }) {
+export default function Navigation({ cartCount, favCount }) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
   const navigate = useNavigate();
@@ -18,9 +18,9 @@ export default function Navigation({ cartCount, favCount, categories }) {
     <header className="sticky top-0 z-50">
       {/* Top Trust Bar - eXtra Style */}
       <div className="hidden md:block" style={{backgroundColor: '#003D6B', borderBottom: '1px solid rgba(255,255,255,0.1)'}}>
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-6 lg:px-6">
           <div className="flex items-center justify-between h-9 text-[10px] tracking-wider" style={{color: 'rgba(255,255,255,0.8)'}}>
-            <div className="flex items-center gap-6">
+            <div className="flex items-center gap-5">
               <a href="tel:+923429619908" className="flex items-center gap-1.5 hover:text-white transition-colors">
                 <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
@@ -35,7 +35,7 @@ export default function Navigation({ cartCount, favCount, categories }) {
                 sayyadzada@hotmail.com
               </span>
             </div>
-            <div className="flex items-center gap-6">
+            <div className="flex items-center gap-5">
               <Link to="/about" className="hover:text-white transition-colors uppercase">About Us</Link>
               <Link to="/contact" className="hover:text-white transition-colors uppercase">Contact</Link>
               <span className="flex items-center gap-1.5">
@@ -52,8 +52,8 @@ export default function Navigation({ cartCount, favCount, categories }) {
 
       {/* Main Navigation - Tamkeen/Jarir Style */}
       <nav style={{backgroundColor: '#ffffff', boxShadow: '0 2px 10px rgba(0,0,0,0.08)'}}>
-        <div className="max-w-7xl mx-auto px-4 lg:px-8">
-          <div className="flex items-center justify-between h-16 lg:h-20 gap-4">
+        <div className="max-w-7xl mx-auto px-4 lg:px-6">
+          <div className="flex items-center justify-between h-12 lg:h-14 gap-2 sm:gap-4">
             
             {/* Mobile menu button */}
             <button
@@ -72,7 +72,7 @@ export default function Navigation({ cartCount, favCount, categories }) {
 
             {/* Logo */}
             <Link to="/" className="shrink-0">
-              <img src="/sadaat_header_logo_transparent.png" alt="Sadaat Electrical Store" className="h-12 lg:h-14 w-auto" />
+              <img src="/sadaat_header_logo_transparent.png" alt="Sadaat Electrical Store" className="h-8 sm:h-9 lg:h-10 w-auto" />
             </Link>
 
             {/* Search Bar - eXtra/Tamkeen Style */}
@@ -105,11 +105,11 @@ export default function Navigation({ cartCount, favCount, categories }) {
             </div>
 
             {/* Right Actions */}
-            <div className="flex items-center gap-2 lg:gap-4">
+            <div className="flex items-center gap-0.5 sm:gap-2 lg:gap-4">
               {/* Mobile Search */}
               <button 
                 onClick={() => navigate('/products')}
-                className="md:hidden p-3 rounded-full hover:bg-gray-100 transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center"
+                className="md:hidden p-2.5 sm:p-3 rounded-full hover:bg-gray-100 transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center"
                 style={{color: '#0066B3'}}
               >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -118,24 +118,24 @@ export default function Navigation({ cartCount, favCount, categories }) {
               </button>
 
               {/* Wishlist */}
-              <Link to="/favorites" className="relative p-3 rounded-full hover:bg-gray-100 transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center" style={{color: '#0066B3'}}>
+              <Link to="/favorites" className="relative p-2.5 sm:p-3 rounded-full hover:bg-gray-100 transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center" style={{color: '#0066B3'}}>
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
                 </svg>
                 {favCount > 0 && (
-                  <span className="absolute -top-0.5 -right-0.5 text-[9px] rounded-full w-4 h-4 flex items-center justify-center font-bold" style={{backgroundColor: '#0066B3', color: '#ffffff'}}>
+                  <span className="absolute -top-0.5 -right-0.5 text-[9px] rounded-full w-4 h-4 flex items-center justify-center font-semibold" style={{backgroundColor: '#0066B3', color: '#ffffff'}}>
                     {favCount}
                   </span>
                 )}
               </Link>
 
               {/* Cart */}
-              <Link to="/cart" className="relative p-3 rounded-full hover:bg-gray-100 transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center" style={{color: '#0066B3'}}>
+              <Link to="/cart" className="relative p-2.5 sm:p-3 rounded-full hover:bg-gray-100 transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center" style={{color: '#0066B3'}}>
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
                 </svg>
                 {cartCount > 0 && (
-                  <span className="absolute -top-0.5 -right-0.5 text-[9px] rounded-full w-4 h-4 flex items-center justify-center font-bold" style={{backgroundColor: '#0066B3', color: '#ffffff'}}>
+                  <span className="absolute -top-0.5 -right-0.5 text-[9px] rounded-full w-4 h-4 flex items-center justify-center font-semibold" style={{backgroundColor: '#0066B3', color: '#ffffff'}}>
                     {cartCount}
                   </span>
                 )}
@@ -148,8 +148,8 @@ export default function Navigation({ cartCount, favCount, categories }) {
 
       {/* Desktop Category Nav */}
       <div className="hidden lg:block sticky top-0 z-40 bg-white" style={{borderBottom: '1px solid #e5e7eb'}}>
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="flex items-center gap-8 h-12 overflow-x-auto no-scrollbar">
+        <div className="max-w-7xl mx-auto px-6 lg:px-6">
+          <div className="flex items-center gap-6 h-12 overflow-x-auto no-scrollbar">
             {[
               { name: 'All Products', path: '/products' },
               { name: 'Lighting', path: '/products?category=lighting' },
@@ -174,10 +174,10 @@ export default function Navigation({ cartCount, favCount, categories }) {
 
       {/* Desktop Promo Bar */}
       <div className="hidden lg:block" style={{backgroundColor: '#003D6B', borderBottom: '1px solid rgba(255,255,255,0.1)'}}>
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-6 lg:px-6">
           <div className="flex items-center justify-center h-9 overflow-hidden">
             <div className="marquee-scroll whitespace-nowrap flex items-center">
-              <span className="inline-flex items-center gap-6 mx-8 text-[11px] font-medium tracking-wider" style={{color: 'rgba(255,255,255,0.9)'}}>
+              <span className="inline-flex items-center gap-5 mx-8 text-[11px] font-medium tracking-wider" style={{color: 'rgba(255,255,255,0.9)'}}>
                 <span className="flex items-center gap-1.5">
                   <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" /></svg>
                   100% Genuine Products
@@ -199,7 +199,7 @@ export default function Navigation({ cartCount, favCount, categories }) {
                 </span>
                 <span className="w-1 h-1 rounded-full" style={{backgroundColor: 'rgba(255,255,255,0.4)'}} />
               </span>
-              <span className="inline-flex items-center gap-6 mx-8 text-[11px] font-medium tracking-wider" style={{color: 'rgba(255,255,255,0.9)'}}>
+              <span className="inline-flex items-center gap-5 mx-8 text-[11px] font-medium tracking-wider" style={{color: 'rgba(255,255,255,0.9)'}}>
                 <span className="flex items-center gap-1.5">
                   <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" /></svg>
                   100% Genuine Products
@@ -228,7 +228,7 @@ export default function Navigation({ cartCount, favCount, categories }) {
 
       {/* Mobile Menu */}
       <div
-        className={`lg:hidden fixed inset-x-0 top-16 bottom-0 overflow-hidden transition-all duration-300 bg-white z-50 ${
+        className={`lg:hidden fixed inset-x-0 top-12 bottom-0 overflow-hidden transition-all duration-300 bg-white z-50 ${
           isMobileMenuOpen ? "opacity-100 visible" : "opacity-0 invisible"
         }`}
       >
@@ -244,7 +244,16 @@ export default function Navigation({ cartCount, favCount, categories }) {
                 onKeyDown={handleSearch}
                 className="flex-1 px-4 py-3 text-sm focus:outline-none"
               />
-              <button className="px-4 py-3" style={{backgroundColor: '#0066B3', color: '#ffffff'}}>
+              <button
+                onClick={() => {
+                  if (searchTerm.trim()) {
+                    navigate(`/products?search=${encodeURIComponent(searchTerm.trim())}`);
+                    setSearchTerm("");
+                    setIsMobileMenuOpen(false);
+                  }
+                }}
+                className="px-4 py-3" style={{backgroundColor: '#0066B3', color: '#ffffff'}}
+              >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                 </svg>

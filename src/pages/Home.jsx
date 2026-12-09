@@ -1,11 +1,7 @@
 import { useNavigate } from "react-router-dom";
-import { useEffect, useState, useMemo } from "react";
+import { useEffect, useState } from "react";
 
-export default function Home({ products, categories, handleAddToCart, productStats = {}, toggleFavorite, favorites }) {
-  const navigate = useNavigate();
-  const [currentSlide, setCurrentSlide] = useState(0);
-
-  const heroSlides = [
+const heroSlides = [
     {
       title: "Quality Electrical Products",
       subtitle: "Trusted brands for your home and business",
@@ -30,7 +26,11 @@ export default function Home({ products, categories, handleAddToCart, productSta
       cta: "Discover More",
       image: "/images/switches_bedroom_split_screen.webp"
     }
-  ];
+];
+
+export default function Home({ products, handleAddToCart, toggleFavorite, favorites }) {
+  const navigate = useNavigate();
+  const [currentSlide, setCurrentSlide] = useState(0);
 
   // Auto-rotate hero slides
   useEffect(() => {
@@ -47,20 +47,11 @@ export default function Home({ products, categories, handleAddToCart, productSta
     { icon: "M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z", title: "Expert Support", desc: "Call: +92 342 9619908" },
   ];
 
-  const categoryIcons = {
-    lighting: "M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z",
-    switches: "M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4",
-    wiring: "M13 10V3L4 14h7v7l9-11h-7z",
-    fans: "M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15",
-    appliances: "M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4",
-    accessories: "M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"
-  };
-
   return (
     <div className="min-h-screen" style={{backgroundColor: '#fafafa'}}>
       {/* Hero Carousel */}
       <section className="relative" style={{backgroundColor: '#0A0A0A'}}>
-        <div className="relative overflow-hidden" style={{height: 'clamp(300px, 50vw, 550px)'}}>
+        <div className="relative overflow-hidden" style={{height: 'clamp(220px, 36vw, 380px)'}}>
           {/* Slides */}
           <div 
             className="flex transition-transform duration-700 ease-in-out h-full"
@@ -117,9 +108,9 @@ export default function Home({ products, categories, handleAddToCart, productSta
 
       {/* Text Content Below Hero */}
       <div className="w-full" style={{backgroundColor: '#ffffff'}}>
-        <div className="max-w-7xl mx-auto px-4 lg:px-8 pt-12 lg:pt-16 pb-8 lg:pb-10">
+        <div className="max-w-7xl mx-auto px-4 lg:px-6 pt-12 lg:pt-16 pb-8 lg:pb-10">
           <div className="text-center max-w-3xl mx-auto">
-            <span className="inline-block px-5 py-2 text-[10px] font-bold tracking-[0.2em] uppercase rounded-full mb-6" style={{backgroundColor: 'rgba(0,102,179,0.08)', color: '#0066B3'}}>
+            <span className="inline-block px-5 py-2 text-[10px] font-semibold tracking-[0.12em] uppercase rounded-full mb-6" style={{backgroundColor: 'rgba(0,102,179,0.08)', color: '#0066B3'}}>
               Sadaat Electrical Store
             </span>
           </div>
@@ -129,30 +120,30 @@ export default function Home({ products, categories, handleAddToCart, productSta
         <div className="overflow-hidden py-6" style={{backgroundColor: '#f8fafc'}}>
           <div className="marquee-scroll flex">
             {[...heroSlides, ...heroSlides, ...heroSlides, ...heroSlides, ...heroSlides, ...heroSlides].map((slide, i) => (
-              <div key={i} className="shrink-0 px-10 lg:px-14 text-center">
-                <div className="text-xl lg:text-3xl font-bold whitespace-nowrap" style={{color: '#0A0A0A'}}>{slide.title}</div>
-                <div className="text-xs lg:text-sm whitespace-nowrap mt-2" style={{color: '#6b7280'}}>{slide.subtitle}</div>
+              <div key={i} className="shrink-0 px-4 sm:px-6 lg:px-14 text-center">
+                <div className="text-base sm:text-xl lg:text-2xl font-semibold whitespace-nowrap" style={{color: '#0A0A0A'}}>{slide.title}</div>
+                <div className="text-[11px] sm:text-xs lg:text-sm whitespace-nowrap mt-2" style={{color: '#6b7280'}}>{slide.subtitle}</div>
                 <div className="w-8 h-px mx-auto my-4" style={{backgroundColor: '#d1d5db'}} />
-                <div className="text-xl lg:text-3xl font-bold whitespace-nowrap" style={{color: '#0A0A0A', fontFamily: 'serif'}}>{slide.titleUrdu}</div>
+                <div className="text-base sm:text-xl lg:text-2xl font-semibold whitespace-nowrap" style={{color: '#0A0A0A', fontFamily: 'serif'}}>{slide.titleUrdu}</div>
                 <div className="text-xs lg:text-sm whitespace-nowrap mt-2" style={{color: '#6b7280', fontFamily: 'serif'}}>{slide.subtitleUrdu}</div>
               </div>
             ))}
           </div>
         </div>
 
-        <div className="max-w-7xl mx-auto px-4 lg:px-8 py-8 lg:py-10">
+        <div className="max-w-7xl mx-auto px-4 lg:px-6 py-6 lg:py-8">
           <div className="text-center max-w-3xl mx-auto">
             <div className="flex flex-wrap justify-center gap-4">
               <button
                 onClick={() => navigate('/products')}
-                className="px-8 py-3.5 text-sm font-bold tracking-wider uppercase rounded-lg transition-all hover:scale-105"
+                className="px-6 py-2.5 text-sm font-semibold tracking-wider uppercase rounded-lg transition-all hover:scale-105"
                 style={{backgroundColor: '#0066B3', color: '#ffffff'}}
               >
                 Shop Now
               </button>
               <button
                 onClick={() => navigate('/contact')}
-                className="px-8 py-3.5 text-sm font-bold tracking-wider uppercase rounded-lg border-2 transition-all hover:bg-gray-50"
+                className="px-6 py-2.5 text-sm font-semibold tracking-wider uppercase rounded-lg border-2 transition-all hover:bg-gray-50"
                 style={{borderColor: '#e5e7eb', color: '#374151'}}
               >
                 Contact Us
@@ -164,8 +155,8 @@ export default function Home({ products, categories, handleAddToCart, productSta
 
       {/* Trust Bar */}
       <section className="border-b" style={{borderColor: '#e5e7eb', backgroundColor: '#ffffff'}}>
-        <div className="max-w-7xl mx-auto px-4 lg:px-8">
-          <div className="grid grid-cols-2 lg:grid-cols-4 divide-x" style={{borderColor: '#f3f4f6'}}>
+        <div className="max-w-7xl mx-auto px-4 lg:px-6">
+          <div className="grid grid-cols-2 lg:grid-cols-4 lg:divide-x" style={{borderColor: '#f3f4f6'}}>
             {trustFeatures.map((feature, i) => (
               <div key={i} className="flex items-center gap-3 py-5 px-4 lg:px-6">
                 <div className="w-10 h-10 rounded-full flex items-center justify-center shrink-0" style={{backgroundColor: 'rgba(0,102,179,0.1)'}}>
@@ -174,7 +165,7 @@ export default function Home({ products, categories, handleAddToCart, productSta
                   </svg>
                 </div>
                 <div>
-                  <h4 className="text-xs font-bold tracking-wide" style={{color: '#0A0A0A'}}>{feature.title}</h4>
+                  <h4 className="text-xs font-semibold tracking-wide" style={{color: '#0A0A0A'}}>{feature.title}</h4>
                   <p className="text-[10px] mt-0.5" style={{color: '#6b7280'}}>{feature.desc}</p>
                 </div>
               </div>
@@ -184,16 +175,16 @@ export default function Home({ products, categories, handleAddToCart, productSta
       </section>
 
       {/* Categories - Tamkeen Style */}
-      <section className="py-12 lg:py-16" style={{backgroundColor: '#ffffff'}}>
-        <div className="max-w-7xl mx-auto px-4 lg:px-8">
-          <div className="flex items-center justify-between mb-8">
+      <section className="py-8 lg:py-8" style={{backgroundColor: '#ffffff'}}>
+        <div className="max-w-7xl mx-auto px-4 lg:px-6">
+          <div className="flex items-center justify-between gap-3 mb-6">
             <div>
-              <h2 className="text-xl lg:text-2xl font-bold" style={{color: '#0A0A0A'}}>Shop by Category</h2>
+              <h2 className="text-xl lg:text-xl font-semibold" style={{color: '#0A0A0A'}}>Shop by Category</h2>
               <p className="text-sm mt-1" style={{color: '#6b7280'}}>Browse our wide range of electrical products</p>
             </div>
             <button
               onClick={() => navigate('/products')}
-              className="text-xs font-bold tracking-wider uppercase flex items-center gap-1 hover:gap-2 transition-all"
+              className="text-xs font-semibold tracking-wider uppercase flex items-center gap-1 hover:gap-2 transition-all shrink-0 whitespace-nowrap"
               style={{color: '#0066B3'}}
             >
               View All
@@ -224,7 +215,7 @@ export default function Home({ products, categories, handleAddToCart, productSta
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
                 <div className="absolute bottom-0 left-0 right-0 p-3">
-                  <span className="text-xs font-bold text-white tracking-wider uppercase">{cat.name}</span>
+                  <span className="text-xs font-semibold text-white tracking-wider uppercase">{cat.name}</span>
                 </div>
               </button>
             ))}
@@ -234,16 +225,16 @@ export default function Home({ products, categories, handleAddToCart, productSta
 
       {/* Featured Products - Jarir Style */}
       {products && products.length > 0 && (
-        <section className="py-12 lg:py-16" style={{backgroundColor: '#f9fafb'}}>
-          <div className="max-w-7xl mx-auto px-4 lg:px-8">
-            <div className="flex items-center justify-between mb-8">
+        <section className="py-8 lg:py-8" style={{backgroundColor: '#f9fafb'}}>
+          <div className="max-w-7xl mx-auto px-4 lg:px-6">
+            <div className="flex items-center justify-between gap-3 mb-6">
               <div>
-                <h2 className="text-xl lg:text-2xl font-bold" style={{color: '#0A0A0A'}}>Featured Products</h2>
+                <h2 className="text-xl lg:text-xl font-semibold" style={{color: '#0A0A0A'}}>Featured Products</h2>
                 <p className="text-sm mt-1" style={{color: '#6b7280'}}>Handpicked for quality and value</p>
               </div>
               <button
                 onClick={() => navigate('/products')}
-                className="text-xs font-bold tracking-wider uppercase flex items-center gap-1 hover:gap-2 transition-all"
+                className="text-xs font-semibold tracking-wider uppercase flex items-center gap-1 hover:gap-2 transition-all shrink-0 whitespace-nowrap"
                 style={{color: '#0066B3'}}
               >
                 View All
@@ -253,7 +244,7 @@ export default function Home({ products, categories, handleAddToCart, productSta
               </button>
             </div>
 
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5">
               {products.slice(0, 4).map((product) => (
                 <div
                   key={product.id}
@@ -274,7 +265,7 @@ export default function Home({ products, categories, handleAddToCart, productSta
                         e.stopPropagation();
                         toggleFavorite(product);
                       }}
-                      className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 backdrop-blur flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all hover:scale-110"
+                      className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 backdrop-blur flex items-center justify-center opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition-all hover:scale-110"
                       style={{boxShadow: '0 2px 8px rgba(0,0,0,0.1)'}}
                     >
                       <svg className="w-4 h-4" fill={favorites?.some(f => f.id === product.id) ? "#ef4444" : "none"} stroke={favorites?.some(f => f.id === product.id) ? "#ef4444" : "#6b7280"} viewBox="0 0 24 24">
@@ -284,7 +275,7 @@ export default function Home({ products, categories, handleAddToCart, productSta
                   </div>
 
                   {/* Info */}
-                  <div className="p-4">
+                  <div className="p-3 sm:p-4">
                     <span className="text-[10px] font-medium tracking-wider uppercase" style={{color: '#9ca3af'}}>
                       {product.category}
                     </span>
@@ -292,7 +283,7 @@ export default function Home({ products, categories, handleAddToCart, productSta
                       {product.name}
                     </h3>
                     <div className="flex items-center gap-2 mt-2">
-                      <span className="text-lg font-bold" style={{color: '#0066B3'}}>
+                      <span className="text-base sm:text-lg font-semibold" style={{color: '#0066B3'}}>
                         Rs. {product.price}
                       </span>
                     </div>
@@ -301,7 +292,7 @@ export default function Home({ products, categories, handleAddToCart, productSta
                         e.stopPropagation();
                         handleAddToCart(product);
                       }}
-                      className="w-full mt-3 py-2.5 text-xs font-bold tracking-wider uppercase rounded-lg transition-all hover:opacity-90"
+                      className="w-full mt-3 py-2.5 text-xs font-semibold tracking-wider uppercase rounded-lg transition-all hover:opacity-90"
                       style={{backgroundColor: '#0066B3', color: '#0A0A0A'}}
                     >
                       Add to Cart
@@ -315,12 +306,12 @@ export default function Home({ products, categories, handleAddToCart, productSta
       )}
 
       {/* Promo Banners */}
-      <section className="py-12 lg:py-16" style={{backgroundColor: '#ffffff'}}>
-        <div className="max-w-7xl mx-auto px-4 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <section className="py-8 lg:py-8" style={{backgroundColor: '#ffffff'}}>
+        <div className="max-w-7xl mx-auto px-4 lg:px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
             {/* Banner 1 - Lighting */}
             <div 
-              className="relative overflow-hidden rounded-2xl p-8 lg:p-12 min-h-[280px] flex items-center cursor-pointer group"
+              className="relative overflow-hidden rounded-2xl p-6 lg:p-8 min-h-[190px] flex items-center cursor-pointer group"
               onClick={() => navigate('/products?category=lighting')}
             >
               <img 
@@ -330,10 +321,10 @@ export default function Home({ products, categories, handleAddToCart, productSta
               />
               <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-transparent" />
               <div className="relative z-10">
-                <span className="text-[10px] font-bold tracking-[0.2em] uppercase mb-3 block text-blue-400">Limited Offer</span>
-                <h3 className="text-2xl lg:text-3xl font-bold mb-2 text-white">Up to 20% Off</h3>
+                <span className="text-[10px] font-semibold tracking-[0.12em] uppercase mb-3 block text-blue-400">Limited Offer</span>
+                <h3 className="text-xl lg:text-2xl font-semibold mb-2 text-white">Up to 20% Off</h3>
                 <p className="text-sm mb-6 text-white/70">On premium lighting solutions</p>
-                <span className="px-6 py-2.5 text-xs font-bold tracking-wider uppercase rounded-lg transition-all hover:scale-105 inline-block bg-blue-600 text-white">
+                <span className="px-6 py-2.5 text-xs font-semibold tracking-wider uppercase rounded-lg transition-all hover:scale-105 inline-block bg-blue-600 text-white">
                   Shop Lighting
                 </span>
               </div>
@@ -341,7 +332,7 @@ export default function Home({ products, categories, handleAddToCart, productSta
 
             {/* Banner 2 - Wiring */}
             <div 
-              className="relative overflow-hidden rounded-2xl p-8 lg:p-12 min-h-[280px] flex items-center cursor-pointer group"
+              className="relative overflow-hidden rounded-2xl p-6 lg:p-8 min-h-[190px] flex items-center cursor-pointer group"
               onClick={() => navigate('/products?category=wiring')}
             >
               <img 
@@ -351,10 +342,10 @@ export default function Home({ products, categories, handleAddToCart, productSta
               />
               <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-transparent" />
               <div className="relative z-10">
-                <span className="text-[10px] font-bold tracking-[0.2em] uppercase mb-3 block text-blue-400">Premium Quality</span>
-                <h3 className="text-2xl lg:text-3xl font-bold mb-2 text-white">Copper Wiring</h3>
+                <span className="text-[10px] font-semibold tracking-[0.12em] uppercase mb-3 block text-blue-400">Premium Quality</span>
+                <h3 className="text-xl lg:text-2xl font-semibold mb-2 text-white">Copper Wiring</h3>
                 <p className="text-sm mb-6 text-white/70">ISI certified wires for safe installations</p>
-                <span className="px-6 py-2.5 text-xs font-bold tracking-wider uppercase rounded-lg transition-all hover:scale-105 inline-block bg-blue-600 text-white">
+                <span className="px-6 py-2.5 text-xs font-semibold tracking-wider uppercase rounded-lg transition-all hover:scale-105 inline-block bg-blue-600 text-white">
                   Shop Now
                 </span>
               </div>
@@ -364,24 +355,24 @@ export default function Home({ products, categories, handleAddToCart, productSta
       </section>
 
       {/* Summer Season Section */}
-      <section className="py-12 lg:py-16" style={{background: 'linear-gradient(135deg, #0EA5E9 0%, #0284C7 50%, #0369A1 100%)'}}>
-        <div className="max-w-7xl mx-auto px-4 lg:px-8">
-          <div className="flex flex-col lg:flex-row items-center gap-8 lg:gap-12">
+      <section className="py-8 lg:py-8" style={{background: 'linear-gradient(135deg, #0EA5E9 0%, #0284C7 50%, #0369A1 100%)'}}>
+        <div className="max-w-7xl mx-auto px-4 lg:px-6">
+          <div className="flex flex-col lg:flex-row items-center gap-6 lg:gap-12">
             {/* Left Content */}
             <div className="flex-1 text-center lg:text-left">
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6" style={{backgroundColor: 'rgba(255,255,255,0.2)'}}>
                 <svg className="w-5 h-5 text-yellow-300" fill="currentColor" viewBox="0 0 24 24">
                   <path d="M12 2.25a.75.75 0 01.75.75v2.25a.75.75 0 01-1.5 0V3a.75.75 0 01.75-.75zM7.5 12a4.5 4.5 0 119 0 4.5 4.5 0 01-9 0zm11.894-4.308a.75.75 0 00-1.06-1.06l-1.591 1.59a.75.75 0 101.06 1.061l1.591-1.59zM21.75 12a.75.75 0 01-.75.75h-2.25a.75.75 0 010-1.5H21a.75.75 0 01.75.75zM17.834 18.894a.75.75 0 001.06-1.06l-1.59-1.591a.75.75 0 10-1.061 1.06l1.59 1.591zM12 18a.75.75 0 01.75.75V21a.75.75 0 01-1.5 0v-2.25A.75.75 0 0112 18zM7.758 17.303a.75.75 0 00-1.061-1.06l-1.591 1.59a.75.75 0 001.06 1.061l1.591-1.59zM6 12a.75.75 0 01-.75.75H3a.75.75 0 010-1.5h2.25A.75.75 0 016 12zM6.697 7.757a.75.75 0 001.06-1.06l-1.59-1.591a.75.75 0 00-1.061 1.06l1.59 1.591z" />
                 </svg>
-                <span className="text-xs font-bold text-white tracking-wider uppercase">Summer Collection 2026</span>
+                <span className="text-xs font-semibold text-white tracking-wider uppercase">Summer Collection 2026</span>
               </div>
-              <h2 className="text-3xl lg:text-4xl font-bold text-white mb-4">Beat the Heat This Summer</h2>
-              <p className="text-base text-white/80 mb-8 max-w-lg mx-auto lg:mx-0">
+              <h2 className="text-2xl lg:text-2xl font-semibold text-white mb-4">Beat the Heat This Summer</h2>
+              <p className="text-base text-white/80 mb-6 max-w-lg mx-auto lg:mx-0">
                 Stay cool with our premium range of fans, cooling solutions, and energy-efficient appliances. Special summer discounts on bestsellers!
               </p>
               <button
                 onClick={() => navigate('/products?category=fans')}
-                className="px-8 py-3.5 text-sm font-bold tracking-wider uppercase rounded-lg transition-all hover:scale-105 bg-white text-sky-600 hover:bg-gray-100"
+                className="px-6 py-2.5 text-sm font-semibold tracking-wider uppercase rounded-lg transition-all hover:scale-105 bg-white text-sky-600 hover:bg-gray-100"
               >
                 Shop Summer Deals
               </button>
@@ -407,11 +398,11 @@ export default function Home({ products, categories, handleAddToCart, productSta
                       className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-                    <div className="absolute top-3 left-3 px-2.5 py-1 rounded-md text-[10px] font-bold tracking-wider uppercase bg-red-500 text-white">
+                    <div className="absolute top-3 left-3 px-2.5 py-1 rounded-md text-[10px] font-semibold tracking-wider uppercase bg-red-500 text-white">
                       {item.discount}
                     </div>
                     <div className="absolute bottom-0 left-0 right-0 p-3">
-                      <p className="text-sm font-bold text-white">{item.name}</p>
+                      <p className="text-sm font-semibold text-white">{item.name}</p>
                     </div>
                   </div>
                 ))}
@@ -422,18 +413,18 @@ export default function Home({ products, categories, handleAddToCart, productSta
       </section>
 
       {/* Promo Banners Grid */}
-      <section className="py-12 lg:py-16" style={{backgroundColor: '#ffffff'}}>
-        <div className="max-w-7xl mx-auto px-4 lg:px-8">
-          <div className="text-center mb-10">
-            <span className="text-[10px] font-bold tracking-[0.2em] uppercase mb-3 block" style={{color: '#0066B3'}}>Featured Collections</span>
-            <h2 className="text-2xl lg:text-3xl font-bold" style={{color: '#0A0A0A'}}>Explore Our Range</h2>
+      <section className="py-8 lg:py-8" style={{backgroundColor: '#ffffff'}}>
+        <div className="max-w-7xl mx-auto px-4 lg:px-6">
+          <div className="text-center mb-8">
+            <span className="text-[10px] font-semibold tracking-[0.12em] uppercase mb-3 block" style={{color: '#0066B3'}}>Featured Collections</span>
+            <h2 className="text-xl lg:text-2xl font-semibold" style={{color: '#0A0A0A'}}>Explore Our Range</h2>
           </div>
           
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {/* Solar Solutions */}
             <div 
               onClick={() => navigate('/products?category=appliances')}
-              className="relative overflow-hidden rounded-2xl min-h-[320px] flex items-end cursor-pointer group"
+              className="relative overflow-hidden rounded-2xl min-h-[200px] flex items-end cursor-pointer group"
             >
               <img 
                 src="/images/solar_split_screen.webp" 
@@ -442,10 +433,10 @@ export default function Home({ products, categories, handleAddToCart, productSta
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
               <div className="relative z-10 p-6 w-full">
-                <span className="text-[10px] font-bold tracking-wider uppercase text-green-400 mb-2 block">New Arrival</span>
-                <h3 className="text-xl font-bold text-white mb-1">Solar Solutions</h3>
+                <span className="text-[10px] font-semibold tracking-wider uppercase text-green-400 mb-2 block">New Arrival</span>
+                <h3 className="text-xl font-semibold text-white mb-1">Solar Solutions</h3>
                 <p className="text-xs text-white/70 mb-3">Energy efficient solar panels & inverters</p>
-                <span className="inline-flex items-center gap-1 text-xs font-bold text-white group-hover:gap-2 transition-all">
+                <span className="inline-flex items-center gap-1 text-xs font-semibold text-white group-hover:gap-2 transition-all">
                   Shop Now
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
@@ -457,7 +448,7 @@ export default function Home({ products, categories, handleAddToCart, productSta
             {/* Luxury Lighting */}
             <div 
               onClick={() => navigate('/products?category=lighting')}
-              className="relative overflow-hidden rounded-2xl min-h-[320px] flex items-end cursor-pointer group"
+              className="relative overflow-hidden rounded-2xl min-h-[200px] flex items-end cursor-pointer group"
             >
               <img 
                 src="/images/luxury_lighting_split_screen.webp" 
@@ -466,10 +457,10 @@ export default function Home({ products, categories, handleAddToCart, productSta
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
               <div className="relative z-10 p-6 w-full">
-                <span className="text-[10px] font-bold tracking-wider uppercase text-yellow-400 mb-2 block">Premium</span>
-                <h3 className="text-xl font-bold text-white mb-1">Luxury Lighting</h3>
+                <span className="text-[10px] font-semibold tracking-wider uppercase text-yellow-400 mb-2 block">Premium</span>
+                <h3 className="text-xl font-semibold text-white mb-1">Luxury Lighting</h3>
                 <p className="text-xs text-white/70 mb-3">Designer chandeliers & modern fixtures</p>
-                <span className="inline-flex items-center gap-1 text-xs font-bold text-white group-hover:gap-2 transition-all">
+                <span className="inline-flex items-center gap-1 text-xs font-semibold text-white group-hover:gap-2 transition-all">
                   Shop Now
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
@@ -481,7 +472,7 @@ export default function Home({ products, categories, handleAddToCart, productSta
             {/* Electrical Components */}
             <div 
               onClick={() => navigate('/products?category=accessories')}
-              className="relative overflow-hidden rounded-2xl min-h-[320px] flex items-end cursor-pointer group"
+              className="relative overflow-hidden rounded-2xl min-h-[200px] flex items-end cursor-pointer group"
             >
               <img 
                 src="/images/electrical_components_ceiling_split.webp" 
@@ -490,10 +481,10 @@ export default function Home({ products, categories, handleAddToCart, productSta
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
               <div className="relative z-10 p-6 w-full">
-                <span className="text-[10px] font-bold tracking-wider uppercase text-blue-400 mb-2 block">Essentials</span>
-                <h3 className="text-xl font-bold text-white mb-1">Electrical Components</h3>
+                <span className="text-[10px] font-semibold tracking-wider uppercase text-blue-400 mb-2 block">Essentials</span>
+                <h3 className="text-xl font-semibold text-white mb-1">Electrical Components</h3>
                 <p className="text-xs text-white/70 mb-3">Ceiling fans, junction boxes & more</p>
-                <span className="inline-flex items-center gap-1 text-xs font-bold text-white group-hover:gap-2 transition-all">
+                <span className="inline-flex items-center gap-1 text-xs font-semibold text-white group-hover:gap-2 transition-all">
                   Shop Now
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
@@ -513,16 +504,16 @@ export default function Home({ products, categories, handleAddToCart, productSta
           className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-transparent" />
-        <div className="relative max-w-7xl mx-auto px-4 lg:px-8 py-16 lg:py-20 flex items-center" style={{minHeight: '300px'}}>
+        <div className="relative max-w-7xl mx-auto px-4 lg:px-6 py-8 lg:py-8 flex items-center" style={{minHeight: '300px'}}>
           <div className="max-w-lg">
-            <span className="text-[10px] font-bold tracking-[0.2em] uppercase mb-3 block text-blue-400">Limited Time Offer</span>
-            <h2 className="text-3xl lg:text-4xl font-bold text-white mb-3">Premium Switches & Sockets</h2>
+            <span className="text-[10px] font-semibold tracking-[0.12em] uppercase mb-3 block text-blue-400">Limited Time Offer</span>
+            <h2 className="text-2xl lg:text-2xl font-semibold text-white mb-3">Premium Switches & Sockets</h2>
             <p className="text-sm text-white/70 mb-6">Upgrade your home with our collection of modern, touch-sensitive switches and sockets. Available in multiple finishes.</p>
             <div className="flex flex-wrap gap-3">
-              <span className="px-6 py-3 text-xs font-bold tracking-wider uppercase rounded-lg bg-blue-600 text-white hover:bg-blue-700 transition-colors">
+              <span className="px-6 py-3 text-xs font-semibold tracking-wider uppercase rounded-lg bg-blue-600 text-white hover:bg-blue-700 transition-colors">
                 Shop Switches
               </span>
-              <span className="px-6 py-3 text-xs font-bold tracking-wider uppercase rounded-lg border border-white/30 text-white hover:bg-white/10 transition-colors">
+              <span className="px-6 py-3 text-xs font-semibold tracking-wider uppercase rounded-lg border border-white/30 text-white hover:bg-white/10 transition-colors">
                 View Catalog
               </span>
             </div>
@@ -531,14 +522,14 @@ export default function Home({ products, categories, handleAddToCart, productSta
       </section>
 
       {/* Why Choose Us */}
-      <section className="py-12 lg:py-16" style={{backgroundColor: '#f9fafb'}}>
-        <div className="max-w-7xl mx-auto px-4 lg:px-8">
-          <div className="text-center mb-10">
-            <h2 className="text-xl lg:text-2xl font-bold" style={{color: '#0A0A0A'}}>Why Choose Us</h2>
+      <section className="py-8 lg:py-8" style={{backgroundColor: '#f9fafb'}}>
+        <div className="max-w-7xl mx-auto px-4 lg:px-6">
+          <div className="text-center mb-8">
+            <h2 className="text-xl lg:text-xl font-semibold" style={{color: '#0A0A0A'}}>Why Choose Us</h2>
             <p className="text-sm mt-2" style={{color: '#6b7280'}}>Trusted by customers across Pakistan</p>
           </div>
           
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-5">
             {[
               { title: "Genuine Products", desc: "100% authentic from authorized dealers", icon: "M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" },
               { title: "Best Prices", desc: "Competitive market rates guaranteed", icon: "M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" },
@@ -551,7 +542,7 @@ export default function Home({ products, categories, handleAddToCart, productSta
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d={item.icon} />
                   </svg>
                 </div>
-                <h3 className="text-sm font-bold mb-1" style={{color: '#0A0A0A'}}>{item.title}</h3>
+                <h3 className="text-sm font-semibold mb-1" style={{color: '#0A0A0A'}}>{item.title}</h3>
                 <p className="text-xs" style={{color: '#6b7280'}}>{item.desc}</p>
               </div>
             ))}
@@ -560,12 +551,12 @@ export default function Home({ products, categories, handleAddToCart, productSta
       </section>
 
       {/* Visit Our Store */}
-      <section className="py-12 lg:py-16" style={{backgroundColor: '#ffffff'}}>
-        <div className="max-w-7xl mx-auto px-4 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+      <section className="py-8 lg:py-8" style={{backgroundColor: '#ffffff'}}>
+        <div className="max-w-7xl mx-auto px-4 lg:px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
             <div>
-              <span className="text-[10px] font-bold tracking-[0.2em] uppercase mb-3 block" style={{color: '#0066B3'}}>Visit Us</span>
-              <h2 className="text-2xl lg:text-3xl font-bold mb-4" style={{color: '#0A0A0A'}}>Come Visit Our Store</h2>
+              <span className="text-[10px] font-semibold tracking-[0.12em] uppercase mb-3 block" style={{color: '#0066B3'}}>Visit Us</span>
+              <h2 className="text-xl lg:text-2xl font-semibold mb-4" style={{color: '#0A0A0A'}}>Come Visit Our Store</h2>
               <p className="text-sm leading-relaxed mb-6" style={{color: '#6b7280'}}>
                 Visit our store in Saidu Sharif to explore our wide range of electrical products. Our expert team is ready to help you find the right solutions.
               </p>
@@ -607,7 +598,7 @@ export default function Home({ products, categories, handleAddToCart, productSta
               </div>
               <a
                 href="tel:+923429619908"
-                className="inline-flex items-center gap-2 px-6 py-3 text-sm font-bold tracking-wider uppercase rounded-lg transition-all hover:scale-105"
+                className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold tracking-wider uppercase rounded-lg transition-all hover:scale-105"
                 style={{backgroundColor: '#0066B3', color: '#ffffff'}}
               >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -634,17 +625,17 @@ export default function Home({ products, categories, handleAddToCart, productSta
       </section>
 
       {/* Trusted Partners */}
-      <section className="py-12 lg:py-16" style={{backgroundColor: '#ffffff'}}>
-        <div className="max-w-7xl mx-auto px-4 lg:px-8 mb-8">
+      <section className="py-8 lg:py-8" style={{backgroundColor: '#ffffff'}}>
+        <div className="max-w-7xl mx-auto px-4 lg:px-6 mb-6">
           <div className="text-center">
-            <span className="text-[10px] font-bold tracking-[0.2em] uppercase mb-3 block" style={{color: '#0066B3'}}>Our Partners</span>
-            <h2 className="text-2xl lg:text-3xl font-bold" style={{color: '#0A0A0A'}}>Trusted By Leading Brands</h2>
+            <span className="text-[10px] font-semibold tracking-[0.12em] uppercase mb-3 block" style={{color: '#0066B3'}}>Our Partners</span>
+            <h2 className="text-xl lg:text-2xl font-semibold" style={{color: '#0A0A0A'}}>Trusted By Leading Brands</h2>
           </div>
         </div>
-        <div className="overflow-hidden py-4" style={{borderTop: '1px solid #e5e7eb', borderBottom: '1px solid #e5e7eb'}}>
+        <div className="overflow-hidden py-3" style={{borderTop: '1px solid #e5e7eb', borderBottom: '1px solid #e5e7eb'}}>
           <div className="marquee-scroll whitespace-nowrap flex items-center">
             {[1,2,3,4,5,6,1,2,3,4,5,6].map((num, i) => (
-              <div key={i} className="inline-flex items-center justify-center mx-8 lg:mx-12 shrink-0" style={{height: '60px'}}>
+              <div key={i} className="inline-flex items-center justify-center mx-5 sm:mx-8 lg:mx-12 shrink-0" style={{height: '48px'}}>
                 <img 
                   src="/sadaat_header_logo_transparent.png" 
                   alt="Partner" 
@@ -657,37 +648,25 @@ export default function Home({ products, categories, handleAddToCart, productSta
         </div>
       </section>
 
-      {/* Most Sold Products */}
+      {/* Latest Products */}
       {(() => {
-        const mostSold = useMemo(() => {
-          if (!products || products.length === 0) return [];
-          if (productStats && Object.keys(productStats).length > 0) {
-            return Object.entries(productStats)
-              .map(([id, stats]) => {
-                const product = products.find(p => p.id === id);
-                return product ? { ...product, cartAdds: stats.cartAdds || 0, views: stats.views || 0 } : null;
-              })
-              .filter(Boolean)
-              .sort((a, b) => b.cartAdds - a.cartAdds)
-              .slice(0, 8);
-          }
-          const shuffled = [...products].sort(() => Math.random() - 0.5);
-          return shuffled.slice(0, 8);
-        }, [products, productStats]);
+        const mostSold = [...(products || [])]
+          .sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0))
+          .slice(0, 8);
 
         if (mostSold.length === 0) return null;
 
         return (
-          <section className="py-12 lg:py-16" style={{backgroundColor: '#f9fafb'}}>
-            <div className="max-w-7xl mx-auto px-4 lg:px-8">
-              <div className="flex items-center justify-between mb-8">
+          <section className="py-8 lg:py-8" style={{backgroundColor: '#f9fafb'}}>
+            <div className="max-w-7xl mx-auto px-4 lg:px-6">
+              <div className="flex items-center justify-between gap-3 mb-6">
                 <div>
-                  <span className="text-[10px] font-bold tracking-[0.2em] uppercase mb-2 block" style={{color: '#0066B3'}}>Popular Items</span>
-                  <h2 className="text-2xl lg:text-3xl font-bold" style={{color: '#0A0A0A'}}>Most Sold Products</h2>
+                  <span className="text-[10px] font-semibold tracking-[0.12em] uppercase mb-2 block" style={{color: '#0066B3'}}>New Arrivals</span>
+                  <h2 className="text-xl lg:text-2xl font-semibold" style={{color: '#0A0A0A'}}>Latest Products</h2>
                 </div>
                 <button
                   onClick={() => navigate('/products')}
-                  className="text-xs font-semibold tracking-wider uppercase flex items-center gap-1 hover:gap-2 transition-all min-h-[44px]"
+                  className="text-xs font-semibold tracking-wider uppercase flex items-center gap-1 hover:gap-2 transition-all min-h-[44px] shrink-0 whitespace-nowrap"
                   style={{color: '#0066B3'}}
                 >
                   View All
@@ -696,7 +675,7 @@ export default function Home({ products, categories, handleAddToCart, productSta
                   </svg>
                 </button>
               </div>
-              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 lg:gap-6">
+              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 lg:gap-5">
                 {mostSold.map((product) => (
                   <div
                     key={product.id}
@@ -710,13 +689,13 @@ export default function Home({ products, categories, handleAddToCart, productSta
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                       />
                       {product.cartAdds > 0 && (
-                        <span className="absolute top-3 left-3 px-3 py-1 text-[10px] font-bold tracking-wider uppercase rounded-full" style={{backgroundColor: '#0066B3', color: '#ffffff'}}>
+                        <span className="absolute top-3 left-3 px-3 py-1 text-[10px] font-semibold tracking-wider uppercase rounded-full" style={{backgroundColor: '#0066B3', color: '#ffffff'}}>
                           Best Seller
                         </span>
                       )}
                       <button
                         onClick={(e) => { e.stopPropagation(); toggleFavorite(product); }}
-                        className="absolute top-3 right-3 w-10 h-10 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all"
+                        className="absolute top-3 right-3 w-10 h-10 rounded-full flex items-center justify-center opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition-all"
                         style={{backgroundColor: 'rgba(255,255,255,0.9)', boxShadow: '0 2px 8px rgba(0,0,0,0.1)'}}
                       >
                         <svg className="w-4 h-4" viewBox="0 0 24 24" fill={favorites?.some(f => f.id === product.id) ? "#ef4444" : "none"} stroke={favorites?.some(f => f.id === product.id) ? "#ef4444" : "#6b7280"} strokeWidth={2}>
@@ -725,7 +704,7 @@ export default function Home({ products, categories, handleAddToCart, productSta
                       </button>
                     </div>
                     <h3 className="text-sm font-medium truncate mb-1" style={{color: '#0A0A0A'}}>{product.name}</h3>
-                    <p className="text-sm font-bold" style={{color: '#0066B3'}}>Rs. {product.price}</p>
+                    <p className="text-sm font-semibold" style={{color: '#0066B3'}}>Rs. {product.price}</p>
                   </div>
                 ))}
               </div>
@@ -735,17 +714,17 @@ export default function Home({ products, categories, handleAddToCart, productSta
       })()}
 
       {/* CTA Section */}
-      <section className="py-16 lg:py-20" style={{background: 'linear-gradient(135deg, #0A0A0A 0%, #1a1a1a 100%)'}}>
-        <div className="max-w-4xl mx-auto px-4 lg:px-8 text-center">
-          <span className="text-[10px] font-bold tracking-[0.3em] uppercase mb-4 block" style={{color: '#0066B3'}}>Get in Touch</span>
-          <h2 className="text-3xl lg:text-4xl font-bold mb-4" style={{color: '#0066B3'}}>Ready to Power Up?</h2>
-          <p className="text-sm mb-8 max-w-lg mx-auto" style={{color: 'rgba(0,102,179,0.7)'}}>
+      <section className="py-8 lg:py-8" style={{background: 'linear-gradient(135deg, #0A0A0A 0%, #1a1a1a 100%)'}}>
+        <div className="max-w-4xl mx-auto px-4 lg:px-6 text-center">
+          <span className="text-[10px] font-semibold tracking-[0.18em] uppercase mb-4 block" style={{color: '#0066B3'}}>Get in Touch</span>
+          <h2 className="text-2xl lg:text-2xl font-semibold mb-4" style={{color: '#0066B3'}}>Ready to Power Up?</h2>
+          <p className="text-sm mb-6 max-w-lg mx-auto" style={{color: 'rgba(0,102,179,0.7)'}}>
             Whether you're renovating your home or setting up a new office, we have the right electrical solutions for you.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <a
               href="tel:+923429619908"
-              className="px-8 py-3.5 text-sm font-bold tracking-wider uppercase rounded-lg transition-all hover:scale-105 flex items-center gap-2"
+              className="px-6 py-2.5 text-sm font-semibold tracking-wider uppercase rounded-lg transition-all hover:scale-105 flex items-center gap-2"
               style={{backgroundColor: '#0066B3', color: '#0A0A0A'}}
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -757,7 +736,7 @@ export default function Home({ products, categories, handleAddToCart, productSta
               href="https://wa.me/923429619908"
               target="_blank"
               rel="noopener noreferrer"
-              className="px-8 py-3.5 text-sm font-bold tracking-wider uppercase rounded-lg transition-all hover:scale-105 flex items-center gap-2"
+              className="px-6 py-2.5 text-sm font-semibold tracking-wider uppercase rounded-lg transition-all hover:scale-105 flex items-center gap-2"
               style={{backgroundColor: '#25D366', color: '#ffffff'}}
             >
               <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">

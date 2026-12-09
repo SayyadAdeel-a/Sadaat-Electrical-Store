@@ -5,8 +5,8 @@ export default function Footer() {
     <footer style={{backgroundColor: '#0A0A0A'}}>
       {/* Trust Bar - eXtra Style */}
       <div style={{backgroundColor: '#111111', borderBottom: '1px solid rgba(0,102,179,0.1)'}}>
-        <div className="max-w-7xl mx-auto px-4 lg:px-8">
-          <div className="grid grid-cols-2 lg:grid-cols-5 divide-x" style={{borderColor: 'rgba(255,255,255,0.05)'}}>
+        <div className="max-w-7xl mx-auto px-4 lg:px-6">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 lg:divide-x" style={{borderColor: 'rgba(255,255,255,0.05)'}}>
             {[
               { icon: "M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z", title: "Genuine Products", desc: "100% Authentic" },
               { icon: "M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z", title: "Fast Delivery", desc: "3-5 Days Nationwide" },
@@ -14,7 +14,7 @@ export default function Footer() {
               { icon: "M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z", title: "Warranty", desc: "Official Manufacturer" },
               { icon: "M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z", title: "Expert Support", desc: "Call: +92 342 9619908" },
             ].map((item, i) => (
-              <div key={i} className="flex items-center gap-3 py-5 px-4">
+              <div key={i} className={`${i === 4 ? 'col-span-2 sm:col-span-3 lg:col-span-1 ' : ''}flex items-center gap-2 sm:gap-3 py-4 sm:py-5 px-3 sm:px-4`}>
                 <svg className="w-5 h-5 shrink-0" style={{color: '#4da6ff'}} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d={item.icon} />
                 </svg>
@@ -29,12 +29,12 @@ export default function Footer() {
       </div>
 
       {/* Main Footer Content */}
-      <div className="max-w-7xl mx-auto px-4 lg:px-8 py-12 lg:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8">
+      <div className="max-w-7xl mx-auto px-4 lg:px-6 py-8 lg:py-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6">
           {/* Brand Column */}
           <div className="lg:col-span-1">
             <Link to="/" className="mb-4 block">
-              <img src="/sadaat_logo_transparent.png" alt="Sadaat Electrical Store" className="h-20 w-auto" style={{filter: 'brightness(0) invert(1)'}} />
+              <img src="/sadaat_logo_transparent.png" alt="Sadaat Electrical Store" className="h-14 sm:h-20 w-auto" style={{filter: 'brightness(0) invert(1)'}} />
             </Link>
             <p className="text-sm leading-relaxed mb-6" style={{color: 'rgba(255,255,255,0.5)'}}>
               Your trusted partner for quality electrical products. Serving homes and businesses across Pakistan with reliable solutions.
@@ -45,7 +45,7 @@ export default function Footer() {
                 href="https://www.facebook.com/SadaatElectricalStore"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 rounded-full flex items-center justify-center transition-all hover:scale-110"
+                className="w-10 h-10 rounded-full flex items-center justify-center transition-all hover:scale-110"
                 style={{backgroundColor: 'rgba(0,102,179,0.2)', color: '#4da6ff'}}
                 aria-label="Facebook"
               >
@@ -57,7 +57,7 @@ export default function Footer() {
                 href="https://wa.me/923429619908"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 rounded-full flex items-center justify-center transition-all hover:scale-110"
+                className="w-10 h-10 rounded-full flex items-center justify-center transition-all hover:scale-110"
                 style={{backgroundColor: 'rgba(37,211,102,0.2)', color: '#25D366'}}
                 aria-label="WhatsApp"
               >
@@ -70,7 +70,7 @@ export default function Footer() {
 
           {/* Quick Links */}
           <div>
-            <h4 className="text-xs font-bold tracking-widest uppercase mb-6" style={{color: '#4da6ff'}}>Quick Links</h4>
+            <h4 className="text-xs font-semibold tracking-widest uppercase mb-6" style={{color: '#4da6ff'}}>Quick Links</h4>
             <ul className="space-y-3">
               {[
                 { name: 'All Products', path: '/products' },
@@ -91,12 +91,11 @@ export default function Footer() {
 
           {/* Company */}
           <div>
-            <h4 className="text-xs font-bold tracking-widest uppercase mb-6" style={{color: '#4da6ff'}}>Company</h4>
+            <h4 className="text-xs font-semibold tracking-widest uppercase mb-6" style={{color: '#4da6ff'}}>Company</h4>
             <ul className="space-y-3">
               {[
                 { name: 'About Us', path: '/about' },
                 { name: 'Contact', path: '/contact' },
-                { name: 'Blog', path: '/blog' },
                 { name: 'Privacy Policy', path: '#' },
                 { name: 'Terms & Conditions', path: '#' },
               ].map((link, i) => (
@@ -111,7 +110,7 @@ export default function Footer() {
 
           {/* Contact Info */}
           <div>
-            <h4 className="text-xs font-bold tracking-widest uppercase mb-6" style={{color: '#4da6ff'}}>Contact Us</h4>
+            <h4 className="text-xs font-semibold tracking-widest uppercase mb-6" style={{color: '#4da6ff'}}>Contact Us</h4>
             <div className="space-y-4">
               <div className="flex items-start gap-3">
                 <svg className="w-5 h-5 mt-0.5 shrink-0" style={{color: '#4da6ff'}} fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -143,10 +142,10 @@ export default function Footer() {
             <div className="mt-6">
               <p className="text-xs font-semibold mb-3" style={{color: 'rgba(255,255,255,0.5)'}}>We Accept</p>
               <div className="flex gap-3">
-                <div className="px-3 py-1.5 rounded text-[10px] font-bold" style={{backgroundColor: 'rgba(255,255,255,0.1)', color: 'rgba(255,255,255,0.6)'}}>
+                <div className="px-3 py-1.5 rounded text-[10px] font-semibold" style={{backgroundColor: 'rgba(255,255,255,0.1)', color: 'rgba(255,255,255,0.6)'}}>
                   Cash on Delivery
                 </div>
-                <div className="px-3 py-1.5 rounded text-[10px] font-bold" style={{backgroundColor: 'rgba(255,255,255,0.1)', color: 'rgba(255,255,255,0.6)'}}>
+                <div className="px-3 py-1.5 rounded text-[10px] font-semibold" style={{backgroundColor: 'rgba(255,255,255,0.1)', color: 'rgba(255,255,255,0.6)'}}>
                   Bank Transfer
                 </div>
               </div>
@@ -157,12 +156,12 @@ export default function Footer() {
 
       {/* Bottom Bar */}
       <div className="border-t" style={{borderColor: 'rgba(255,255,255,0.05)'}}>
-        <div className="max-w-7xl mx-auto px-4 lg:px-8 py-6">
+        <div className="max-w-7xl mx-auto px-4 lg:px-6 py-6">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
             <p className="text-xs" style={{color: 'rgba(255,255,255,0.4)'}}>
               &copy; 2026 Sadaat Electrical Store. All rights reserved.
             </p>
-            <div className="flex items-center gap-6">
+            <div className="flex items-center gap-5">
               <a href="https://www.facebook.com/SadaatElectricalStore" target="_blank" rel="noopener noreferrer" className="text-xs transition-colors hover:text-[#4da6ff]" style={{color: 'rgba(255,255,255,0.4)'}}>
                 Facebook
               </a>

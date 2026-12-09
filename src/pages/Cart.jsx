@@ -1,12 +1,10 @@
 import { useNavigate } from "react-router-dom";
-import { trackCheckout } from "../lib/analytics";
 
 export default function Cart({ cart, removeFromCart, updateQuantity }) {
   const navigate = useNavigate();
   const total = cart.reduce((sum, item) => sum + item.price * (item.quantity || 1), 0);
 
   const handleCheckout = () => {
-    trackCheckout(total, cart.length);
     const siteUrl = window.location.origin;
     const itemsList = cart
       .map((item, i) => {
@@ -29,16 +27,16 @@ Please respond, thanks!`;
     return (
       <div className="min-h-screen" style={{backgroundColor: '#ffffff'}}>
         {/* Hero Section */}
-        <section className="relative py-20 lg:py-28 overflow-hidden" style={{background: 'linear-gradient(135deg, #0A0A0A 0%, #111827 100%)'}}>
+        <section className="relative py-8 lg:py-10 overflow-hidden" style={{background: 'linear-gradient(135deg, #0A0A0A 0%, #111827 100%)'}}>
           <div className="absolute inset-0 opacity-15">
             <img src="/images/luxury_lighting_split_screen.webp" alt="" className="w-full h-full object-cover" />
           </div>
           <div className="absolute inset-0 bg-gradient-to-r from-black/80 to-black/40" />
-          <div className="relative max-w-7xl mx-auto px-4 lg:px-8 text-center">
-            <span className="inline-block px-4 py-1.5 text-[10px] font-bold tracking-[0.2em] uppercase rounded-full mb-6" style={{backgroundColor: 'rgba(0,102,179,0.2)', color: '#4da6ff'}}>
+          <div className="relative max-w-7xl mx-auto px-4 lg:px-6 text-center">
+            <span className="inline-block px-4 py-1.5 text-[10px] font-semibold tracking-[0.12em] uppercase rounded-full mb-6" style={{backgroundColor: 'rgba(0,102,179,0.2)', color: '#4da6ff'}}>
               Your Selection
             </span>
-            <h1 className="text-4xl lg:text-5xl font-bold text-white mb-3">
+            <h1 className="text-2xl lg:text-3xl font-semibold text-white mb-3">
               Shopping Cart
             </h1>
             <p className="text-base text-gray-400">
@@ -48,20 +46,20 @@ Please respond, thanks!`;
         </section>
 
         {/* Empty State */}
-        <section className="py-20 lg:py-28">
+        <section className="py-8 lg:py-10">
           <div className="max-w-md mx-auto px-4 text-center">
             <div className="w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6" style={{backgroundColor: 'rgba(0,102,179,0.1)'}}>
               <svg className="w-12 h-12" style={{color: '#0066B3'}} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
               </svg>
             </div>
-            <h2 className="text-2xl font-bold mb-3" style={{color: '#0A0A0A'}}>Your cart is empty</h2>
-            <p className="text-sm mb-8" style={{color: '#6b7280'}}>
+            <h2 className="text-xl font-semibold mb-3" style={{color: '#0A0A0A'}}>Your cart is empty</h2>
+            <p className="text-sm mb-6" style={{color: '#6b7280'}}>
               Discover our curated collection and add items you love.
             </p>
             <button
               onClick={() => navigate("/products")}
-              className="px-8 py-3.5 text-sm font-bold tracking-wider uppercase rounded-lg transition-all hover:scale-105"
+              className="px-6 py-2.5 text-sm font-semibold tracking-wider uppercase rounded-lg transition-all hover:scale-105"
               style={{backgroundColor: '#0066B3', color: '#ffffff'}}
             >
               Browse Products
@@ -75,16 +73,16 @@ Please respond, thanks!`;
   return (
     <div className="min-h-screen" style={{backgroundColor: '#ffffff'}}>
       {/* Hero Section */}
-      <section className="relative py-20 lg:py-28 overflow-hidden" style={{background: 'linear-gradient(135deg, #0A0A0A 0%, #111827 100%)'}}>
+      <section className="relative py-8 lg:py-10 overflow-hidden" style={{background: 'linear-gradient(135deg, #0A0A0A 0%, #111827 100%)'}}>
         <div className="absolute inset-0 opacity-15">
           <img src="/images/luxury_lighting_split_screen.webp" alt="" className="w-full h-full object-cover" />
         </div>
         <div className="absolute inset-0 bg-gradient-to-r from-black/80 to-black/40" />
-        <div className="relative max-w-7xl mx-auto px-4 lg:px-8 text-center">
-          <span className="inline-block px-4 py-1.5 text-[10px] font-bold tracking-[0.2em] uppercase rounded-full mb-6" style={{backgroundColor: 'rgba(0,102,179,0.2)', color: '#4da6ff'}}>
+        <div className="relative max-w-7xl mx-auto px-4 lg:px-6 text-center">
+          <span className="inline-block px-4 py-1.5 text-[10px] font-semibold tracking-[0.12em] uppercase rounded-full mb-6" style={{backgroundColor: 'rgba(0,102,179,0.2)', color: '#4da6ff'}}>
             Your Selection
           </span>
-          <h1 className="text-4xl lg:text-5xl font-bold text-white mb-3">
+          <h1 className="text-2xl lg:text-3xl font-semibold text-white mb-3">
             Shopping Cart
           </h1>
           <p className="text-base text-gray-400">
@@ -94,15 +92,15 @@ Please respond, thanks!`;
       </section>
 
       {/* Cart Content */}
-      <section className="py-10 lg:py-14">
-        <div className="max-w-6xl mx-auto px-4 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <section className="py-8 lg:py-10">
+        <div className="max-w-6xl mx-auto px-4 lg:px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {/* Items */}
             <div className="lg:col-span-2">
               <div className="space-y-4">
                 {cart.map((item) => (
-                  <div key={item.id} className="flex gap-4 p-4 rounded-xl border transition-all hover:shadow-md" style={{borderColor: '#e5e7eb', backgroundColor: '#ffffff'}}>
-                    <div className="w-24 h-24 lg:w-28 lg:h-28 rounded-lg overflow-hidden shrink-0" style={{backgroundColor: '#f3f4f6'}}>
+                  <div key={item.id} className="flex gap-3 sm:gap-4 p-3 sm:p-4 rounded-xl border transition-all hover:shadow-md" style={{borderColor: '#e5e7eb', backgroundColor: '#ffffff'}}>
+                    <div className="w-20 h-20 sm:w-24 sm:h-24 lg:w-28 lg:h-28 rounded-lg overflow-hidden shrink-0" style={{backgroundColor: '#f3f4f6'}}>
                       <img src={item.mainImage} alt={item.name} className="w-full h-full object-cover" />
                     </div>
                     <div className="flex-1 min-w-0 flex flex-col justify-between">
@@ -142,7 +140,7 @@ Please respond, thanks!`;
                             +
                           </button>
                         </div>
-                        <span className="text-base font-bold" style={{color: '#0066B3'}}>Rs. {item.price * (item.quantity || 1)}</span>
+                        <span className="text-base font-semibold" style={{color: '#0066B3'}}>Rs. {item.price * (item.quantity || 1)}</span>
                       </div>
                     </div>
                   </div>
@@ -153,7 +151,7 @@ Please respond, thanks!`;
             {/* Summary */}
             <div className="lg:col-span-1">
               <div className="p-6 rounded-xl border sticky top-24" style={{borderColor: '#e5e7eb', backgroundColor: '#f8fafc'}}>
-                <h2 className="text-sm font-bold tracking-wider uppercase mb-5" style={{color: '#0A0A0A'}}>Order Summary</h2>
+                <h2 className="text-sm font-semibold tracking-wider uppercase mb-5" style={{color: '#0A0A0A'}}>Order Summary</h2>
                 <div className="space-y-3 mb-6">
                   <div className="flex justify-between text-sm">
                     <span style={{color: '#6b7280'}}>Subtotal ({cart.length} items)</span>
@@ -168,14 +166,14 @@ Please respond, thanks!`;
                   <div className="border-t pt-3" style={{borderColor: '#e5e7eb'}}>
                     <div className="flex justify-between">
                       <span className="font-semibold" style={{color: '#0A0A0A'}}>Total</span>
-                      <span className="text-xl font-bold" style={{color: '#0066B3'}}>Rs. {total}</span>
+                      <span className="text-xl font-semibold" style={{color: '#0066B3'}}>Rs. {total}</span>
                     </div>
                   </div>
                 </div>
 
                 <button
                   onClick={handleCheckout}
-                  className="w-full py-4 rounded-xl text-sm font-bold tracking-wider uppercase transition-all hover:scale-[1.02] flex items-center justify-center gap-2"
+                  className="w-full py-3 rounded-xl text-sm font-semibold tracking-wider uppercase transition-all hover:scale-[1.02] flex items-center justify-center gap-2"
                   style={{backgroundColor: '#25D366', color: '#ffffff'}}
                 >
                   <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">

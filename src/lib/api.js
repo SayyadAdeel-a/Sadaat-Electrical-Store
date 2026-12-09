@@ -93,27 +93,6 @@ export const fetchCategories = async () => {
   return safeJson(res);
 };
 
-export const trackEvent = async (eventType, eventData = {}) => {
-  try {
-    await request('/analytics', {
-      method: 'POST',
-      body: { eventType, eventData, userAgent: navigator.userAgent, referrer: document.referrer || null },
-    });
-  } catch (err) {
-    console.error('Analytics error:', err);
-  }
-};
-
-export const fetchProductStats = async (days = 0) => {
-  const res = await request(`/analytics?days=${days}`);
-  return safeJson(res);
-};
-
-export const fetchAnalytics = async (days = 0) => {
-  const res = await request(`/analytics?admin=true&days=${days}`);
-  return safeJson(res);
-};
-
 // Auth API
 export const login = async (email, password) => {
   const res = await request('/auth', {
@@ -201,35 +180,4 @@ export const uploadImage = async (file) => {
 
   const data = await uploadRes.json();
   return { url: data.secure_url };
-};
-
-// Blog Posts
-export const fetchPosts = async () => {
-  const res = await request('/posts');
-  return safeJson(res);
-};
-
-export const fetchPostBySlug = async (slug) => {
-  const res = await request(`/posts?slug=${slug}`);
-  return safeJson(res);
-};
-
-export const fetchAdminPosts = async () => {
-  const res = await request('/posts?admin=true');
-  return safeJson(res);
-};
-
-export const createPost = async (postData) => {
-  const res = await request('/posts', { method: 'POST', body: postData });
-  return safeJson(res);
-};
-
-export const updatePost = async (id, postData) => {
-  const res = await request('/posts', { method: 'PUT', body: { id, ...postData } });
-  return safeJson(res);
-};
-
-export const deletePost = async (id) => {
-  const res = await request('/posts', { method: 'DELETE', body: { id } });
-  return safeJson(res);
 };

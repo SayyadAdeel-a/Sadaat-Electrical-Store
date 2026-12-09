@@ -1,18 +1,12 @@
 import { useState, useEffect, lazy, Suspense } from "react";
-import { BrowserRouter as Router, Routes, Route, useLocation } from "react-router-dom";
-import { fetchProducts, fetchCategories, fetchProductStats } from "./lib/api";
-import { trackPageView, trackAddToCart, trackRemoveFromCart } from "./lib/analytics";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { fetchProducts } from "./lib/api";
 import Navigation from "./components/Navigation";
 import Footer from "./components/Footer";
 import ScrollToTop from "./components/ScrollToTop";
 import BackToTop from "./components/BackToTop";
 import AdPopup from "./components/AdPopup";
 
-const AnalyticsDashboard = lazy(() => import("./pages/AnalyticsDashboard"));
-const Reports = lazy(() => import("./pages/Reports"));
-const Blog = lazy(() => import("./pages/Blog"));
-const BlogPost = lazy(() => import("./pages/BlogPost"));
-const AdminPosts = lazy(() => import("./pages/AdminPosts"));
 const Home = lazy(() => import("./pages/Home"));
 const AllProducts = lazy(() => import("./pages/AllProducts"));
 const ProductDetail = lazy(() => import("./pages/ProductDetail"));
@@ -25,9 +19,6 @@ const AdminDashboard = lazy(() => import("./pages/AdminDashboard"));
 
 function App() {
   const [products, setProducts] = useState([]);
-  const [categories, setCategories] = useState([]);
-  const [productStats, setProductStats] = useState({});
-  const [loading, setLoading] = useState(true);
   const [cart, setCart] = useState(() => {
     const saved = sessionStorage.getItem("cart");
     return saved ? JSON.parse(saved) : [];
@@ -37,57 +28,33 @@ function App() {
     return saved ? JSON.parse(saved) : [];
   });
 
-  // Track page views
-  const location = useLocation();
-  useEffect(() => {
-    trackPageView(location.pathname);
-  }, [location.pathname]);
-
-  // Load products and categories from API
+  // Load products from API (cached in localStorage for 5 minutes)
   useEffect(() => {
     const fetchData = async () => {
       try {
         // Clear any stale/error cache from localStorage
         try {
-          const oldCatCache = JSON.parse(localStorage.getItem('sadaat_categories_cache'));
           const oldProdCache = JSON.parse(localStorage.getItem('sadaat_products_cache'));
-          if (oldCatCache && !Array.isArray(oldCatCache.data)) localStorage.removeItem('sadaat_categories_cache');
           if (oldProdCache && !Array.isArray(oldProdCache.data)) localStorage.removeItem('sadaat_products_cache');
         } catch { /* ignore parse errors */ }
 
         const cachedProducts = localStorage.getItem('sadaat_products_cache');
-        const cachedCategories = localStorage.getItem('sadaat_categories_cache');
 
-        if (cachedProducts && cachedCategories) {
+        if (cachedProducts) {
           const prodCache = JSON.parse(cachedProducts);
-          const catCache = JSON.parse(cachedCategories);
-          const now = Date.now();
-
-          if (now - prodCache.timestamp < 300000 && now - catCache.timestamp < 300000) {
+          if (Date.now() - prodCache.timestamp < 300000) {
             setProducts(prodCache.data);
-            setCategories(catCache.data);
-            setLoading(false);
             return;
           }
         }
 
-        const [categoriesData, productsData, stats] = await Promise.all([
-          fetchCategories(),
-          fetchProducts(),
-          fetchProductStats().catch(() => ({})),
-        ]);
-
-        const validCategories = Array.isArray(categoriesData) ? categoriesData : [];
-        setCategories(validCategories);
-        localStorage.setItem('sadaat_categories_cache', JSON.stringify({
-          data: validCategories,
-          timestamp: Date.now()
-        }));
+        const productsData = await fetchProducts({ limit: 50 });
 
         const rawProducts = Array.isArray(productsData) ? productsData : (productsData?.products || []);
         const mappedProducts = rawProducts.map(p => ({
           id: p._id,
           name: p.name,
+          slug: p.slug,
           price: p.price,
           category: p.category,
           mainImage: p.mainImage,
@@ -96,7 +63,6 @@ function App() {
           createdAt: p.createdAt,
         }));
         setProducts(mappedProducts);
-        setProductStats(typeof stats === 'object' && !Array.isArray(stats) ? stats : {});
 
         localStorage.setItem('sadaat_products_cache', JSON.stringify({
           data: mappedProducts,
@@ -104,8 +70,6 @@ function App() {
         }));
       } catch (err) {
         console.error("Error loading data from API:", err);
-      } finally {
-        setLoading(false);
       }
     };
 
@@ -121,7 +85,6 @@ function App() {
   }, [favorites]);
 
   const handleAddToCart = (product, quantity = 1) => {
-    trackAddToCart(product.id, product.name, quantity);
     const existingItem = cart.find((item) => item.id === product.id);
     if (existingItem) {
       setCart(
@@ -146,8 +109,6 @@ function App() {
   };
 
   const removeFromCart = (productId) => {
-    const item = cart.find(i => i.id === productId);
-    if (item) trackRemoveFromCart(item.id, item.name);
     setCart(cart.filter((item) => item.id !== productId));
   };
 
@@ -167,7 +128,6 @@ function App() {
         <Navigation
           cartCount={cart.length}
           favCount={favorites.length}
-          categories={categories}
         />
 
         <main>
@@ -178,9 +138,7 @@ function App() {
               element={
                 <Home
                   products={products}
-                  categories={categories}
                   handleAddToCart={handleAddToCart}
-                  productStats={productStats}
                   toggleFavorite={toggleFavorite}
                   favorites={favorites}
                 />
@@ -201,10 +159,7 @@ function App() {
               path="/products"
               element={
                 <AllProducts
-                  products={products}
-                  categories={categories}
                   handleAddToCart={handleAddToCart}
-                  productStats={productStats}
                   toggleFavorite={toggleFavorite}
                   favorites={favorites}
                 />
@@ -234,13 +189,8 @@ function App() {
                 />
               }
             />
-            <Route path="/blog" element={<Blog />} />
-            <Route path="/blog/:slug" element={<BlogPost />} />
             <Route path="/admin/login" element={<AdminLogin />} />
             <Route path="/admin/dashboard" element={<AdminDashboard />} />
-            <Route path="/admin/analytics" element={<AnalyticsDashboard />} />
-            <Route path="/admin/reports" element={<Reports />} />
-            <Route path="/admin/posts" element={<AdminPosts />} />
           </Routes>
           </Suspense>
         </main>

@@ -24,7 +24,7 @@ export default function ProductCard({ product, onAddToCart, isFavorite, onToggle
   return (
     <div className="group">
       {/* Image */}
-      <Link to={`/product/${product.slug}`} className="block relative aspect-[3/4] overflow-hidden mb-3 bg-gray-100">
+      <Link to={`/product/${product.slug}`} className="block relative aspect-square sm:aspect-[3/4] overflow-hidden mb-1.5 sm:mb-3 bg-gray-100">
         <img
           src={getOptimizedProductImage(selectedImage, 400)}
           alt={product.name}
@@ -34,7 +34,7 @@ export default function ProductCard({ product, onAddToCart, isFavorite, onToggle
         {/* Tag Badge */}
         {tag && (
           <span
-            className="absolute top-3 left-3 px-3 py-1 text-[10px] font-bold tracking-wider uppercase"
+            className="absolute top-1.5 left-1.5 sm:top-3 sm:left-3 px-1.5 py-0.5 sm:px-3 sm:py-1 text-[8px] sm:text-[10px] font-semibold tracking-wider uppercase"
             style={{ backgroundColor: tagColors[tag.key].bg, color: tagColors[tag.key].text }}
           >
             {tag.label}
@@ -43,9 +43,9 @@ export default function ProductCard({ product, onAddToCart, isFavorite, onToggle
         {onToggleFavorite && (
           <button
             onClick={(e) => { e.preventDefault(); onToggleFavorite(product); }}
-            className="absolute top-3 right-3 w-10 h-10 flex items-center justify-center bg-brand-cream/80 hover:bg-brand-cream rounded-full transition-colors"
+            className="absolute top-1.5 right-1.5 sm:top-3 sm:right-3 w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center bg-brand-cream/80 hover:bg-brand-cream rounded-full transition-colors"
           >
-            <svg className="w-4 h-4" viewBox="0 0 24 24" fill={isFavorite ? "currentColor" : "none"} stroke="currentColor" strokeWidth={2}>
+            <svg className="w-3.5 h-3.5 sm:w-4 sm:h-4" viewBox="0 0 24 24" fill={isFavorite ? "currentColor" : "none"} stroke="currentColor" strokeWidth={2}>
               <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
             </svg>
           </button>
@@ -54,7 +54,7 @@ export default function ProductCard({ product, onAddToCart, isFavorite, onToggle
 
       {/* Thumbnails */}
       {product.thumbnails && product.thumbnails.length > 0 && (
-        <div className="flex gap-1.5 mb-3">
+        <div className="hidden sm:flex gap-1.5 mb-3">
           {[product.mainImage, ...product.thumbnails]
             .filter(Boolean)
             .slice(0, 4)
@@ -79,18 +79,18 @@ export default function ProductCard({ product, onAddToCart, isFavorite, onToggle
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
           <Link to={`/product/${product.slug}`}>
-            <h3 className="text-sm font-medium truncate hover:underline">
+            <h3 className="text-[11px] sm:text-sm font-medium leading-tight truncate hover:underline">
               {product.name}
             </h3>
           </Link>
-          <p className="text-sm text-gray-500">Rs. {product.price}</p>
+          <p className="text-[11px] sm:text-sm text-gray-500">Rs. {product.price}</p>
         </div>
         <button
           onClick={() => onAddToCart(product)}
-          className="shrink-0 w-10 h-10 flex items-center justify-center border border-gray-200 rounded-full hover:bg-brand-black hover:text-brand-cream hover:border-brand-black transition-all"
+          className="shrink-0 w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center border border-gray-200 rounded-full hover:bg-brand-black hover:text-brand-cream hover:border-brand-black transition-all"
           title="Add to cart"
         >
-          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg className="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 4v16m8-8H4" />
           </svg>
         </button>

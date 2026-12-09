@@ -1,22 +1,21 @@
-import mongoose from 'mongoose';
+import { createClient } from '@libsql/client';
 
-let cached = null;
+let client = null;
 
-const connectDB = async () => {
-  if (cached) return cached;
+// Lazily-created singleton so tests can point TURSO_DATABASE_URL at a local file.
+export function getDb() {
+  if (client) return client;
 
-  const uri = process.env.MONGODB_URI;
-  if (!uri) {
-    throw new Error('MONGODB_URI env var is not set');
+  const url = process.env.TURSO_DATABASE_URL;
+  if (!url) {
+    throw new Error('TURSO_DATABASE_URL env var is not set');
   }
 
-  const conn = await mongoose.connect(uri, {
-    serverSelectionTimeoutMS: 5000,
-    connectTimeoutMS: 5000,
+  client = createClient({
+    url,
+    authToken: process.env.TURSO_AUTH_TOKEN || undefined,
   });
+  return client;
+}
 
-  cached = conn;
-  return conn;
-};
-
-export default connectDB;
+export default getDb;

@@ -1,13 +1,12 @@
-import connectDB from './_lib/db.js';
+import { getDb } from './_lib/db.js';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import { verifyToken } from './_lib/auth.js';
 import { checkRateLimit, resetRateLimit } from './_lib/rateLimit.js';
-import User from './_lib/models/User.js';
 
 export default async function handler(req, res) {
   try {
-    await connectDB();
+    const db = getDb();
 
     if (req.method === 'POST') {
       const { refreshToken } = req.body;
@@ -36,7 +35,11 @@ export default async function handler(req, res) {
         // Sanitize email
         const cleanEmail = email.toLowerCase().trim();
 
-        const user = await User.findOne({ email: cleanEmail });
+        const result = await db.execute({
+          sql: 'SELECT * FROM users WHERE email = ?',
+          args: [cleanEmail],
+        });
+        const user = result.rows[0];
         if (!user || !(await bcrypt.compare(password, user.password))) {
           console.log(`Failed login attempt for ${cleanEmail} from IP: ${rateLimit.ip}`);
           return res.status(401).json({ error: 'Invalid credentials' });
@@ -46,17 +49,17 @@ export default async function handler(req, res) {
         resetRateLimit(rateLimit.ip);
 
         const accessToken = jwt.sign(
-          { userId: user._id, email: user.email, role: user.role },
+          { userId: String(user.id), email: user.email, role: user.role },
           process.env.JWT_SECRET,
           { expiresIn: '15m' }
         );
         const newRefreshToken = jwt.sign(
-          { userId: user._id },
+          { userId: String(user.id) },
           process.env.JWT_REFRESH_SECRET,
           { expiresIn: '7d' }
         );
 
-        return res.json({ accessToken, refreshToken: newRefreshToken, user: { id: user._id, email: user.email, role: user.role } });
+        return res.json({ accessToken, refreshToken: newRefreshToken, user: { id: String(user.id), email: user.email, role: user.role } });
       }
 
       // POST /api/auth/refresh
@@ -67,16 +70,20 @@ export default async function handler(req, res) {
 
         try {
           const decoded = jwt.verify(refreshToken, process.env.JWT_REFRESH_SECRET);
-          const user = await User.findById(decoded.userId);
+          const result = await db.execute({
+            sql: 'SELECT * FROM users WHERE id = ?',
+            args: [decoded.userId],
+          });
+          const user = result.rows[0];
           if (!user) return res.status(401).json({ error: 'User not found' });
 
           const accessToken = jwt.sign(
-            { userId: user._id, email: user.email, role: user.role },
+            { userId: String(user.id), email: user.email, role: user.role },
             process.env.JWT_SECRET,
             { expiresIn: '15m' }
           );
           const newRefreshToken = jwt.sign(
-            { userId: user._id },
+            { userId: String(user.id) },
             process.env.JWT_REFRESH_SECRET,
             { expiresIn: '7d' }
           );
@@ -100,10 +107,14 @@ export default async function handler(req, res) {
       const user = verifyToken(req);
       if (!user) return res.status(401).json({ error: 'Unauthorized' });
 
-      const dbUser = await User.findById(user.userId);
+      const result = await db.execute({
+        sql: 'SELECT * FROM users WHERE id = ?',
+        args: [user.userId],
+      });
+      const dbUser = result.rows[0];
       if (!dbUser) return res.status(404).json({ error: 'User not found' });
 
-      return res.json({ _id: dbUser._id, email: dbUser.email, role: dbUser.role });
+      return res.json({ _id: String(dbUser.id), email: dbUser.email, role: dbUser.role });
     }
 
     res.status(405).json({ error: 'Method not allowed' });

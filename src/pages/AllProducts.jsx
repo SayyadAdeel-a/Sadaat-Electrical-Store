@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 import { fetchProducts, fetchCategories } from "../lib/api";
 import ProductCard from "../components/ProductCard";
 
@@ -12,7 +12,6 @@ const fallbackCategories = [
 
 export default function AllProducts({ handleAddToCart, toggleFavorite, favorites }) {
   const location = useLocation();
-  const navigate = useNavigate();
   const debounceRef = useRef(null);
   const [products, setProducts] = useState([]);
   const [categories, setCategories] = useState(fallbackCategories);
@@ -98,28 +97,28 @@ export default function AllProducts({ handleAddToCart, toggleFavorite, favorites
   return (
     <div className="min-h-screen" style={{backgroundColor: '#ffffff'}}>
       {/* Hero Header */}
-      <section className="relative py-16 lg:py-24 overflow-hidden" style={{background: 'linear-gradient(135deg, #0A0A0A 0%, #111827 100%)'}}>
+      <section className="relative py-4 sm:py-6 lg:py-8 overflow-hidden" style={{background: 'linear-gradient(135deg, #0A0A0A 0%, #111827 100%)'}}>
         <div className="absolute inset-0 opacity-30">
           <img src={currentCategory.image} alt="" loading="lazy" className="w-full h-full object-cover" />
         </div>
         <div className="absolute inset-0 bg-gradient-to-r from-black/80 to-black/40" />
-        <div className="relative max-w-7xl mx-auto px-4 lg:px-8">
-          <span className="inline-block px-4 py-1.5 text-[10px] font-bold tracking-[0.2em] uppercase rounded-full mb-4" style={{backgroundColor: 'rgba(0,102,179,0.2)', color: '#4da6ff'}}>
+        <div className="relative max-w-7xl mx-auto px-4 lg:px-6">
+          <span className="inline-block px-2.5 py-0.5 sm:px-4 sm:py-1.5 text-[9px] sm:text-[10px] font-semibold tracking-[0.12em] uppercase rounded-full mb-2 sm:mb-4" style={{backgroundColor: 'rgba(0,102,179,0.2)', color: '#4da6ff'}}>
             Collection
           </span>
-          <h1 className="text-4xl lg:text-5xl font-bold text-white mb-2">
+          <h1 className="text-lg sm:text-2xl lg:text-3xl font-semibold text-white mb-1 sm:mb-2">
             {selectedCategory === 'all' ? 'All Products' : currentCategory.name}
           </h1>
-          <p className="text-base text-gray-400">
+          <p className="text-xs sm:text-base text-gray-400">
             {total} {total === 1 ? "product" : "products"} available
           </p>
         </div>
       </section>
 
       {/* Search & Sort Bar */}
-      <section className="py-6" style={{backgroundColor: '#f8fafc'}}>
-        <div className="max-w-7xl mx-auto px-4 lg:px-8">
-          <div className="flex flex-col md:flex-row gap-4 items-center justify-between">
+      <section className="py-3 sm:py-6" style={{backgroundColor: '#f8fafc'}}>
+        <div className="max-w-7xl mx-auto px-4 lg:px-6">
+          <div className="flex flex-col md:flex-row gap-3 sm:gap-4 items-center justify-between">
             {/* Search */}
             <div className="relative flex-1 max-w-md w-full">
               <input
@@ -127,21 +126,21 @@ export default function AllProducts({ handleAddToCart, toggleFavorite, favorites
                 placeholder="Search products..."
                 value={searchInput}
                 onChange={(e) => setSearchInput(e.target.value)}
-                className="w-full px-5 py-3 pr-12 bg-white border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full px-3.5 py-2 pr-10 sm:px-5 sm:py-2.5 lg:py-3 sm:pr-12 bg-white border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                 style={{borderColor: '#e5e7eb'}}
               />
-              <svg className="absolute right-4 top-3.5 w-4 h-4" style={{color: '#9ca3af'}} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="absolute right-3.5 sm:right-4 top-3 sm:top-3.5 w-4 h-4" style={{color: '#9ca3af'}} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
               </svg>
             </div>
 
             {/* Sort */}
-            <div className="flex items-center gap-3">
-              <span className="text-xs font-medium" style={{color: '#6b7280'}}>Sort by:</span>
+            <div className="flex items-center gap-3 w-full md:w-auto">
+              <span className="text-xs font-medium shrink-0" style={{color: '#6b7280'}}>Sort by:</span>
               <select
                 value={sortBy}
                 onChange={(e) => handleFilterChange({ sort: e.target.value })}
-                className="px-4 py-3 bg-white border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="flex-1 md:flex-none px-3 py-2 sm:px-4 sm:py-2.5 lg:py-3 bg-white border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
                 style={{borderColor: '#e5e7eb'}}
               >
                 <option value="latest">Latest</option>
@@ -154,17 +153,37 @@ export default function AllProducts({ handleAddToCart, toggleFavorite, favorites
         </div>
       </section>
 
+      {/* Category Pills (scrollable on mobile) */}
+      <section className="py-2.5 sm:py-4" style={{backgroundColor: '#ffffff', borderBottom: '1px solid #e5e7eb'}}>
+        <div className="max-w-7xl mx-auto px-4 lg:px-6">
+          <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1 -mx-4 px-4 lg:mx-0 lg:px-0">
+            {categories.map((cat) => (
+              <button
+                key={cat.slug}
+                onClick={() => handleFilterChange({ category: cat.slug })}
+                className="shrink-0 px-3 py-1 sm:px-4 sm:py-2 rounded-full text-[10px] sm:text-xs font-semibold tracking-wider uppercase transition-colors min-h-[34px] sm:min-h-[44px] flex items-center"
+                style={selectedCategory === cat.slug
+                  ? {backgroundColor: '#0066B3', color: '#ffffff'}
+                  : {backgroundColor: '#f8fafc', color: '#374151', border: '1px solid #e5e7eb'}}
+              >
+                {cat.name}
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Products Grid */}
-      <section className="py-10 lg:py-14">
-        <div className="max-w-7xl mx-auto px-4 lg:px-8">
+      <section className="py-4 sm:py-8 lg:py-10">
+        <div className="max-w-7xl mx-auto px-3 sm:px-4 lg:px-6">
           {loading ? (
-            <div className="text-center py-24">
+            <div className="text-center py-8">
               <div className="w-10 h-10 border-3 border-gray-200 border-t-blue-600 rounded-full animate-spin mx-auto" />
               <p className="text-sm mt-4" style={{color: '#6b7280'}}>Loading products...</p>
             </div>
           ) : products.length > 0 ? (
             <>
-              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 lg:gap-6">
+              <div className="grid grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-4 lg:gap-5">
                 {products.map((product) => (
                   <ProductCard
                     key={product.id}
@@ -178,11 +197,11 @@ export default function AllProducts({ handleAddToCart, toggleFavorite, favorites
 
               {/* Pagination */}
               {totalPages > 1 && (
-                <div className="flex justify-center items-center gap-2 mt-12 pt-8" style={{borderTop: '1px solid #e5e7eb'}}>
+                <div className="flex flex-wrap justify-center items-center gap-1.5 sm:gap-2 mt-6 pt-6 sm:mt-8 sm:pt-8" style={{borderTop: '1px solid #e5e7eb'}}>
                   <button
                     onClick={() => handlePageChange(page - 1)}
                     disabled={page === 1}
-                    className="w-11 h-11 flex items-center justify-center text-sm font-medium border rounded-lg hover:border-blue-600 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+                    className="w-8 h-8 sm:w-11 sm:h-11 flex items-center justify-center text-xs sm:text-sm font-medium border rounded-lg hover:border-blue-600 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
                     style={{borderColor: '#e5e7eb'}}
                   >
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -204,7 +223,7 @@ export default function AllProducts({ handleAddToCart, toggleFavorite, favorites
                       <button
                         key={pageNum}
                         onClick={() => handlePageChange(pageNum)}
-                        className="w-11 h-11 text-sm font-medium rounded-lg transition-all"
+                        className="w-8 h-8 sm:w-11 sm:h-11 text-xs sm:text-sm font-medium rounded-lg transition-all"
                         style={page === pageNum ? 
                           {backgroundColor: '#0066B3', color: '#ffffff'} : 
                           {border: '1px solid #e5e7eb', color: '#374151'}
@@ -217,7 +236,7 @@ export default function AllProducts({ handleAddToCart, toggleFavorite, favorites
                   <button
                     onClick={() => handlePageChange(page + 1)}
                     disabled={page === totalPages}
-                    className="w-11 h-11 flex items-center justify-center text-sm font-medium border rounded-lg hover:border-blue-600 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+                    className="w-8 h-8 sm:w-11 sm:h-11 flex items-center justify-center text-xs sm:text-sm font-medium border rounded-lg hover:border-blue-600 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
                     style={{borderColor: '#e5e7eb'}}
                   >
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -232,7 +251,7 @@ export default function AllProducts({ handleAddToCart, toggleFavorite, favorites
               </p>
             </>
           ) : (
-            <div className="text-center py-24">
+            <div className="text-center py-8">
               <svg className="w-16 h-16 mx-auto mb-4" style={{color: '#d1d5db'}} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
               </svg>

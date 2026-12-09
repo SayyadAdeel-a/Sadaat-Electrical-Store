@@ -1,7 +1,5 @@
-import connectDB from './_lib/db.js';
+import { getDb } from './_lib/db.js';
 import { verifyToken } from './_lib/auth.js';
-import Product from './_lib/models/Product.js';
-import Category from './_lib/models/Category.js';
 
 function slugify(text) {
   return text
@@ -14,37 +12,105 @@ function slugify(text) {
     + '-' + Date.now().toString(36);
 }
 
-// In-memory cache for product count (resets on cold start, which is fine for Vercel)
-let productCountCache = { count: null, timestamp: 0 };
-const CACHE_TTL = 60 * 1000; // 1 minute
-
-async function getProductCount() {
-  const now = Date.now();
-  if (productCountCache.count !== null && now - productCountCache.timestamp < CACHE_TTL) {
-    return productCountCache.count;
+function parseThumbnails(raw) {
+  try {
+    const parsed = JSON.parse(raw || '[]');
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
   }
-  const count = await Product.countDocuments();
-  productCountCache = { count, timestamp: now };
-  return count;
 }
+
+// Row -> API shape (keeps _id for backward compatibility with the frontend)
+function toProduct(row) {
+  if (!row) return null;
+  return {
+    _id: String(row.id),
+    id: String(row.id),
+    name: row.name,
+    slug: row.slug,
+    price: Number(row.price),
+    category: row.category,
+    mainImage: row.main_image || undefined,
+    thumbnails: parseThumbnails(row.thumbnails),
+    description: row.description || undefined,
+    createdAt: row.created_at,
+    updatedAt: row.updated_at,
+  };
+}
+
+function toCategory(row) {
+  if (!row) return null;
+  return {
+    _id: String(row.id),
+    id: String(row.id),
+    slug: row.slug,
+    name: row.name,
+    icon: row.icon || undefined,
+    createdAt: row.created_at,
+    updatedAt: row.updated_at,
+  };
+}
+
+function escapeLike(term) {
+  return term.replace(/[\\%_]/g, (ch) => '\\' + ch);
+}
+
+function parseId(id) {
+  const n = Number(id);
+  return Number.isInteger(n) && n > 0 ? n : null;
+}
+
+const SORTS = {
+  'price-low': 'price ASC',
+  'price-high': 'price DESC',
+  'name': 'name ASC',
+};
 
 export default async function handler(req, res) {
   try {
-    await connectDB();
+    const db = getDb();
 
-    // Admin: GET /api/products?admin=true - all products
+    // Admin: GET /api/products?admin=true[&page=1&limit=50] - all or paginated products
     if (req.method === 'GET' && req.query?.admin === 'true') {
       const user = verifyToken(req);
       if (!user) return res.status(401).json({ error: 'Unauthorized' });
-      const products = await Product.find().sort({ createdAt: -1 });
+      const limit = parseInt(req.query.limit);
+      if (limit > 0) {
+        const page = Math.max(1, parseInt(req.query.page) || 1);
+        const lim = Math.min(100, limit);
+        const [productsRes, countRes] = await Promise.all([
+          db.execute({
+            sql: 'SELECT * FROM products ORDER BY created_at DESC, id DESC LIMIT ? OFFSET ?',
+            args: [lim, (page - 1) * lim],
+          }),
+          db.execute('SELECT COUNT(*) AS total FROM products'),
+        ]);
+        const total = Number(countRes.rows[0]?.total || 0);
+        return res.json({
+          products: productsRes.rows.map(toProduct),
+          total,
+          page,
+          totalPages: Math.ceil(total / lim),
+          limit: lim,
+        });
+      }
+      const productsRes = await db.execute('SELECT * FROM products ORDER BY created_at DESC, id DESC');
+      const products = productsRes.rows.map(toProduct);
       return res.json({ products, total: products.length });
     }
 
     // Public: GET /api/products?id=xxx or ?slug=xxx - single product
     if (req.method === 'GET' && (req.query?.id || req.query?.slug)) {
-      const product = req.query.id
-        ? await Product.findById(req.query.id)
-        : await Product.findOne({ slug: req.query.slug });
+      let result;
+      if (req.query.id) {
+        const pid = parseId(req.query.id);
+        if (!pid) return res.status(404).json({ error: 'Not found' });
+        result = await db.execute({ sql: 'SELECT * FROM products WHERE id = ?', args: [pid] });
+      } else {
+        result = await db.execute({ sql: 'SELECT * FROM products WHERE slug = ?', args: [req.query.slug] });
+      }
+      const product = toProduct(result.rows[0]);
       if (!product) return res.status(404).json({ error: 'Not found' });
       res.setHeader('Cache-Control', 'public, s-maxage=120, stale-while-revalidate=600');
       return res.json(product);
@@ -54,60 +120,59 @@ export default async function handler(req, res) {
     if (req.method === 'GET' && !req.query?.categories) {
       const page = Math.max(1, parseInt(req.query.page) || 1);
       const limit = Math.min(50, Math.max(1, parseInt(req.query.limit) || 12));
-      const skip = (page - 1) * limit;
       const { category, search, sort } = req.query;
 
-      // Build filter
-      const filter = {};
-      if (category && category !== 'all') filter.category = category;
+      const conditions = [];
+      const args = [];
+      if (category && category !== 'all') {
+        conditions.push('category = ?');
+        args.push(category);
+      }
       if (search) {
-        filter.$or = [
-          { name: { $regex: search, $options: 'i' } },
-          { description: { $regex: search, $options: 'i' } },
-        ];
+        const pattern = '%' + escapeLike(String(search)) + '%';
+        conditions.push("(name LIKE ? ESCAPE '\\' OR description LIKE ? ESCAPE '\\')");
+        args.push(pattern, pattern);
       }
+      const where = conditions.length ? 'WHERE ' + conditions.join(' AND ') : '';
+      const orderBy = SORTS[sort] || 'created_at DESC, id DESC';
 
-      // Build sort
-      let sortOption = { createdAt: -1 };
-      if (sort === 'price-low') sortOption = { price: 1 };
-      else if (sort === 'price-high') sortOption = { price: -1 };
-
-      const [products, total] = await Promise.all([
-        Product.find(filter).sort(sortOption).skip(skip).limit(limit),
-        Product.countDocuments(filter),
+      const [productsRes, countRes] = await Promise.all([
+        db.execute({
+          sql: `SELECT * FROM products ${where} ORDER BY ${orderBy} LIMIT ? OFFSET ?`,
+          args: [...args, limit, (page - 1) * limit],
+        }),
+        db.execute({ sql: `SELECT COUNT(*) AS total FROM products ${where}`, args }),
       ]);
+      const total = Number(countRes.rows[0]?.total || 0);
 
-      for (const product of products) {
-        if (!product.slug) {
-          product.slug = slugify(product.name);
-          await product.save();
-        }
-      }
-
-      const totalPages = Math.ceil(total / limit);
-
-      // Cache control headers
       res.setHeader('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300');
-
-      return res.json({ products, total, page, totalPages, limit });
+      return res.json({
+        products: productsRes.rows.map(toProduct),
+        total,
+        page,
+        totalPages: Math.ceil(total / limit),
+        limit,
+      });
     }
 
     // Public: GET /api/products?categories=true - all categories
     if (req.method === 'GET' && req.query?.categories === 'true') {
-      const categories = await Category.find().sort({ createdAt: 1 });
+      const categoriesRes = await db.execute('SELECT * FROM categories ORDER BY created_at ASC, id ASC');
       res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=600');
-      return res.json(categories);
+      return res.json(categoriesRes.rows.map(toCategory));
     }
 
     // Admin: POST /api/products?backfill-slugs=true - assign slugs to products missing them
     if (req.method === 'POST' && req.query?.['backfill-slugs'] === 'true') {
       const user = verifyToken(req);
       if (!user) return res.status(401).json({ error: 'Unauthorized' });
-      const products = await Product.find({ $or: [{ slug: { $exists: false } }, { slug: null }] });
+      const missing = await db.execute("SELECT id, name FROM products WHERE slug IS NULL OR slug = ''");
       let count = 0;
-      for (const product of products) {
-        product.slug = slugify(product.name);
-        await product.save();
+      for (const row of missing.rows) {
+        await db.execute({
+          sql: 'UPDATE products SET slug = ? WHERE id = ?',
+          args: [slugify(row.name) + '-' + row.id, row.id],
+        });
         count++;
       }
       return res.json({ success: true, updated: count });
@@ -118,43 +183,108 @@ export default async function handler(req, res) {
     if (!user) return res.status(401).json({ error: 'Unauthorized' });
 
     if (req.method === 'POST' && !req.query?.categories) {
-      const product = await Product.create(req.body);
-      productCountCache.count = null; // Invalidate cache
-      return res.status(201).json(product);
+      const { name, price, category } = req.body || {};
+      if (!name || typeof name !== 'string' || price == null || isNaN(Number(price)) || !category) {
+        return res.status(400).json({ error: 'name, price and category are required' });
+      }
+      const slug = req.body.slug || slugify(name);
+      const inserted = await db.execute({
+        sql: `INSERT INTO products (name, slug, price, category, main_image, thumbnails, description)
+              VALUES (?, ?, ?, ?, ?, ?, ?)`,
+        args: [
+          name,
+          slug,
+          Number(price),
+          category,
+          req.body.mainImage || null,
+          JSON.stringify(Array.isArray(req.body.thumbnails) ? req.body.thumbnails : []),
+          req.body.description || null,
+        ],
+      });
+      const created = await db.execute({
+        sql: 'SELECT * FROM products WHERE id = ?',
+        args: [Number(inserted.lastInsertRowid)],
+      });
+      return res.status(201).json(toProduct(created.rows[0]));
     }
 
     if (req.method === 'POST' && req.query?.categories === 'true') {
-      const category = await Category.create(req.body);
-      return res.status(201).json(category);
+      const { name, slug } = req.body || {};
+      if (!name || !slug) {
+        return res.status(400).json({ error: 'name and slug are required' });
+      }
+      const inserted = await db.execute({
+        sql: 'INSERT INTO categories (name, slug, icon) VALUES (?, ?, ?)',
+        args: [name, slug, req.body.icon || null],
+      });
+      const created = await db.execute({
+        sql: 'SELECT * FROM categories WHERE id = ?',
+        args: [Number(inserted.lastInsertRowid)],
+      });
+      return res.status(201).json(toCategory(created.rows[0]));
     }
 
     if (req.method === 'PUT' && !req.query?.categories) {
       const { id, ...data } = req.body;
-      const product = await Product.findByIdAndUpdate(id, data, { new: true });
-      if (!product) return res.status(404).json({ error: 'Not found' });
-      return res.json(product);
+      const pid = parseId(id);
+      if (!pid) return res.status(404).json({ error: 'Not found' });
+      const existing = await db.execute({ sql: 'SELECT id FROM products WHERE id = ?', args: [pid] });
+      if (!existing.rows.length) return res.status(404).json({ error: 'Not found' });
+
+      const fields = [];
+      const args = [];
+      const set = (col, val) => { fields.push(col + ' = ?'); args.push(val); };
+      if (data.name !== undefined) set('name', data.name);
+      if (data.slug !== undefined) set('slug', data.slug);
+      if (data.price !== undefined) set('price', Number(data.price));
+      if (data.category !== undefined) set('category', data.category);
+      if (data.mainImage !== undefined) set('main_image', data.mainImage || null);
+      if (data.description !== undefined) set('description', data.description || null);
+      if (data.thumbnails !== undefined) set('thumbnails', JSON.stringify(Array.isArray(data.thumbnails) ? data.thumbnails : []));
+      fields.push('updated_at = CURRENT_TIMESTAMP');
+      args.push(pid);
+
+      await db.execute({ sql: `UPDATE products SET ${fields.join(', ')} WHERE id = ?`, args });
+      const updated = await db.execute({ sql: 'SELECT * FROM products WHERE id = ?', args: [pid] });
+      return res.json(toProduct(updated.rows[0]));
     }
 
     if (req.method === 'PUT' && req.query?.categories === 'true') {
       const { id, ...data } = req.body;
-      const category = await Category.findByIdAndUpdate(id, data, { new: true });
-      if (!category) return res.status(404).json({ error: 'Not found' });
-      return res.json(category);
+      const cid = parseId(id);
+      if (!cid) return res.status(404).json({ error: 'Not found' });
+      const existing = await db.execute({ sql: 'SELECT id FROM categories WHERE id = ?', args: [cid] });
+      if (!existing.rows.length) return res.status(404).json({ error: 'Not found' });
+
+      const fields = [];
+      const args = [];
+      const set = (col, val) => { fields.push(col + ' = ?'); args.push(val); };
+      if (data.name !== undefined) set('name', data.name);
+      if (data.slug !== undefined) set('slug', data.slug);
+      if (data.icon !== undefined) set('icon', data.icon || null);
+      fields.push('updated_at = CURRENT_TIMESTAMP');
+      args.push(cid);
+
+      await db.execute({ sql: `UPDATE categories SET ${fields.join(', ')} WHERE id = ?`, args });
+      const updated = await db.execute({ sql: 'SELECT * FROM categories WHERE id = ?', args: [cid] });
+      return res.json(toCategory(updated.rows[0]));
     }
 
     if (req.method === 'DELETE' && !req.query?.categories) {
-      await Product.findByIdAndDelete(req.body.id);
-      productCountCache.count = null; // Invalidate cache
+      await db.execute({ sql: 'DELETE FROM products WHERE id = ?', args: [parseId(req.body.id) || 0] });
       return res.json({ success: true });
     }
 
     if (req.method === 'DELETE' && req.query?.categories === 'true') {
-      await Category.findByIdAndDelete(req.body.id);
+      await db.execute({ sql: 'DELETE FROM categories WHERE id = ?', args: [parseId(req.body.id) || 0] });
       return res.json({ success: true });
     }
 
     res.status(405).json({ error: 'Method not allowed' });
   } catch (err) {
+    if (String(err.message || '').includes('UNIQUE')) {
+      return res.status(409).json({ error: 'Slug already exists' });
+    }
     return res.status(500).json({ error: err.message });
   }
 }

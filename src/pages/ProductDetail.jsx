@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { trackProductView } from "../lib/analytics";
 import { fetchProductBySlug } from "../lib/api";
 import { getOptimizedProductImage } from "../lib/images";
 
@@ -17,13 +16,11 @@ export default function ProductDetail({ products, handleAddToCart, toggleFavorit
     if (foundProduct) {
       setProduct(foundProduct);
       setSelectedImage(foundProduct.mainImage || "");
-      trackProductView(foundProduct.id, foundProduct.name);
     } else if (slug) {
       fetchProductBySlug(slug).then((data) => {
         if (data && !data.error) {
           setProduct(data);
           setSelectedImage(data.mainImage || "");
-          trackProductView(data.id, data.name);
         }
       }).catch(() => {});
     }
@@ -64,8 +61,8 @@ Please respond, thanks!`;
   return (
     <div className="min-h-screen" style={{backgroundColor: '#ffffff'}}>
       {/* Breadcrumb */}
-      <div className="py-4" style={{borderBottom: '1px solid #f3f4f6'}}>
-        <div className="max-w-7xl mx-auto px-4 lg:px-8">
+      <div className="py-3" style={{borderBottom: '1px solid #f3f4f6'}}>
+        <div className="max-w-7xl mx-auto px-4 lg:px-6">
           <button
             onClick={() => navigate(-1)}
             className="text-sm font-medium hover:underline inline-flex items-center gap-1 min-h-[44px]"
@@ -79,8 +76,8 @@ Please respond, thanks!`;
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 lg:px-8 py-8 lg:py-12">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
+      <div className="max-w-7xl mx-auto px-4 lg:px-6 py-6 lg:py-8">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-12">
           {/* Images */}
           <div>
             <div className="aspect-square overflow-hidden mb-4 rounded-xl" style={{backgroundColor: '#f3f4f6'}}>
@@ -109,13 +106,13 @@ Please respond, thanks!`;
 
           {/* Info */}
           <div className="lg:sticky lg:top-24 lg:self-start">
-            <span className="text-xs font-bold tracking-[0.2em] uppercase mb-3 block" style={{color: '#0066B3'}}>
+            <span className="text-xs font-semibold tracking-[0.12em] uppercase mb-3 block" style={{color: '#0066B3'}}>
               {product.category}
             </span>
             <div className="flex items-start justify-between gap-4">
               <div>
-                <h1 className="text-2xl lg:text-3xl font-bold mb-2" style={{color: '#0A0A0A'}}>{product.name}</h1>
-                <p className="text-2xl font-bold" style={{color: '#0066B3'}}>Rs. {product.price}</p>
+                <h1 className="text-xl lg:text-2xl font-semibold mb-2" style={{color: '#0A0A0A'}}>{product.name}</h1>
+                <p className="text-xl font-semibold" style={{color: '#0066B3'}}>Rs. {product.price}</p>
               </div>
               <button onClick={() => toggleFavorite(product)}
                 className={`shrink-0 w-11 h-11 flex items-center justify-center border rounded-full transition-all hover:scale-110 ${
@@ -156,10 +153,10 @@ Please respond, thanks!`;
             </div>
 
             {/* Actions */}
-            <div className="flex gap-3 mb-8">
+            <div className="flex flex-col min-[420px]:flex-row gap-3 mb-6">
               <button
                 onClick={() => handleAddToCart(product)}
-                className="flex-1 py-4 rounded-xl text-sm font-bold tracking-wider uppercase transition-all hover:scale-[1.02] flex items-center justify-center gap-2"
+                className="flex-1 py-3 rounded-xl text-xs min-[420px]:text-sm font-semibold tracking-wider uppercase transition-all hover:scale-[1.02] flex items-center justify-center gap-2"
                 style={{backgroundColor: '#0066B3', color: '#ffffff'}}
               >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -169,7 +166,7 @@ Please respond, thanks!`;
               </button>
               <button
                 onClick={handleWhatsAppOrder}
-                className="flex-1 py-4 rounded-xl text-sm font-bold tracking-wider uppercase transition-all hover:scale-[1.02] flex items-center justify-center gap-2"
+                className="flex-1 py-3 rounded-xl text-xs min-[420px]:text-sm font-semibold tracking-wider uppercase transition-all hover:scale-[1.02] flex items-center justify-center gap-2"
                 style={{backgroundColor: '#25D366', color: '#ffffff'}}
               >
                 <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -209,9 +206,9 @@ Please respond, thanks!`;
 
         {/* Related */}
         {related.length > 0 && (
-          <section className="mt-16 lg:mt-20 pt-10 lg:pt-12" style={{borderTop: '1px solid #e5e7eb'}}>
-            <h2 className="text-xl font-bold mb-6" style={{color: '#0A0A0A'}}>You Might Also Like</h2>
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
+          <section className="mt-10 lg:mt-20 pt-10 lg:pt-12" style={{borderTop: '1px solid #e5e7eb'}}>
+            <h2 className="text-xl font-semibold mb-6" style={{color: '#0A0A0A'}}>You Might Also Like</h2>
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5">
               {related.map((p) => (
                 <div
                   key={p.id}
