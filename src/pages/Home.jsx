@@ -106,6 +106,55 @@ export default function Home({ products, handleAddToCart, toggleFavorite, favori
         </div>
       </section>
 
+      {/* Categories - Tamkeen Style */}
+      <section className="py-8 lg:py-8" style={{backgroundColor: '#ffffff'}}>
+        <div className="max-w-7xl mx-auto px-4 lg:px-6">
+          <div className="flex items-center justify-between gap-3 mb-6">
+            <div>
+              <h2 className="text-xl lg:text-xl font-semibold" style={{color: '#0A0A0A'}}>Shop by Category</h2>
+              <p className="text-sm mt-1" style={{color: '#6b7280'}}>Browse our wide range of electrical products</p>
+            </div>
+            <button
+              onClick={() => navigate('/products')}
+              className="text-xs font-semibold tracking-wider uppercase flex items-center gap-1 hover:gap-2 transition-all shrink-0 whitespace-nowrap"
+              style={{color: '#0066B3'}}
+            >
+              View All
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+
+          <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-4">
+            {[
+              { name: 'Lighting', slug: 'lighting', image: '/images/led_split_screen_poster.webp' },
+              { name: 'Switches', slug: 'switches', image: '/images/switches_bedroom_split_screen.webp' },
+              { name: 'Wiring', slug: 'wiring', image: '/images/copper_wire_split_screen.webp' },
+              { name: 'Fans', slug: 'fans', image: '/images/split_screen_fan_poster.webp' },
+              { name: 'Appliances', slug: 'appliances', image: '/images/split_screen_heating_appliances_bathroom.webp' },
+              { name: 'Accessories', slug: 'accessories', image: '/images/pvc_conduit_split_screen.webp' },
+            ].map((cat, i) => (
+              <button
+                key={i}
+                onClick={() => navigate(`/products?category=${cat.slug}`)}
+                className="group relative overflow-hidden rounded-xl transition-all hover:shadow-lg hover:-translate-y-1 aspect-square"
+              >
+                <img 
+                  src={cat.image} 
+                  alt={cat.name}
+                  className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+                <div className="absolute bottom-0 left-0 right-0 p-3">
+                  <span className="text-xs font-semibold text-white tracking-wider uppercase">{cat.name}</span>
+                </div>
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Text Content Below Hero */}
       <div className="w-full" style={{backgroundColor: '#ffffff'}}>
         <div className="max-w-7xl mx-auto px-4 lg:px-6 pt-12 lg:pt-16 pb-8 lg:pb-10">
@@ -169,55 +218,6 @@ export default function Home({ products, handleAddToCart, toggleFavorite, favori
                   <p className="text-[10px] mt-0.5" style={{color: '#6b7280'}}>{feature.desc}</p>
                 </div>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Categories - Tamkeen Style */}
-      <section className="py-8 lg:py-8" style={{backgroundColor: '#ffffff'}}>
-        <div className="max-w-7xl mx-auto px-4 lg:px-6">
-          <div className="flex items-center justify-between gap-3 mb-6">
-            <div>
-              <h2 className="text-xl lg:text-xl font-semibold" style={{color: '#0A0A0A'}}>Shop by Category</h2>
-              <p className="text-sm mt-1" style={{color: '#6b7280'}}>Browse our wide range of electrical products</p>
-            </div>
-            <button
-              onClick={() => navigate('/products')}
-              className="text-xs font-semibold tracking-wider uppercase flex items-center gap-1 hover:gap-2 transition-all shrink-0 whitespace-nowrap"
-              style={{color: '#0066B3'}}
-            >
-              View All
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-              </svg>
-            </button>
-          </div>
-
-          <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-4">
-            {[
-              { name: 'Lighting', slug: 'lighting', image: '/images/led_split_screen_poster.webp' },
-              { name: 'Switches', slug: 'switches', image: '/images/switches_bedroom_split_screen.webp' },
-              { name: 'Wiring', slug: 'wiring', image: '/images/copper_wire_split_screen.webp' },
-              { name: 'Fans', slug: 'fans', image: '/images/split_screen_fan_poster.webp' },
-              { name: 'Appliances', slug: 'appliances', image: '/images/split_screen_heating_appliances_bathroom.webp' },
-              { name: 'Accessories', slug: 'accessories', image: '/images/pvc_conduit_split_screen.webp' },
-            ].map((cat, i) => (
-              <button
-                key={i}
-                onClick={() => navigate(`/products?category=${cat.slug}`)}
-                className="group relative overflow-hidden rounded-xl transition-all hover:shadow-lg hover:-translate-y-1 aspect-square"
-              >
-                <img 
-                  src={cat.image} 
-                  alt={cat.name}
-                  className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-                <div className="absolute bottom-0 left-0 right-0 p-3">
-                  <span className="text-xs font-semibold text-white tracking-wider uppercase">{cat.name}</span>
-                </div>
-              </button>
             ))}
           </div>
         </div>
