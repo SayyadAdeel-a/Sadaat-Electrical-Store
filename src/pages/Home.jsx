@@ -245,7 +245,11 @@ export default function Home({ products, handleAddToCart, toggleFavorite, favori
             </div>
 
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5">
-              {products.slice(0, 4).map((product) => (
+              {products.slice(0, 4).map((product) => {
+                const stock = product.stock !== undefined && product.stock !== null ? Number(product.stock) : null;
+                const isOutOfStock = stock === 0;
+                const isLowStock = stock !== null && stock > 0 && stock <= 5;
+                return (
                 <div
                   key={product.id}
                   onClick={() => navigate(`/product/${product.slug}`)}
@@ -259,6 +263,13 @@ export default function Home({ products, handleAddToCart, toggleFavorite, favori
                       alt={product.name}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
+                    {(isOutOfStock || isLowStock) && (
+                      <span className="absolute top-3 left-3 px-2 py-1 text-[10px] font-semibold tracking-wider uppercase rounded-full"
+                        style={isOutOfStock ? {backgroundColor: '#ef4444', color: '#ffffff'} : {backgroundColor: '#f59e0b', color: '#ffffff'}}
+                      >
+                        {isOutOfStock ? 'Out of Stock' : `Only ${stock} left`}
+                      </span>
+                    )}
                     {/* Wishlist button */}
                     <button
                       onClick={(e) => {
@@ -290,16 +301,18 @@ export default function Home({ products, handleAddToCart, toggleFavorite, favori
                     <button
                       onClick={(e) => {
                         e.stopPropagation();
-                        handleAddToCart(product);
+                        if (!isOutOfStock) handleAddToCart(product);
                       }}
-                      className="w-full mt-3 py-2.5 text-xs font-semibold tracking-wider uppercase rounded-lg transition-all hover:opacity-90"
-                      style={{backgroundColor: '#0066B3', color: '#0A0A0A'}}
+                      disabled={isOutOfStock}
+                      className={`w-full mt-3 py-2.5 text-xs font-semibold tracking-wider uppercase rounded-lg transition-all ${isOutOfStock ? 'opacity-50 cursor-not-allowed' : 'hover:opacity-90'}`}
+                      style={isOutOfStock ? {backgroundColor: '#9ca3af', color: '#ffffff'} : {backgroundColor: '#0066B3', color: '#0A0A0A'}}
                     >
-                      Add to Cart
+                      {isOutOfStock ? 'Out of Stock' : 'Add to Cart'}
                     </button>
                   </div>
                 </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         </section>
@@ -676,7 +689,11 @@ export default function Home({ products, handleAddToCart, toggleFavorite, favori
                 </button>
               </div>
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 lg:gap-5">
-                {mostSold.map((product) => (
+                {mostSold.map((product) => {
+                  const stock = product.stock !== undefined && product.stock !== null ? Number(product.stock) : null;
+                  const isOutOfStock = stock === 0;
+                  const isLowStock = stock !== null && stock > 0 && stock <= 5;
+                  return (
                   <div
                     key={product.id}
                     className="group cursor-pointer"
@@ -688,7 +705,14 @@ export default function Home({ products, handleAddToCart, toggleFavorite, favori
                         alt={product.name}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                       />
-                      {product.cartAdds > 0 && (
+                      {(isOutOfStock || isLowStock) && (
+                        <span className="absolute top-3 left-3 px-2 py-1 text-[10px] font-semibold tracking-wider uppercase rounded-full"
+                          style={isOutOfStock ? {backgroundColor: '#ef4444', color: '#ffffff'} : {backgroundColor: '#f59e0b', color: '#ffffff'}}
+                        >
+                          {isOutOfStock ? 'Out of Stock' : `Only ${stock} left`}
+                        </span>
+                      )}
+                      {product.cartAdds > 0 && !isOutOfStock && !isLowStock && (
                         <span className="absolute top-3 left-3 px-3 py-1 text-[10px] font-semibold tracking-wider uppercase rounded-full" style={{backgroundColor: '#0066B3', color: '#ffffff'}}>
                           Best Seller
                         </span>
@@ -706,7 +730,8 @@ export default function Home({ products, handleAddToCart, toggleFavorite, favori
                     <h3 className="text-sm font-medium truncate mb-1" style={{color: '#0A0A0A'}}>{product.name}</h3>
                     <p className="text-sm font-semibold" style={{color: '#0066B3'}}>Rs. {product.price}</p>
                   </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
           </section>

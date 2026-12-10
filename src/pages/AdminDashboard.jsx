@@ -17,10 +17,11 @@ export default function AdminDashboard() {
   const navigate = useNavigate();
 
   const [formData, setFormData] = useState({
-    name: "", price: "", category: "lighting", description: "", mainImage: "", thumbnails: "",
+    name: "", price: "", stock: "", category: "lighting", description: "", mainImage: "", thumbnails: [],
   });
   const [mainImageFile, setMainImageFile] = useState(null);
   const [thumbnailFiles, setThumbnailFiles] = useState([]);
+  const [existingThumbnails, setExistingThumbnails] = useState([]);
 
   useEffect(() => { checkUser(); }, []);
 
@@ -98,10 +99,6 @@ export default function AdminDashboard() {
     }
     if (!mainImageUrl) { alert("Please select a main image"); setLoading(false); return; }
 
-    let existingThumbnails = [];
-    if (formData.thumbnails && Array.isArray(formData.thumbnails)) {
-      existingThumbnails = formData.thumbnails.filter(t => typeof t === 'string' && t.startsWith('http'));
-    }
     for (const thumb of thumbnailFiles) {
       if (thumb.file && thumb.file instanceof File) {
         const url = await handleFileUpload(thumb.file);
@@ -110,8 +107,9 @@ export default function AdminDashboard() {
     }
     thumbnailUrls = [...existingThumbnails, ...thumbnailUrls];
 
+    const stockValue = parseInt(formData.stock) || 0;
     const productData = {
-      name: formData.name, price: parseInt(formData.price), category: formData.category,
+      name: formData.name, price: parseInt(formData.price), stock: stockValue, category: formData.category,
       description: formData.description, mainImage: mainImageUrl, thumbnails: thumbnailUrls,
     };
 
@@ -123,7 +121,8 @@ export default function AdminDashboard() {
         const result = await createProduct(productData);
         if (result.error) throw new Error(result.error);
       }
-      setFormData({ name: "", price: "", category: apiCategories[0]?.slug || "lighting", description: "", mainImage: "", thumbnails: [] });
+      setFormData({ name: "", price: "", stock: "", category: apiCategories[0]?.slug || "lighting", description: "", mainImage: "", thumbnails: [] });
+      setExistingThumbnails([]);
       setMainImageFile(null); setThumbnailFiles([]); setShowForm(false); setEditingProduct(null); setShowNewCategory(false);
       await loadProducts();
     } catch (err) { alert("Error: " + err.message); }
@@ -149,11 +148,13 @@ export default function AdminDashboard() {
 
   const handleEdit = (product) => {
     setEditingProduct(product);
+    const thumbs = Array.isArray(product.thumbnails) ? product.thumbnails : [];
     setFormData({
-      name: product.name, price: product.price.toString(), category: product.category,
+      name: product.name, price: product.price.toString(), stock: product.stock?.toString() || "", category: product.category,
       description: product.description || "", mainImage: product.mainImage || "",
-      thumbnails: Array.isArray(product.thumbnails) ? product.thumbnails : [],
+      thumbnails: [],
     });
+    setExistingThumbnails(thumbs);
     setMainImageFile(null); setThumbnailFiles([]); setShowForm(true); setShowNewCategory(false);
   };
 
@@ -246,7 +247,8 @@ export default function AdminDashboard() {
           </div>
           <button onClick={() => {
             setShowForm(!showForm); setEditingProduct(null);
-            setFormData({ name: "", price: "", category: "lighting", description: "", mainImage: "", thumbnails: [] });
+            setFormData({ name: "", price: "", stock: "", category: "lighting", description: "", mainImage: "", thumbnails: [] });
+            setExistingThumbnails([]);
             setMainImageFile(null); setThumbnailFiles([]); setShowNewCategory(false);
           }}
             className={`px-5 py-2.5 text-xs font-semibold tracking-wider uppercase rounded-lg transition-all hover:scale-[1.02] w-full sm:w-auto justify-center flex items-center gap-2 ${showForm ? "bg-gray-100 text-gray-600" : "text-white"}`}
@@ -274,7 +276,7 @@ export default function AdminDashboard() {
           <div className="p-4 sm:p-6 rounded-xl mb-6" style={{backgroundColor: '#ffffff', border: '1px solid #e5e7eb'}}>
             <h3 className="text-lg font-semibold mb-5" style={{color: '#0A0A0A'}}>{editingProduct ? "Edit Product" : "New Product"}</h3>
             <form onSubmit={handleSubmit} className="space-y-4">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div>
                   <label className="block text-xs font-semibold tracking-wider uppercase mb-2" style={{color: '#374151'}}>Product Name</label>
                   <input type="text" name="name" value={formData.name} onChange={handleInputChange}
@@ -288,6 +290,12 @@ export default function AdminDashboard() {
                     style={{borderColor: '#e5e7eb'}} required />
                 </div>
                 <div>
+                  <label className="block text-xs font-semibold tracking-wider uppercase mb-2" style={{color: '#374151'}}>Stock</label>
+                  <input type="number" name="stock" value={formData.stock} onChange={handleInputChange} min="0"
+                    className="w-full px-4 py-3 border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    style={{borderColor: '#e5e7eb'}} placeholder="0" />
+                </div>
+                <div className="md:col-span-3">
                   <label className="block text-xs font-semibold tracking-wider uppercase mb-2" style={{color: '#374151'}}>Category</label>
                   {!showNewCategory ? (
                     <div className="flex gap-2">
@@ -333,12 +341,12 @@ export default function AdminDashboard() {
                 <input type="file" accept="image/*" multiple onChange={handleThumbnailChange}
                   className="w-full px-4 py-3 border rounded-lg text-sm focus:outline-none file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100"
                   style={{borderColor: '#e5e7eb'}} />
-                {Array.isArray(formData.thumbnails) && formData.thumbnails.filter(t => typeof t === 'string').length > 0 && (
+                {existingThumbnails.length > 0 && (
                   <div className="flex gap-2 mt-3 flex-wrap">
-                    {formData.thumbnails.filter(t => typeof t === 'string').map(url => (
+                    {existingThumbnails.map((url, idx) => (
                       <div key={url} className="relative group">
                         <img src={url} alt="" className="w-16 h-16 object-cover rounded-lg" />
-                        <button type="button" onClick={() => setFormData(prev => ({ ...prev, thumbnails: prev.thumbnails.filter(t => t !== url) }))}
+                        <button type="button" onClick={() => setExistingThumbnails(prev => prev.filter((_, i) => i !== idx))}
                           className="absolute -top-2 -right-2 w-6 h-6 bg-red-500 text-white rounded-full flex items-center justify-center text-sm opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity">×</button>
                       </div>
                     ))}
@@ -403,13 +411,18 @@ export default function AdminDashboard() {
                   <tr style={{backgroundColor: '#f8fafc', borderBottom: '1px solid #e5e7eb'}}>
                     <th className="text-left p-3 sm:p-4 text-xs font-semibold tracking-wider uppercase" style={{color: '#6b7280'}}>Product</th>
                     <th className="text-left p-3 sm:p-4 text-xs font-semibold tracking-wider uppercase hidden sm:table-cell" style={{color: '#6b7280'}}>Category</th>
+                    <th className="text-left p-3 sm:p-4 text-xs font-semibold tracking-wider uppercase hidden md:table-cell" style={{color: '#6b7280'}}>Stock</th>
                     <th className="text-left p-3 sm:p-4 text-xs font-semibold tracking-wider uppercase" style={{color: '#6b7280'}}>Price</th>
                     <th className="text-right p-3 sm:p-4 text-xs font-semibold tracking-wider uppercase" style={{color: '#6b7280'}}>Actions</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {filteredProducts.map((product) => (
-                    <tr key={product.id} className="transition-colors hover:bg-gray-50" style={{borderBottom: '1px solid #f3f4f6'}}>
+                  {filteredProducts.map((product) => {
+                    const stock = Number(product.stock || 0);
+                    const isOutOfStock = stock === 0;
+                    const isLowStock = stock > 0 && stock <= 5;
+                    return (
+                      <tr key={product.id} className="transition-colors hover:bg-gray-50" style={{borderBottom: '1px solid #f3f4f6'}}>
                       <td className="p-3 sm:p-4">
                         <div className="flex items-center gap-2 sm:gap-3 min-w-0">
                           {product.mainImage && <img src={product.mainImage} alt="" className="w-10 h-10 sm:w-12 sm:h-12 shrink-0 object-cover rounded-lg" />}
@@ -418,6 +431,15 @@ export default function AdminDashboard() {
                       </td>
                       <td className="p-3 sm:p-4 hidden sm:table-cell">
                         <span className="px-3 py-1 text-xs font-medium rounded-full capitalize" style={{backgroundColor: 'rgba(0,102,179,0.1)', color: '#0066B3'}}>{product.category}</span>
+                      </td>
+                      <td className="p-3 sm:p-4 hidden md:table-cell">
+                        {isOutOfStock ? (
+                          <span className="px-2 py-1 text-xs font-semibold rounded-full" style={{backgroundColor: '#fef2f2', color: '#ef4444'}}><svg className="w-3 h-3 inline mr-1" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clipRule="evenodd"/></svg>Out of Stock</span>
+                        ) : isLowStock ? (
+                          <span className="px-2 py-1 text-xs font-semibold rounded-full" style={{backgroundColor: '#fffbeb', color: '#f59e0b'}}><svg className="w-3 h-3 inline mr-1" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clipRule="evenodd"/></svg>Low ({stock})</span>
+                        ) : (
+                          <span className="px-2 py-1 text-xs font-medium rounded-full" style={{backgroundColor: '#d1fae5', color: '#065f46'}}>In Stock ({stock})</span>
+                        )}
                       </td>
                       <td className="p-3 sm:p-4 font-semibold whitespace-nowrap" style={{color: '#0066B3'}}>Rs. {product.price.toLocaleString()}</td>
                       <td className="p-3 sm:p-4 text-right">
@@ -442,7 +464,8 @@ export default function AdminDashboard() {
                         </div>
                       </td>
                     </tr>
-                  ))}
+                    )
+                  })}
                 </tbody>
               </table>
             </div>

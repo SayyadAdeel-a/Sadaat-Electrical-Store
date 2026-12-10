@@ -30,6 +30,7 @@ function toProduct(row) {
     name: row.name,
     slug: row.slug,
     price: Number(row.price),
+    stock: Number(row.stock || 0),
     category: row.category,
     mainImage: row.main_image || undefined,
     thumbnails: parseThumbnails(row.thumbnails),
@@ -183,18 +184,20 @@ export default async function handler(req, res) {
     if (!user) return res.status(401).json({ error: 'Unauthorized' });
 
     if (req.method === 'POST' && !req.query?.categories) {
-      const { name, price, category } = req.body || {};
+      const { name, price, stock, category } = req.body || {};
       if (!name || typeof name !== 'string' || price == null || isNaN(Number(price)) || !category) {
         return res.status(400).json({ error: 'name, price and category are required' });
       }
       const slug = req.body.slug || slugify(name);
+      const stockValue = Number.isInteger(Number(stock)) && Number(stock) >= 0 ? Number(stock) : 0;
       const inserted = await db.execute({
-        sql: `INSERT INTO products (name, slug, price, category, main_image, thumbnails, description)
-              VALUES (?, ?, ?, ?, ?, ?, ?)`,
+        sql: `INSERT INTO products (name, slug, price, stock, category, main_image, thumbnails, description)
+              VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
         args: [
           name,
           slug,
           Number(price),
+          stockValue,
           category,
           req.body.mainImage || null,
           JSON.stringify(Array.isArray(req.body.thumbnails) ? req.body.thumbnails : []),
@@ -237,6 +240,7 @@ export default async function handler(req, res) {
       if (data.name !== undefined) set('name', data.name);
       if (data.slug !== undefined) set('slug', data.slug);
       if (data.price !== undefined) set('price', Number(data.price));
+      if (data.stock !== undefined) set('stock', Number.isInteger(Number(data.stock)) && Number(data.stock) >= 0 ? Number(data.stock) : 0);
       if (data.category !== undefined) set('category', data.category);
       if (data.mainImage !== undefined) set('main_image', data.mainImage || null);
       if (data.description !== undefined) set('description', data.description || null);

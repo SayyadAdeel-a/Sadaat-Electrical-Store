@@ -1,8 +1,13 @@
 import { useNavigate } from "react-router-dom";
 
-export default function Cart({ cart, removeFromCart, updateQuantity }) {
+export default function Cart({ cart, products, removeFromCart, updateQuantity }) {
   const navigate = useNavigate();
   const total = cart.reduce((sum, item) => sum + item.price * (item.quantity || 1), 0);
+
+  const getProductStock = (productId) => {
+    const product = products.find(p => p.id === productId);
+    return Number(product?.stock || 0);
+  };
 
   const handleCheckout = () => {
     const siteUrl = window.location.origin;
@@ -98,7 +103,14 @@ Please respond, thanks!`;
             {/* Items */}
             <div className="lg:col-span-2">
               <div className="space-y-4">
-                {cart.map((item) => (
+                {cart.map((item) => {
+                  const stock = getProductStock(item.id);
+                  const isOutOfStock = stock === 0;
+                  const isLowStock = stock > 0 && stock <= 5;
+                  const currentQty = item.quantity || 1;
+                  const atMaxStock = currentQty >= stock && stock > 0;
+
+                  return (
                   <div key={item.id} className="flex gap-3 sm:gap-4 p-3 sm:p-4 rounded-xl border transition-all hover:shadow-md" style={{borderColor: '#e5e7eb', backgroundColor: '#ffffff'}}>
                     <div className="w-20 h-20 sm:w-24 sm:h-24 lg:w-28 lg:h-28 rounded-lg overflow-hidden shrink-0" style={{backgroundColor: '#f3f4f6'}}>
                       <img src={item.mainImage} alt={item.name} className="w-full h-full object-cover" />
@@ -118,33 +130,43 @@ Please respond, thanks!`;
                             </svg>
                           </button>
                         </div>
-                        <p className="text-xs capitalize mt-1" style={{color: '#6b7280'}}>{item.category}</p>
+                        <div className="flex items-center gap-2 mt-1">
+                          <p className="text-xs capitalize" style={{color: '#6b7280'}}>{item.category}</p>
+                          {isOutOfStock && (
+                            <span className="px-2 py-0.5 text-[10px] font-semibold rounded-full" style={{backgroundColor: '#fef2f2', color: '#ef4444'}}>Out of Stock</span>
+                          )}
+                          {isLowStock && !isOutOfStock && (
+                            <span className="px-2 py-0.5 text-[10px] font-semibold rounded-full" style={{backgroundColor: '#fffbeb', color: '#f59e0b'}}>Only {stock} left</span>
+                          )}
+                        </div>
                       </div>
                       <div className="flex justify-between items-center mt-3">
                         <div className="flex items-center rounded-lg" style={{border: '1px solid #e5e7eb'}}>
                           <button
-                            onClick={() => updateQuantity(item.id, (item.quantity || 1) - 1)}
+                            onClick={() => updateQuantity(item.id, Math.max(1, (item.quantity || 1) - 1))}
                             className="w-10 h-10 flex items-center justify-center text-sm font-medium hover:bg-gray-50 rounded-l-lg transition-colors"
                             style={{color: '#374151'}}
                           >
                             -
                           </button>
                           <span className="w-11 text-center text-sm font-semibold" style={{color: '#0A0A0A', borderLeft: '1px solid #e5e7eb', borderRight: '1px solid #e5e7eb'}}>
-                            {item.quantity || 1}
+                            {currentQty}
                           </span>
                           <button
-                            onClick={() => updateQuantity(item.id, (item.quantity || 1) + 1)}
-                            className="w-10 h-10 flex items-center justify-center text-sm font-medium hover:bg-gray-50 rounded-r-lg transition-colors"
+                            onClick={() => !atMaxStock && updateQuantity(item.id, (item.quantity || 1) + 1)}
+                            disabled={atMaxStock || isOutOfStock}
+                            className={`w-10 h-10 flex items-center justify-center text-sm font-medium transition-colors rounded-r-lg ${atMaxStock || isOutOfStock ? 'opacity-50 cursor-not-allowed' : 'hover:bg-gray-50'}`}
                             style={{color: '#374151'}}
                           >
                             +
                           </button>
                         </div>
-                        <span className="text-base font-semibold" style={{color: '#0066B3'}}>Rs. {item.price * (item.quantity || 1)}</span>
+                        <span className="text-base font-semibold" style={{color: '#0066B3'}}>Rs. {item.price * currentQty}</span>
                       </div>
                     </div>
                   </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
 

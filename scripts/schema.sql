@@ -6,6 +6,7 @@ CREATE TABLE IF NOT EXISTS products (
   slug TEXT UNIQUE NOT NULL,
   name TEXT NOT NULL,
   price REAL NOT NULL,
+  stock INTEGER NOT NULL DEFAULT 0,
   category TEXT NOT NULL,
   main_image TEXT,
   thumbnails TEXT NOT NULL DEFAULT '[]',

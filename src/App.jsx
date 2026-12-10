@@ -56,6 +56,7 @@ function App() {
           name: p.name,
           slug: p.slug,
           price: p.price,
+          stock: p.stock,
           category: p.category,
           mainImage: p.mainImage,
           thumbnails: Array.isArray(p.thumbnails) ? p.thumbnails : [],
@@ -85,12 +86,20 @@ function App() {
   }, [favorites]);
 
   const handleAddToCart = (product, quantity = 1) => {
+    const stock = Number(product.stock || 0);
+    if (stock === 0) return;
+
     const existingItem = cart.find((item) => item.id === product.id);
+    const currentQty = existingItem ? (existingItem.quantity || 1) : 0;
+    const newQty = currentQty + quantity;
+
+    if (newQty > stock) return;
+
     if (existingItem) {
       setCart(
         cart.map((item) =>
           item.id === product.id
-            ? { ...item, quantity: (item.quantity || 1) + quantity }
+            ? { ...item, quantity: newQty }
             : item
         ),
       );
@@ -114,6 +123,9 @@ function App() {
 
   const updateCartQuantity = (productId, newQuantity) => {
     if (newQuantity < 1) return;
+    const product = products.find(p => p.id === productId);
+    const stock = Number(product?.stock || 0);
+    if (stock > 0 && newQuantity > stock) return;
     setCart(
       cart.map((item) =>
         item.id === productId ? { ...item, quantity: newQuantity } : item,
@@ -184,6 +196,7 @@ function App() {
               element={
                 <Cart
                   cart={cart}
+                  products={products}
                   removeFromCart={removeFromCart}
                   updateQuantity={updateCartQuantity}
                 />
