@@ -1,3 +1,4 @@
+import { withAutoOptimize } from "./images";
 const API_URL = import.meta.env.VITE_API_URL || '/api';
 
 let accessToken = localStorage.getItem('accessToken');
@@ -188,7 +189,8 @@ export const uploadImage = async (file, kind = 'products') => {
   }
 
   const data = await uploadRes.json();
-  return { url: data.secure_url };
+  const url = withAutoOptimize(data.secure_url);
+  return { url };
 };
 
 // Resize a photo to a max width of 1600px in the browser. Small files pass through.
@@ -215,3 +217,29 @@ export const shrinkImage = (file) => new Promise((resolve) => {
   img.onerror = () => { URL.revokeObjectURL(url); resolve(file); };
   img.src = url;
 });
+
+// Marketing page content (Home, About, Contact) from the CMS.
+// Public read: GET /api/content?page=home (or all three pages).
+export const fetchPageContent = async (page) => {
+  const path = page ? `/content?page=${encodeURIComponent(page)}` : '/content';
+  const res = await request(path);
+  return safeJson(res);
+};
+
+// Admin: save one marketing page.
+export const savePageContent = async (page, content) => {
+  const res = await request(`/content?page=${encodeURIComponent(page)}`, { method: 'PUT', body: { content } });
+  return safeJson(res);
+};
+
+// Admin: every marketing image saved in the CMS.
+export const fetchMediaLibrary = async () => {
+  const res = await request('/content?media=true');
+  return safeJson(res);
+};
+
+// Admin: register a freshly uploaded marketing image in the library.
+export const registerMediaImage = async (url, page = 'home') => {
+  const res = await request(`/content?media=true&page=${encodeURIComponent(page)}`, { method: 'POST', body: { url } });
+  return safeJson(res);
+};

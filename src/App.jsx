@@ -9,6 +9,7 @@ import ScrollToTop from "./components/ScrollToTop";
 import BackToTop from "./components/BackToTop";
 import AdPopup from "./components/AdPopup";
 import MobileActionBar from "./components/MobileActionBar";
+import { initScrollReveal } from "./lib/scrollReveal";
 
 const Home = lazy(() => import("./pages/Home"));
 const AllProducts = lazy(() => import("./pages/AllProducts"));
@@ -19,6 +20,9 @@ const Favorites = lazy(() => import("./pages/Favorites"));
 const Cart = lazy(() => import("./pages/Cart"));
 const AdminLogin = lazy(() => import("./pages/AdminLogin"));
 const AdminDashboard = lazy(() => import("./pages/AdminDashboard"));
+const AdminContent = lazy(() => import("./pages/AdminContent"));
+const AdminMedia = lazy(() => import("./pages/AdminMedia"));
+import AdminShell from "./components/AdminShell";
 const NotFound = lazy(() => import("./pages/NotFound"));
 const Privacy = lazy(() => import("./pages/Privacy"));
 const Terms = lazy(() => import("./pages/Terms"));
@@ -36,6 +40,10 @@ function readStoredList(key) {
   } catch {
     return [];
   }
+}
+
+function WithAdminShell({ children }) {
+  return <AdminShell>{children}</AdminShell>;
 }
 
 function PageSkeleton() {
@@ -118,6 +126,16 @@ function App() {
     localStorage.setItem("cart", JSON.stringify(cart));
   }, [cart]);
 
+  // Scroll reveal: observe new sections after each route renders and settles
+  useEffect(() => {
+    let frame;
+    const run = () => { frame = requestAnimationFrame(() => initScrollReveal()); };
+    run();
+    const t1 = setTimeout(initScrollReveal, 300);
+    const t2 = setTimeout(initScrollReveal, 900);
+    return () => { cancelAnimationFrame(frame); clearTimeout(t1); clearTimeout(t2); };
+  }, [location.pathname]);
+
   useEffect(() => {
     localStorage.setItem("favorites", JSON.stringify(favorites));
   }, [favorites]);
@@ -191,8 +209,10 @@ function App() {
                   <Route path="/favorites" element={<Favorites favorites={favorites} addToCart={handleAddToCart} removeFromFavorites={(id) => setFavorites(favorites.filter((f) => f.id !== id))} />} />
                   <Route path="/cart" element={<Cart cart={cart} products={products} removeFromCart={removeFromCart} updateQuantity={updateCartQuantity} />} />
                   <Route path="/admin/login" element={<AdminLogin />} />
-                  <Route path="/admin/dashboard" element={<AdminDashboard />} />
-                  <Route path="/admin" element={<AdminDashboard />} />
+                  <Route path="/admin/dashboard" element={<WithAdminShell><AdminDashboard /></WithAdminShell>} />
+                  <Route path="/admin/content" element={<WithAdminShell><AdminContent /></WithAdminShell>} />
+                  <Route path="/admin/media" element={<WithAdminShell><AdminMedia /></WithAdminShell>} />
+                  <Route path="/admin" element={<WithAdminShell><AdminDashboard /></WithAdminShell>} />
                   <Route path="*" element={<NotFound />} />
                 </Routes>
               </Suspense>
@@ -210,8 +230,10 @@ function App() {
             <Suspense fallback={<PageSkeleton />}>
               <Routes>
                 <Route path="/admin/login" element={<AdminLogin />} />
-                <Route path="/admin/dashboard" element={<AdminDashboard />} />
-                <Route path="/admin" element={<AdminDashboard />} />
+                <Route path="/admin/dashboard" element={<WithAdminShell><AdminDashboard /></WithAdminShell>} />
+                  <Route path="/admin/content" element={<WithAdminShell><AdminContent /></WithAdminShell>} />
+                  <Route path="/admin/media" element={<WithAdminShell><AdminMedia /></WithAdminShell>} />
+                <Route path="/admin" element={<WithAdminShell><AdminDashboard /></WithAdminShell>} />
                 <Route path="*" element={<NotFound />} />
                 <Route path="/" element={<Home products={products} handleAddToCart={handleAddToCart} toggleFavorite={toggleFavorite} favorites={favorites} />} />
               </Routes>

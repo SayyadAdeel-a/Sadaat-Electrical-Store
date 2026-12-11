@@ -75,6 +75,7 @@ export default function AdPopup() {
           src={currentImage}
           alt="Promotional offer from Sadaat Electrical Store"
           width={448} height={320}
+          loading="lazy" decoding="async"
           className="w-full rounded-2xl shadow-2xl"
         />
       </div>

@@ -17,7 +17,7 @@ export default function ProductCard({ product, onAddToCart, isFavorite, onToggle
   const isOutOfStock = stock === 0;
 
   return (
-    <div className="lift zoom group relative flex h-full flex-col rounded-xl bg-white p-3" style={{border: '1px solid #DCE3EE', boxShadow: '0 4px 20px -2px rgba(14, 38, 71, 0.08)'}}
+    <div className="lift zoom group relative flex h-full flex-col rounded-xl bg-white p-3" style={{border: '1px solid #DCE3EE'}}
 >
       {/* Image */}
       <Link to={`/product/${product.slug}`} className="block relative aspect-[4/3] overflow-hidden mb-1.5 sm:mb-2 rounded-lg bg-brand-blue-light">
@@ -29,7 +29,7 @@ export default function ProductCard({ product, onAddToCart, isFavorite, onToggle
         />
         {stockTag && (
           <span
-            className="absolute top-1.5 left-1.5 sm:top-3 sm:left-3 px-1.5 py-0.5 sm:px-3 sm:py-1 text-[10px] sm:text-[11px] font-semibold"
+            className="absolute top-1.5 left-1.5 sm:top-3 sm:left-3 px-1.5 py-0.5 sm:px-3 sm:py-1 text-[10px] sm:text-[11px] font-semibold rounded"
             style={{ backgroundColor: stockTag.key === "outofstock" ? "#DC2626" : "#A35F00", color: "#ffffff" }}
           >
             {stockTag.label}
@@ -88,7 +88,7 @@ export default function ProductCard({ product, onAddToCart, isFavorite, onToggle
           aria-label={isOutOfStock ? `${product.name} is out of stock` : `Add ${product.name} to cart`}
           onClick={() => (isOutOfStock ? undefined : onAddToCart(product))}
           disabled={isOutOfStock}
-          className={`step press shrink-0 w-11 h-11 flex items-center justify-center rounded-full ${
+          className={`step press shrink-0 w-11 h-11 flex items-center justify-center rounded-lg ${
             isOutOfStock
               ? "bg-brand-blue-light border border-outline text-subtle cursor-not-allowed"
               : "border border-outline hover:bg-ink hover:text-white hover:border-ink"

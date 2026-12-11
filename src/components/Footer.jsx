@@ -3,7 +3,6 @@ import BrandLockup from "./BrandLockup";
 import { STORE } from "../lib/store";
 
 const NAVY = "#08182E";
-const GOLD = "#F5A218";
 const LINE = "rgba(255,255,255,0.12)";
 const TEXT = "rgba(255,255,255,0.66)";
 
@@ -53,7 +52,7 @@ function FooterLink({ to, children }) {
   return (
     <Link
       to={to}
-      className="inline-flex items-center min-h-8 transition-colors hover:text-[#F5A218]"
+      className="inline-flex items-center min-h-8 transition-colors hover:text-white"
       style={{ color: TEXT }}
     >
       {children}
@@ -78,8 +77,8 @@ export default function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Facebook"
-              className="w-11 h-11 rounded-full flex items-center justify-center transition-colors hover:bg-[#F5A218] hover:text-[#08182E]"
-              style={{ backgroundColor: "rgba(255,255,255,0.08)", color: GOLD }}
+              className="w-11 h-11 rounded-full flex items-center justify-center transition-colors hover:bg-white hover:text-[#08182E]"
+              style={{ backgroundColor: "rgba(255,255,255,0.08)", color: "#ffffff" }}
             >
               <Icon name="facebook" size={18} />
             </a>
@@ -88,8 +87,8 @@ export default function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="WhatsApp"
-              className="w-11 h-11 rounded-full flex items-center justify-center transition-colors hover:bg-[#F5A218] hover:text-[#08182E]"
-              style={{ backgroundColor: "rgba(255,255,255,0.08)", color: GOLD }}
+              className="w-11 h-11 rounded-full flex items-center justify-center transition-colors hover:bg-white hover:text-[#08182E]"
+              style={{ backgroundColor: "rgba(255,255,255,0.08)", color: "#ffffff" }}
             >
               <Icon name="chat" size={18} />
             </a>
@@ -124,24 +123,24 @@ export default function Footer() {
           </h3>
           <ul className="flex flex-col gap-2 text-[14px]" style={{ color: TEXT }}>
             <li className="flex items-start gap-2">
-              <span className="mt-0.5" style={{ color: GOLD }}>
+              <span className="mt-0.5" style={{ color: TEXT }}>
                 <Icon name="location" size={18} />
               </span>
               <span>Saidu Sharif, Khyber Pakhtunkhwa, Pakistan</span>
             </li>
             <li className="flex items-center gap-2">
-              <span style={{ color: GOLD }}>
+              <span style={{ color: TEXT }}>
                 <Icon name="phone" size={18} />
               </span>
-              <a href={`tel:${STORE.phone}`} className="inline-flex items-center min-h-8 tabular-nums transition-colors hover:text-[#F5A218]">
+              <a href={`tel:${STORE.phone}`} className="inline-flex items-center min-h-8 tabular-nums transition-colors hover:text-white">
                 {STORE.phoneLabel}
               </a>
             </li>
             <li className="flex items-center gap-2">
-              <span style={{ color: GOLD }}>
+              <span style={{ color: TEXT }}>
                 <Icon name="mail" size={18} />
               </span>
-              <a href={`mailto:${STORE.email}`} className="inline-flex items-center min-h-8 transition-colors hover:text-[#F5A218]">
+              <a href={`mailto:${STORE.email}`} className="inline-flex items-center min-h-8 transition-colors hover:text-white">
                 {STORE.email}
               </a>
             </li>
@@ -176,14 +175,14 @@ export default function Footer() {
               href="https://www.facebook.com/SadaatElectricalStore"
               target="_blank"
               rel="noopener noreferrer"
-              className="transition-colors hover:text-[#F5A218]"
+              className="transition-colors hover:text-white"
             >
               Facebook
             </a>
-            <Link to="/privacy" className="transition-colors hover:text-[#F5A218]">
+            <Link to="/privacy" className="transition-colors hover:text-white">
               Privacy Policy
             </Link>
-            <Link to="/terms" className="transition-colors hover:text-[#F5A218]">
+            <Link to="/terms" className="transition-colors hover:text-white">
               Terms
             </Link>
           </div>

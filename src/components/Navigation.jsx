@@ -8,9 +8,9 @@ const INK = "#0E2647";
 const NAVY = "#08182E";
 const GOLD = "#F5A218";
 const LIGHT = "#EEF2F8";
+const MUTED = "#4B5563";
 const WASH = "#F7F9FC";
 const LINE = "#DCE3EE";
-const MUTED = "#4B5563";
 
 const categoryLinks = [
   { name: "All Products", path: "/products" },
@@ -23,7 +23,7 @@ const categoryLinks = [
 ];
 
 const announcements = [
-  "100% genuine products, sealed by the maker",
+  "Sealed products. Keep your receipt for warranty",
   "Cash on delivery in Saidu Sharif",
   "Same day delivery across Swat",
   `Open 8am to 7pm, Friday closed`,
@@ -33,8 +33,6 @@ const announcements = [
 function Icon({ name, size = 20, className = "" }) {
   const paths = {
     phone: "M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z",
-    mail: "M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z",
-    location: "M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0zM15 11a3 3 0 11-6 0 3 3 0 016 0z",
     menu: "M4 7h16M4 12h16M4 17h16",
     close: "M6 18L18 6M6 6l12 12",
     search: "M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z",
@@ -109,8 +107,8 @@ export default function Navigation({ cartCount, favCount }) {
                 {announcements.map((text) => (
                   <span key={text + copy} className="flex items-center shrink-0">
                     <span
-                      className="text-[12px] font-semibold uppercase whitespace-nowrap px-5"
-                      style={{ color: "rgba(255,255,255,0.86)", letterSpacing: "0.12em" }}
+                      className="text-[12px] font-semibold whitespace-nowrap px-5"
+                      style={{ color: "rgba(255,255,255,0.86)" }}
                     >
                       {text}
                     </span>
@@ -119,38 +117,6 @@ export default function Navigation({ cartCount, favCount }) {
                 ))}
               </div>
             ))}
-          </div>
-        </div>
-      </div>
-
-      {/* Utility bar */}
-      <div style={{ backgroundColor: LIGHT, borderBottom: `1px solid ${LINE}` }}>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2 text-[12px] font-semibold">
-          <div className="flex flex-wrap items-center gap-4">
-            <a
-              href={`tel:${STORE.phone}`}
-              onClick={() => track("call_click", { place: "utility_bar" })}
-              className="inline-flex items-center gap-1.5 hover:text-[#B26A00]"
-            >
-              <Icon name="phone" size={15} className="text-[#B26A00]" />
-              <span className="tabular-nums">{STORE.phoneLabel}</span>
-            </a>
-            <a href={`mailto:${STORE.email}`} className="hidden sm:inline-flex items-center gap-1.5 hover:text-[#B26A00]">
-              <Icon name="mail" size={15} className="text-[#B26A00]" />
-              <span>{STORE.email}</span>
-            </a>
-          </div>
-          <div className="hidden sm:flex items-center gap-4" style={{ color: MUTED }}>
-            <Link to="/about" className="nav-link inline-flex items-center min-h-7 hover:text-ink">
-              About Us
-            </Link>
-            <Link to="/contact" className="nav-link inline-flex items-center min-h-7 hover:text-ink">
-              Contact
-            </Link>
-            <span className="inline-flex items-center gap-1" style={{ color: INK }}>
-              <Icon name="location" size={15} className="text-[#B26A00]" />
-              Saidu Sharif, KPK
-            </span>
           </div>
         </div>
       </div>
@@ -207,6 +173,14 @@ export default function Navigation({ cartCount, favCount }) {
           </div>
 
           <div className="flex items-center gap-2 sm:gap-2.5 order-2 lg:order-3">
+            <div className="hidden sm:flex items-center gap-4 font-semibold">
+              <Link to="/about" className="nav-link inline-flex items-center min-h-11 text-[14px] hover:text-ink">
+                About Us
+              </Link>
+              <Link to="/contact" className="nav-link inline-flex items-center min-h-11 text-[14px] hover:text-ink">
+                Contact
+              </Link>
+            </div>
             <Link
               to="/favorites"
               aria-label="Wishlist"

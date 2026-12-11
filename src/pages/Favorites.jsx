@@ -12,7 +12,7 @@ export default function Favorites({ favorites, addToCart, removeFromFavorites })
         {/* Hero Section */}
         <section className="relative py-8 lg:py-10 overflow-hidden" style={{background: 'linear-gradient(135deg, #0E2647 0%, #08182E 100%)'}}>
           <div className="absolute inset-0 opacity-15">
-            <img src={ASSETS.luxuryLighting} alt="" className="w-full h-full object-cover" />
+            <img src={ASSETS.luxuryLighting} alt="" loading="lazy" decoding="async" className="w-full h-full object-cover" />
           </div>
           <div className="absolute inset-0" style={{background: 'linear-gradient(to right, rgba(8,24,46,0.94) 0%, rgba(8,24,46,0.74) 100%)'}} />
           <div className="relative max-w-7xl mx-auto px-4 lg:px-6 text-center">
@@ -55,7 +55,7 @@ export default function Favorites({ favorites, addToCart, removeFromFavorites })
       {/* Hero Section */}
       <section className="relative py-8 lg:py-10 overflow-hidden" style={{background: 'linear-gradient(135deg, #0E2647 0%, #08182E 100%)'}}>
         <div className="absolute inset-0 opacity-15">
-          <img src={ASSETS.luxuryLighting} alt="" className="w-full h-full object-cover" />
+          <img src={ASSETS.luxuryLighting} alt="" loading="lazy" decoding="async" className="w-full h-full object-cover" />
         </div>
         <div className="absolute inset-0" style={{background: 'linear-gradient(to right, rgba(8,24,46,0.94) 0%, rgba(8,24,46,0.74) 100%)'}} />
         <div className="relative max-w-7xl mx-auto px-4 lg:px-6 text-center">
@@ -97,7 +97,7 @@ export default function Favorites({ favorites, addToCart, removeFromFavorites })
       {/* Products Grid */}
       <section className="section-y">
         <div className="max-w-7xl mx-auto px-4 lg:px-6">
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 lg:gap-5">
+          <div data-reveal className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 lg:gap-5">
             {favorites.map((product) => (
               <div key={product.id} className="group relative">
                 <ProductCard product={product} onAddToCart={() => addToCart(product)} />

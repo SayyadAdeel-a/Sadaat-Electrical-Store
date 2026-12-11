@@ -2,6 +2,7 @@ import { STORE, getOpenState, hourRows } from "../lib/store";
 import { usePageMeta } from "../lib/seo";
 import { track } from "../lib/track";
 import { ASSETS } from "../lib/assets";
+import { useSiteContent } from "../lib/siteContent";
 
 const INK = "#0E2647";
 const MUTED = "#4B5563";
@@ -12,24 +13,14 @@ const WHATSAPP = "#15803D";
 const GOLD = "#F5A218";
 const CARD = "0 4px 20px rgba(0,0,0,0.08)";
 
-const faqs = [
-  {
-    q: "What products do you sell?",
-    a: "We offer a complete range of electrical products including light bulbs, LED fixtures, sockets, switches, wires & cables, ceiling fans, exhaust fans, home appliances, and accessories.",
-  },
-  {
-    q: "Do you offer bulk/wholesale pricing?",
-    a: "Yes! We offer competitive bulk pricing for contractors, electricians, and businesses. Contact us directly for a custom quote.",
-  },
-  {
-    q: "Can I visit the store?",
-    a: "Yes! We welcome customers to visit our store on Faizabad Road, Saidu Sharif. Come see our products in person.",
-  },
-  {
-    q: "Do you provide installation services?",
-    a: "We can point you to electricians in the area for installation. Ask our staff for more details.",
-  },
-];
+function buildFaqs(c) {
+  return [
+    { q: c.faq1Q, a: c.faq1A },
+    { q: c.faq2Q, a: c.faq2A },
+    { q: c.faq3Q, a: c.faq3A },
+    { q: c.faq4Q, a: c.faq4A },
+  ];
+}
 
 function Icon({ name, size = 20 }) {
   const paths = {
@@ -54,6 +45,8 @@ function WhatsAppIcon({ className = "" }) {
 }
 
 export default function Contact() {
+  const c = useSiteContent("contact");
+  const faqs = buildFaqs(c);
   usePageMeta({
     title: "Contact and store location",
     description: `Visit ${STORE.name} at ${STORE.address}. Open 8 AM to 7 PM, Friday closed. Call ${STORE.phoneLabel} or send a WhatsApp message.`,
@@ -84,36 +77,33 @@ export default function Contact() {
   return (
     <div className="min-h-screen" style={{ backgroundColor: "#F4F6FA" }}>
       {/* Hero Section */}
-      <section className="relative py-8 lg:py-10 overflow-hidden" style={{ background: "linear-gradient(135deg, #0E2647 0%, #08182E 100%)" }}>
+      <section className="relative py-8 lg:py-10 overflow-hidden" style={{ backgroundColor: "#08182E" }}>
         <div className="absolute inset-0 opacity-15">
-          <img src={ASSETS.electricalWires} alt="" className="w-full h-full object-cover" />
+          <img src={c.heroImage || ASSETS.electricalWires} alt="" loading="eager" decoding="async" className="w-full h-full object-cover" />
         </div>
         <div className="absolute inset-0" style={{ background: "linear-gradient(to right, rgba(8,24,46,0.94) 0%, rgba(8,24,46,0.74) 100%)" }} />
         <div className="relative max-w-7xl mx-auto px-4 lg:px-6 text-center">
-          <span className="inline-block px-4 py-1.5 text-xs font-semibold rounded-full mb-6" style={{ backgroundColor: "rgba(14,38,71,0.2)", color: GOLD }}>
-            Get in Touch
-          </span>
-          <h1 className="text-2xl lg:text-3xl font-semibold mb-4 text-white">Contact Us</h1>
+                    <h1 className="text-2xl lg:text-3xl font-semibold mb-4 text-white">{c.heroTitle}</h1>
           <p className="text-base max-w-xl mx-auto" style={{ color: MIST }}>
-            Have questions about our products? Call us, send a WhatsApp message, or drop by the shop.
+            {c.heroBody}
           </p>
         </div>
       </section>
 
       {/* Quick Contact Cards */}
-      <section className="section-y">
+      <section data-reveal className="section-y">
         <div className="max-w-7xl mx-auto px-4 lg:px-6">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-5 -mt-16 relative z-10">
             <a
               href={`tel:${STORE.phone}`}
               onClick={() => track("call_click", { place: "contact_card" })}
               className="lift group p-4 sm:p-6 rounded-xl bg-white"
-              style={{ boxShadow: CARD }}
+              style={{ border: `1px solid ${LINE}` }}
             >
               <div className="w-11 h-11 sm:w-14 sm:h-14 rounded-xl flex items-center justify-center mb-2 sm:mb-4" style={{ backgroundColor: "rgba(14,38,71,0.1)", color: INK }}>
                 <Icon name="phone" size={28} />
               </div>
-              <h3 className="text-sm font-semibold mb-1" style={{ color: INK }}>Call Us</h3>
+              <h3 className="text-sm font-semibold mb-1" style={{ color: INK }}>{c.cardCallText}</h3>
               <p className="text-sm tabular-nums" style={{ color: MUTED }}>{STORE.phoneLabel}</p>
             </a>
 
@@ -123,13 +113,13 @@ export default function Contact() {
               rel="noopener noreferrer"
               onClick={() => track("whatsapp_click", { place: "contact_card" })}
               className="lift group p-4 sm:p-6 rounded-xl bg-white"
-              style={{ boxShadow: CARD }}
+              style={{ border: `1px solid ${LINE}` }}
             >
               <div className="w-11 h-11 sm:w-14 sm:h-14 rounded-xl flex items-center justify-center mb-2 sm:mb-4" style={{ backgroundColor: "rgba(21,128,61,0.1)", color: WHATSAPP }}>
                 <WhatsAppIcon className="w-7 h-7" />
               </div>
               <h3 className="text-sm font-semibold mb-1" style={{ color: INK }}>WhatsApp</h3>
-              <p className="text-sm" style={{ color: MUTED }}>Chat with us instantly</p>
+              <p className="text-sm" style={{ color: MUTED }}>{c.cardWhatsappText}</p>
             </a>
 
             <a
@@ -138,7 +128,7 @@ export default function Contact() {
               rel="noopener noreferrer"
               onClick={() => track("directions_click", { place: "contact_card" })}
               className="lift group p-4 sm:p-6 rounded-xl bg-white"
-              style={{ boxShadow: CARD }}
+              style={{ border: `1px solid ${LINE}` }}
             >
               <div className="w-11 h-11 sm:w-14 sm:h-14 rounded-xl flex items-center justify-center mb-2 sm:mb-4" style={{ backgroundColor: "rgba(14,38,71,0.1)", color: INK }}>
                 <Icon name="location" size={28} />
@@ -151,13 +141,12 @@ export default function Contact() {
       </section>
 
       {/* Main Content */}
-      <section className="section-y">
+      <section data-reveal className="section-y">
         <div className="max-w-7xl mx-auto px-4 lg:px-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16">
             {/* Left - Store Info */}
             <div>
-              <span className="text-xs font-semibold mb-3 block" style={{ color: INK }}>Store Information</span>
-              <h2 className="section-title mb-4" style={{ color: INK }}>Visit Our Store</h2>
+              <h2 className="section-title mb-4" style={{ color: INK }}>{c.storeTitle}</h2>
 
               <div className="space-y-3 sm:space-y-5 mb-4 sm:mb-6">
                 <div className="flex items-start gap-4">
@@ -195,7 +184,7 @@ export default function Contact() {
                 </div>
               </div>
 
-              {/* Business Hours */}
+              {/* {c.hoursTitle} */}
               <div className="p-4 sm:p-6 rounded-xl" style={{ backgroundColor: WASH }}>
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                   <h3 className="text-sm font-semibold flex items-center gap-2" style={{ color: INK }}>
@@ -203,7 +192,7 @@ export default function Contact() {
                     Business Hours
                   </h3>
                   <span
-                    className="text-[12px] font-semibold px-2.5 py-1 rounded-full"
+                    className="text-[12px] font-semibold px-2.5 py-1 rounded-md"
                     style={
                       openState.isOpen
                         ? { backgroundColor: "#DCFCE7", color: "#15803D" }
@@ -226,8 +215,7 @@ export default function Contact() {
 
             {/* Right - FAQ */}
             <div>
-              <span className="text-xs font-semibold mb-3 block" style={{ color: INK }}>FAQ</span>
-              <h2 className="section-title mb-4" style={{ color: INK }}>Common Questions</h2>
+              <h2 className="section-title mb-4" style={{ color: INK }}>{c.faqTitle}</h2>
 
               <div className="space-y-3">
                 {faqs.map((faq) => (
@@ -248,15 +236,14 @@ export default function Contact() {
       </section>
 
       {/* Map Section */}
-      <section className="section-y" style={{ backgroundColor: WASH }}>
+      <section data-reveal className="section-y" style={{ backgroundColor: WASH }}>
         <div className="max-w-7xl mx-auto px-4 lg:px-6">
           <div className="text-center mb-6">
-            <span className="text-xs font-semibold mb-3 block" style={{ color: INK }}>Find Us</span>
-            <h2 className="section-title" style={{ color: INK }}>Our Location</h2>
+            <h2 className="section-title" style={{ color: INK }}>{c.mapTitle}</h2>
           </div>
           <div
             className="map-frame relative h-[240px] sm:h-[320px] lg:h-[400px] rounded-xl overflow-hidden"
-            style={{ boxShadow: CARD }}
+            style={{ border: `1px solid ${LINE}` }}
           >
             <iframe
               src={STORE.mapsEmbedUrl}
@@ -281,11 +268,11 @@ export default function Contact() {
       </section>
 
       {/* CTA Section */}
-      <section className="section-y">
+      <section data-reveal className="section-y">
         <div className="max-w-4xl mx-auto px-4 lg:px-6 text-center">
-          <h2 className="section-title mb-4" style={{ color: INK }}>Ready to Visit?</h2>
+          <h2 className="section-title mb-4" style={{ color: INK }}>{c.ctaTitle}</h2>
           <p className="text-base mb-6 max-w-lg mx-auto" style={{ color: MUTED }}>
-            Drop by our store or give us a call. We're always happy to help you find the perfect electrical products.
+            {c.ctaBody}
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <a
@@ -295,7 +282,7 @@ export default function Contact() {
               style={{ backgroundColor: INK, color: "#ffffff" }}
             >
               <Icon name="phone" size={20} />
-              Call Now
+              Call the shop
             </a>
             <a
               href={`https://wa.me/${STORE.whatsapp}`}
@@ -306,7 +293,7 @@ export default function Contact() {
               style={{ backgroundColor: WHATSAPP, color: "#ffffff" }}
             >
               <WhatsAppIcon />
-              WhatsApp
+              Message on WhatsApp
             </a>
           </div>
         </div>

@@ -10,6 +10,10 @@ cloudinary.config({
 // Only these folders may be signed. Product photos go to one clean folder.
 const ALLOWED_FOLDERS = {
   products: 'sadaat-electrical-store/products',
+  site: 'sadaat-electrical-store/site',
+  shop: 'sadaat-electrical-store/shop',
+  ads: 'sadaat-electrical-store/ads',
+  logo: 'sadaat-electrical-store/logo',
 };
 
 export default async function handler(req, res) {

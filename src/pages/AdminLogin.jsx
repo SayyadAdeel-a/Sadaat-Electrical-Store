@@ -33,7 +33,7 @@ export default function AdminLogin() {
       if (data.error) throw new Error(data.error);
       if (data.user) navigate("/admin/dashboard");
     } catch (err) {
-      setError(err.message || "Login failed. Check your email and password, then try again.");
+      setError(err.message || "Sign in failed. Check your email and password, then try again.");
       emailRef.current?.focus();
     } finally {
       setLoading(false);
@@ -45,11 +45,11 @@ export default function AdminLogin() {
       {/* Left Side - Branding */}
       <div className="hidden lg:flex lg:w-1/2 relative overflow-hidden" style={{ background: `linear-gradient(135deg, ${BLUE} 0%, ${NAVY} 100%)` }}>
         <div className="absolute inset-0 opacity-20">
-          <img src={ASSETS.hero} alt="" className="w-full h-full object-cover" />
+          <img src={ASSETS.hero} alt="" loading="eager" decoding="async" className="w-full h-full object-cover" />
         </div>
         <div className="absolute inset-0" style={{ background: "linear-gradient(to right, rgba(8,24,46,0.94) 0%, rgba(8,24,46,0.74) 100%)" }} />
         <div className="enter relative z-10 flex flex-col items-center justify-center w-full p-8">
-          <span className="inline-flex items-center justify-center rounded-2xl bg-white p-4 sm:p-5 mb-6" style={{ boxShadow: "0 4px 20px -2px rgba(14, 38, 71, 0.08)" }}>
+          <span className="inline-flex items-center justify-center rounded-2xl bg-white p-4 sm:p-5 mb-6" >
             <BrandLockup iconClass="h-14" wordmarkClass="w-52" gapClass="gap-3" />
           </span>
           <div className="mt-6 flex items-center gap-5 text-[14px]" style={{ color: "#C9D4E3" }}>
@@ -85,7 +85,7 @@ export default function AdminLogin() {
           {/* Desktop Header */}
           <div className="hidden lg:block mb-8">
             <h1 className="section-title mb-2" style={{ color: INK }}>Welcome Back</h1>
-            <p className="text-[14px]" style={{ color: MUTED }}>Sign in to manage your store</p>
+            <p className="text-[14px]" style={{ color: MUTED }}>Sign in to open the dashboard</p>
           </div>
 
           {error && (

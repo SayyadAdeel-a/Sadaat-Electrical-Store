@@ -76,17 +76,17 @@ export default function ProductDetail({ products, handleAddToCart, toggleFavorit
 
   const handleWhatsAppOrder = () => {
     const cleanNumber = STORE.whatsapp;
-    const message = `Hi Sadaat, I'm interested in this product. Can I get more info?
+    const message = `Hello Sadaat Electrical Store. I want this product.
 
 *${product.name}*
 Rs. ${product.price} x ${quantity} = Rs. ${product.price * quantity}
 
-🔗 ${window.location.href}
+Link: ${window.location.href}
 
-Please respond, thanks!`;
+Please confirm the price and delivery.`;
     const encodedMessage = encodeURIComponent(message);
     track("whatsapp_order", { item_name: product.name, value: product.price * quantity, currency: "PKR" });
-    window.location.href = `https://wa.me/${cleanNumber}?text=${encodedMessage}`;
+    window.location.assign(`https://wa.me/${cleanNumber}?text=${encodedMessage}`);
   };
 
   const related = products
@@ -117,7 +117,7 @@ Please respond, thanks!`;
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 lg:px-6 section-y">
+      <div data-reveal className="max-w-7xl mx-auto px-4 lg:px-6 section-y">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-12">
           {/* Images */}
           <div>
@@ -141,7 +141,7 @@ Please respond, thanks!`;
                       selectedImage === img ? "border-ink" : "border-transparent opacity-60 hover:opacity-100"
                     }`}
                   >
-                    <img src={getOptimizedProductImage(img, 120)} alt="" className="w-full h-full object-cover" />
+                    <img src={getOptimizedProductImage(img, 120)} alt="" loading="lazy" decoding="async" className="w-full h-full object-cover" />
                   </button>
                 ))}
               </div>
@@ -159,10 +159,10 @@ Please respond, thanks!`;
                 <div className="flex items-center gap-3">
                   <p className="text-xl font-semibold" style={{color: '#0E2647'}}>{priceLabel(product.price)}</p>
                   {isOutOfStock && (
-                    <span className="px-3 py-1 text-xs font-semibold rounded-full" style={{backgroundColor: '#fef2f2', color: '#DC2626'}}>Out of Stock</span>
+                    <span className="px-3 py-1 text-xs font-semibold rounded-md" style={{backgroundColor: '#fef2f2', color: '#DC2626'}}>Sold out</span>
                   )}
                   {isLowStock && (
-                    <span className="px-3 py-1 text-xs font-semibold rounded-full" style={{backgroundColor: '#FDF1DE', color: '#B26A00'}}>Only {stock} left</span>
+                    <span className="px-3 py-1 text-xs font-semibold rounded-md" style={{backgroundColor: '#FDF1DE', color: '#B26A00'}}>Only {stock} left</span>
                   )}
                 </div>
               </div>
@@ -170,11 +170,11 @@ Please respond, thanks!`;
                 aria-label={isFav ? `Remove ${product.name} from wishlist` : `Add ${product.name} to wishlist`}
                 aria-pressed={isFav}
                 onClick={() => toggleFavorite(product)}
-                className={`step press shrink-0 w-11 h-11 flex items-center justify-center border rounded-full ${
+                className={`step press shrink-0 w-11 h-11 flex items-center justify-center border rounded-lg ${
                   isFav ? 'bg-error-light border-error-line' : 'hover:bg-wash'
                 }`}
                 style={isFav ? {color: '#DC2626'} : {borderColor: '#DCE3EE', color: '#8695A5'}}
-                title={isFav ? 'Remove from Wishlist' : 'Add to Wishlist'}>
+                title={isFav ? 'Remove from wishlist' : 'Add to wishlist'}>
                 <svg aria-hidden="true" className="w-5 h-5" viewBox="0 0 24 24" fill={isFav ? "currentColor" : "none"} stroke="currentColor" strokeWidth={2}>
                   <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
                 </svg>
@@ -222,7 +222,7 @@ Please respond, thanks!`;
                 <svg aria-hidden="true" className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
                 </svg>
-                {isOutOfStock ? 'Out of Stock' : 'Add to Cart'}
+                {isOutOfStock ? 'Sold out' : 'Add to cart'}
               </button>
               <button
                 onClick={isOutOfStock ? undefined : handleWhatsAppOrder}
@@ -257,7 +257,7 @@ Please respond, thanks!`;
         {/* Related */}
         {related.length > 0 && (
           <section className="mt-8 lg:mt-10 pt-8 lg:pt-10" style={{borderTop: '1px solid #DCE3EE'}}>
-            <h2 className="section-title mb-4" style={{color: '#0E2647'}}>You Might Also Like</h2>
+            <h2 className="section-title mb-4" style={{color: '#0E2647'}}>More products</h2>
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5">
               {related.map((p) => (
                 <Link

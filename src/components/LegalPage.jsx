@@ -8,7 +8,7 @@ const LINE = "#DCE3EE";
 const GOLD = "#F5A218";
 
 // Shared page for the privacy and terms text. Both pages keep the same design.
-export default function LegalPage({ eyebrow, title, intro, updated, sections, description }) {
+export default function LegalPage({ title, intro, updated, sections, description }) {
   usePageMeta({ title, description });
 
   return (
@@ -18,12 +18,7 @@ export default function LegalPage({ eyebrow, title, intro, updated, sections, de
         style={{ background: "linear-gradient(135deg, #0E2647 0%, #08182E 100%)" }}
       >
         <div className="relative max-w-7xl mx-auto px-4 lg:px-6 text-center">
-          <span
-            className="inline-block px-4 py-1.5 text-[10px] font-semibold  rounded-full mb-6"
-            style={{ backgroundColor: "rgba(14,38,71,0.2)", color: GOLD }}
-          >
-            {eyebrow}
-          </span>
+          
           <h1 className="text-2xl lg:text-3xl font-semibold text-white mb-3">{title}</h1>
           <p className="text-base max-w-xl mx-auto" style={{ color: MIST }}>
             {intro}
@@ -35,7 +30,7 @@ export default function LegalPage({ eyebrow, title, intro, updated, sections, de
         <div className="max-w-3xl mx-auto px-4 lg:px-6">
           <div
             className="rounded-xl p-6 sm:p-8 bg-white"
-            style={{ border: `1px solid ${LINE}`, boxShadow: "0 4px 20px -2px rgba(14, 38, 71, 0.08)" }}
+            style={{ border: `1px solid ${LINE}` }}
           >
             <p className="text-xs font-semibold  mb-6" style={{ color: MUTED }}>
               Last updated: {updated}

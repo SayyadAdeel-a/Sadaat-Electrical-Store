@@ -106,7 +106,7 @@ export default function AllProducts({ handleAddToCart, toggleFavorite, favorites
   return (
     <div className="min-h-screen" style={{backgroundColor: '#F4F6FA'}}>
       {/* Hero Header */}
-      <section className="relative py-8 lg:py-10 overflow-hidden" style={{background: 'linear-gradient(135deg, #0E2647 0%, #08182E 100%)'}}>
+      <section className="relative py-8 lg:py-10 overflow-hidden" style={{backgroundColor: '#08182E'}}>
         <div className="absolute inset-0 opacity-30">
           <img src={currentCategory.image} alt="" width={1600} height={600} fetchPriority="high" decoding="async" className="w-full h-full object-cover" />
         </div>
@@ -170,7 +170,7 @@ export default function AllProducts({ handleAddToCart, toggleFavorite, favorites
                 key={cat.slug}
                 aria-pressed={selectedCategory === cat.slug}
                 onClick={() => handleFilterChange({ category: cat.slug })}
-                className="step press shrink-0 px-3 py-2 sm:px-4 rounded-full text-xs sm:text-sm font-semibold transition-colors min-h-11 flex items-center"
+                className="step press shrink-0 px-3 py-2 sm:px-4 rounded-lg text-xs sm:text-sm font-semibold transition-colors min-h-11 flex items-center"
                 style={selectedCategory === cat.slug
                   ? {backgroundColor: '#0E2647', color: '#ffffff'}
                   : {backgroundColor: '#F7F9FC', color: '#4B5563', border: '1px solid #DCE3EE'}}
@@ -198,7 +198,7 @@ export default function AllProducts({ handleAddToCart, toggleFavorite, favorites
             </div>
           ) : products.length > 0 ? (
             <>
-              <div className="grid grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-4 lg:gap-5">
+              <div data-reveal className="grid grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-4 lg:gap-5">
                 {products.map((product) => (
                   <ProductCard
                     key={product.id}

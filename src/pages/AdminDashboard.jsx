@@ -3,7 +3,6 @@ import { formatPrice } from "../lib/format";
 import { useNavigate } from "react-router-dom";
 import { getCurrentUser, fetchProducts, fetchCategories, createProduct, updateProduct, deleteProduct, uploadImage, uploadProductsCsv } from "../lib/api";
 import { parseCsv } from "../lib/csv";
-import AdminHeader from "../components/AdminHeader";
 
 // Only Cloudinary links may be saved. Anything else (a preview, a typed link)
 // is dropped so image data never lands in Turso.
@@ -105,7 +104,7 @@ export default function AdminDashboard() {
       const result = await uploadImage(file);
       return result.url;
     } catch (err) {
-      alert("Upload error: " + err.message);
+      alert("Upload failed. " + err.message);
       return null;
     } finally { setUploading(false); }
   };
@@ -121,7 +120,7 @@ export default function AdminDashboard() {
 
   const handleThumbnailChange = (e) => {
     const files = Array.from(e.target.files);
-    if (files.length > 5) { alert("Maximum 5 images"); return; }
+    if (files.length > 5) { alert("You can add up to 5 images."); return; }
     const readers = files.map(file => new Promise(resolve => {
       const reader = new FileReader();
       reader.onloadend = () => resolve({ file, preview: URL.createObjectURL(file), dataUrl: reader.result });
@@ -152,7 +151,7 @@ export default function AdminDashboard() {
       if (!uploadedUrl) { setLoading(false); return; }
       mainImageUrl = uploadedUrl;
     }
-    if (!mainImageUrl) { alert("Please select a main image"); setLoading(false); return; }
+    if (!mainImageUrl) { alert("Add a main photo first."); setLoading(false); return; }
 
     for (const thumb of thumbnailFiles) {
       if (thumb.file && thumb.file instanceof File) {
@@ -288,10 +287,7 @@ export default function AdminDashboard() {
   ];
 
   return (
-    <div className="min-h-screen" style={{ backgroundColor: "#F4F6FA" }}>
-      <AdminHeader userEmail={user.email} />
-
-      <main className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-10">
+    <div>
         {/* Page head */}
         <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
           <div className="flex flex-col items-start gap-2">
@@ -361,7 +357,7 @@ export default function AdminDashboard() {
             <div
               key={stat.label}
               className="lift bg-white rounded-xl p-4 flex flex-col items-start gap-2"
-              style={{ border: `1px solid ${LINE}`, boxShadow: SOFT }}
+              style={{ border: `1px solid ${LINE}` }}
             >
               <span
                 className="w-10 h-10 rounded-full flex items-center justify-center"
@@ -381,7 +377,7 @@ export default function AdminDashboard() {
 
         {/* Form */}
         {showForm && (
-          <div className="bg-white rounded-xl p-4 sm:p-5 lg:p-6 mb-6" style={{ border: `1px solid ${LINE}`, boxShadow: SOFT }}>
+          <div className="bg-white rounded-xl p-4 sm:p-5 lg:p-6 mb-6" style={{ border: `1px solid ${LINE}` }}>
             <h2 className="font-display text-[18px] mb-5" style={{ color: INK, fontWeight: 600 }}>
               {editingProduct ? "Edit Product" : "New Product"}
             </h2>
@@ -436,7 +432,7 @@ export default function AdminDashboard() {
                 <div>
                   <label className="block text-[12px] font-semibold mb-2" style={{ color: MUTED }}>Main Image</label>
                   <ImagePickers variant="main" onMain={handleMainImageChange} onMore={handleThumbnailChange} uploading={uploading} />
-                  {formData.mainImage && <img src={formData.mainImage} alt="Preview" className="mt-3 w-20 h-20 object-cover rounded-lg" style={{ border: `1px solid ${LINE}` }} />}
+                  {formData.mainImage && <img src={formData.mainImage} alt="Preview" loading="lazy" decoding="async" className="mt-3 w-20 h-20 object-cover rounded-lg" style={{ border: `1px solid ${LINE}` }} />}
                 </div>
               </div>
               <div>
@@ -446,7 +442,7 @@ export default function AdminDashboard() {
                   <div className="flex gap-2 mt-3 flex-wrap">
                     {existingThumbnails.map((url, idx) => (
                       <div key={url} className="relative group">
-                        <img src={url} alt="" className="w-16 h-16 object-cover rounded-lg" style={{ border: `1px solid ${LINE}` }} />
+                        <img src={url} alt="" loading="lazy" decoding="async" className="w-16 h-16 object-cover rounded-lg" style={{ border: `1px solid ${LINE}` }} />
                         <button type="button" onClick={() => setExistingThumbnails(prev => prev.filter((_, i) => i !== idx))} aria-label="Remove image"
                           className="absolute -top-2 -right-2 w-7 h-7 text-white rounded-full flex items-center justify-center text-sm opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity"
                           style={{ backgroundColor: "#DC2626", border: "2px solid #ffffff" }}>×</button>
@@ -458,7 +454,7 @@ export default function AdminDashboard() {
                   <div className="flex gap-2 mt-3 flex-wrap">
                     {thumbnailFiles.map((thumb, idx) => (
                       <div key={thumb.preview} className="relative group">
-                        <img src={thumb.preview} alt="" className="w-16 h-16 object-cover rounded-lg" style={{ border: `1px solid ${LINE}` }} />
+                        <img src={thumb.preview} alt="" loading="lazy" decoding="async" className="w-16 h-16 object-cover rounded-lg" style={{ border: `1px solid ${LINE}` }} />
                         <button type="button" onClick={() => removeThumbnail(idx)} aria-label="Remove image"
                           className="absolute -top-2 -right-2 w-7 h-7 text-white rounded-full flex items-center justify-center text-sm opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity"
                           style={{ backgroundColor: "#DC2626", border: "2px solid #ffffff" }}>×</button>
@@ -506,7 +502,7 @@ export default function AdminDashboard() {
             <p className="text-[14px] mt-4" style={{ color: MUTED }}>Loading products�</p>
           </div>
         ) : (
-          <div className="bg-white rounded-xl overflow-hidden" style={{ border: `1px solid ${LINE}`, boxShadow: SOFT }}>
+          <div className="bg-white rounded-xl overflow-hidden" style={{ border: `1px solid ${LINE}` }}>
             <div className="overflow-x-auto">
               <table className="w-full text-[14px]">
                 <thead>
@@ -529,22 +525,22 @@ export default function AdminDashboard() {
                           <div className="flex items-center gap-2 sm:gap-3 min-w-0">
                             {product.mainImage && (
                               <span className="w-9 h-9 sm:w-12 sm:h-12 shrink-0 rounded-lg overflow-hidden p-1" style={{ backgroundColor: WASH, border: `1px solid ${LINE}` }}>
-                                <img src={product.mainImage} alt="" className="w-full h-full object-contain" />
+                                <img src={product.mainImage} alt="" loading="lazy" decoding="async" className="w-full h-full object-contain" />
                               </span>
                             )}
                             <span className="font-display font-semibold truncate max-w-[96px] sm:max-w-[200px] min-w-0" style={{ color: INK }}>{product.name}</span>
                           </div>
                         </td>
                         <td className="p-2 sm:p-4 hidden sm:table-cell">
-                          <span className="inline-flex items-center px-3 py-1 text-[12px] font-semibold rounded-full capitalize" style={{ backgroundColor: LIGHT, color: INK }}>{product.category}</span>
+                          <span className="inline-flex items-center px-3 py-1 text-[12px] font-semibold rounded-md capitalize" style={{ backgroundColor: LIGHT, color: INK }}>{product.category}</span>
                         </td>
                         <td className="p-2 sm:p-4 hidden md:table-cell">
                           {isOutOfStock ? (
-                            <span className="inline-flex items-center px-2.5 py-1 text-[12px] font-semibold rounded-full" style={{ backgroundColor: "#DC2626", color: "#ffffff" }}>Out of stock</span>
+                            <span className="inline-flex items-center px-2.5 py-1 text-[12px] font-semibold rounded-md" style={{ backgroundColor: "#DC2626", color: "#ffffff" }}>Out of stock</span>
                           ) : isLowStock ? (
-                            <span className="inline-flex items-center px-2.5 py-1 text-[12px] font-semibold rounded-full" style={{ backgroundColor: "#FDF1DE", color: GOLD_DEEP }}>Low ({stock})</span>
+                            <span className="inline-flex items-center px-2.5 py-1 text-[12px] font-semibold rounded-md" style={{ backgroundColor: "#FDF1DE", color: GOLD_DEEP }}>Low ({stock})</span>
                           ) : (
-                            <span className="inline-flex items-center px-2.5 py-1 text-[12px] font-semibold rounded-full" style={{ backgroundColor: "#D1FAE5", color: "#059669" }}>In stock ({stock})</span>
+                            <span className="inline-flex items-center px-2.5 py-1 text-[12px] font-semibold rounded-md" style={{ backgroundColor: "#D1FAE5", color: "#059669" }}>In stock ({stock})</span>
                           )}
                         </td>
                         <td className="p-2 sm:p-4 font-display font-semibold tabular-nums whitespace-nowrap" style={{ color: INK }}>Rs. {formatPrice(product.price)}</td>
@@ -559,7 +555,7 @@ export default function AdminDashboard() {
                               </svg>
                             </a>
                             <button onClick={() => handleEdit(product)} aria-label="Edit product"
-                              className="w-11 h-11 rounded-full flex items-center justify-center hover:bg-[#FDF1DE] transition-colors" style={{ color: GOLD_DEEP }} title="Edit">
+                              className="w-11 h-11 rounded-lg flex items-center justify-center hover:bg-[#FDF1DE] transition-colors" style={{ color: INK }} title="Edit">
                               <svg aria-hidden="true" className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">
                                 <path strokeLinecap="round" strokeLinejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
                               </svg>
@@ -590,7 +586,6 @@ export default function AdminDashboard() {
             )}
           </div>
         )}
-      </main>
     </div>
   );
 }

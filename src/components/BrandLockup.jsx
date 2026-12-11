@@ -6,7 +6,7 @@ export default function BrandLockup({
   wordmarkClass = "w-44",
   gapClass = "gap-2.5",
   className = "",
-  alt = "Sadaat Electrical Store — سادات الیکٹریکل سٹور",
+  alt = "Sadaat Electrical Store, Saidu Sharif",
 }) {
   return (
     <span className={`inline-flex items-center ${gapClass} ${className}`}>
@@ -15,6 +15,7 @@ export default function BrandLockup({
         alt=""
         width="480"
         height="482"
+        loading="eager" decoding="async"
         className={`${iconClass} w-auto object-contain`}
       />
       <img
@@ -22,6 +23,7 @@ export default function BrandLockup({
         alt={alt}
         width="1200"
         height="186"
+        loading="eager" decoding="async"
         className={`${wordmarkClass} h-auto object-contain`}
       />
     </span>

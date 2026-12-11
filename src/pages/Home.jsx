@@ -2,6 +2,8 @@ import { useNavigate } from "react-router-dom";
 import { getOptimizedProductImage } from "../lib/images";
 import { STORE, HOURS_TEXT } from "../lib/store";
 import { ASSETS } from "../lib/assets";
+import { priceLabel } from "../lib/format";
+import { useSiteContent } from "../lib/siteContent";
 
 /* Brand blue stays the same as the current website */
 const BLUE = "#0E2647";
@@ -17,97 +19,115 @@ const WHATSAPP = "#15803D";
 const DISCOUNT = "#DC2626";
 const SOFT = "0 4px 20px -2px rgba(14, 38, 71, 0.08)";
 
-const categories = [
-  { name: "Lighting", slug: "lighting", image: ASSETS.ledLights },
-  { name: "Switches", slug: "switches", image: ASSETS.switchesBedroom },
-  { name: "Wiring", slug: "wiring", image: ASSETS.copperWire },
-  { name: "Fans", slug: "fans", image: ASSETS.fanPoster },
-  { name: "Appliances", slug: "appliances", image: ASSETS.heatingAppliances },
-  { name: "Accessories", slug: "accessories", image: ASSETS.pvcConduit },
-];
-
-const features = [
-  {
-    icon: "bolt",
-    title: "Electrical Goods",
-    desc: "Bulbs, cables, sockets, breakers and hand tools for a home or a shop. Tell us the job and we find the right part.",
-    urdu: "اعلیٰ معیار کے الیکٹریکل پروڈکٹس",
-    image: ASSETS.componentsCeiling,
-    link: "/products",
-    cta: "Shop electrical goods",
-  },
-  {
-    icon: "bulb",
-    title: "LED Lighting",
-    desc: "Ceiling lights, panel lights, tube lights and outdoor lamps. Warm light for rooms, bright light for shops and yards.",
-    urdu: "ایل ای ڈی لائٹنگ حل",
-    image: ASSETS.ledLights,
-    link: "/products?category=lighting",
-    cta: "See lighting",
-  },
-  {
-    icon: "toggle",
-    title: "Switches and Wiring",
-    desc: "Switches, sockets, plugs and copper wire for new wiring or a repair. We help you size the load for each room.",
-    urdu: "سمارٹ سوئچ اور وائرنگ",
-    image: ASSETS.switchesBedroom,
-    link: "/products?category=switches",
-    cta: "See switches",
-  },
-];
-
-const summerItems = [
-  { name: "Ceiling Fans", image: ASSETS.fanPoster, discount: "15% Off", link: "/products?category=fans" },
-  { name: "Water Heaters", image: ASSETS.heatingAppliances, discount: "10% Off", link: "/products?category=appliances" },
-  { name: "LED Lights", image: ASSETS.ledLights, discount: "20% Off", link: "/products?category=lighting" },
-  { name: "Smart Switches", image: ASSETS.switchesBedroom, discount: "12% Off", link: "/products?category=switches" },
-];
-
-const rangeCards = [
-  {
-    title: "Solar Solutions",
-    desc: "Hybrid inverters, solar panels and DC breakers for reliable backup power.",
-    image: ASSETS.solar,
-    link: "/products?category=appliances",
-  },
-  {
-    title: "Luxury Lighting",
-    desc: "Modern chandeliers, wall sconces and warm architectural LED fixtures.",
-    image: ASSETS.luxuryLighting,
-    link: "/products?category=lighting",
-  },
-  {
-    title: "Electrical Components",
-    desc: "Distribution boards, circuit breakers and industrial grade switchgear.",
-    image: ASSETS.componentsCeiling,
-    link: "/products?category=accessories",
-  },
-];
-
-const reasons = [
-  {
-    icon: "shield",
-    title: "Genuine Products",
-    desc: "100% original factory sealed items with official brand warranty.",
-  },
-  {
-    icon: "tag",
-    title: "Best Prices",
-    desc: "Fair wholesale and retail rates for homes and contractors. Pay by cash or card in the shop.",
-  },
-  {
-    icon: "truck",
-    title: "Fast Delivery",
-    desc: "Same day dispatch across Saidu Sharif, Mingora and Swat.",
-  },
-  {
-    icon: "support",
-    title: "Expert Support",
-    desc: "Friendly guidance on load sizing, wiring and lighting layout.",
-  },
-];
-
-const brands = ["PHILIPS", "OSRAM", "Schneider", "HAVELLS", "ORIENT", "PAK FAN"];
+function buildHomeContent(c) {
+  const img = (key, fallback) => c[key] || fallback;
+  return {
+    categories: [
+      { name: "Lighting", slug: "lighting", image: img("catLightingImage", ASSETS.ledLights) },
+      { name: "Switches", slug: "switches", image: img("catSwitchesImage", ASSETS.switchesBedroom) },
+      { name: "Wiring", slug: "wiring", image: img("catWiringImage", ASSETS.copperWire) },
+      { name: "Fans", slug: "fans", image: img("catFansImage", ASSETS.fanPoster) },
+      { name: "Appliances", slug: "appliances", image: img("catAppliancesImage", ASSETS.heatingAppliances) },
+      { name: "Accessories", slug: "accessories", image: img("catAccessoriesImage", ASSETS.pvcConduit) },
+    ],
+    features: [
+      {
+        icon: "bolt",
+        title: c.feature1Title,
+        desc: c.feature1Desc,
+        urdu: c.feature1Urdu,
+        image: img("feature1Image", ASSETS.componentsCeiling),
+        link: "/products",
+        cta: c.feature1Cta,
+      },
+      {
+        icon: "bulb",
+        title: c.feature2Title,
+        desc: c.feature2Desc,
+        urdu: c.feature2Urdu,
+        image: img("feature2Image", ASSETS.ledLights),
+        link: "/products?category=lighting",
+        cta: c.feature2Cta,
+      },
+      {
+        icon: "toggle",
+        title: c.feature3Title,
+        desc: c.feature3Desc,
+        urdu: c.feature3Urdu,
+        image: img("feature3Image", ASSETS.switchesBedroom),
+        link: "/products?category=switches",
+        cta: c.feature3Cta,
+      },
+    ],
+    summerItems: [
+      { name: "Ceiling Fans", image: img("catFansImage", ASSETS.fanPoster), discount: "15% Off", link: "/products?category=fans" },
+      { name: "Water Heaters", image: img("catAppliancesImage", ASSETS.heatingAppliances), discount: "10% Off", link: "/products?category=appliances" },
+      { name: "LED Lights", image: img("catLightingImage", ASSETS.ledLights), discount: "20% Off", link: "/products?category=lighting" },
+      { name: "Smart Switches", image: img("catSwitchesImage", ASSETS.switchesBedroom), discount: "12% Off", link: "/products?category=switches" },
+    ],
+    offers: [
+      {
+        tag: c.offer1Tag,
+        title: c.offer1Title,
+        body: c.offer1Body,
+        cta: c.offer1Cta,
+        image: img("offer1Image", ASSETS.ledLights),
+        link: "/products?category=lighting",
+      },
+      {
+        tag: c.offer2Tag,
+        title: c.offer2Title,
+        body: c.offer2Body,
+        cta: c.offer2Cta,
+        image: img("offer2Image", ASSETS.copperWire),
+        link: "/products?category=wiring",
+      },
+    ],
+    rangeCards: [
+      {
+        title: c.range1Title,
+        desc: c.range1Desc,
+        image: img("range1Image", ASSETS.solar),
+        link: "/products?category=appliances",
+      },
+      {
+        title: c.range2Title,
+        desc: c.range2Desc,
+        image: img("range2Image", ASSETS.luxuryLighting),
+        link: "/products?category=lighting",
+      },
+      {
+        title: c.range3Title,
+        desc: c.range3Desc,
+        image: img("range3Image", ASSETS.componentsCeiling),
+        link: "/products?category=accessories",
+      },
+    ],
+    reasons: [
+      { icon: "shield", title: c.reason1Title, desc: c.reason1Desc },
+      { icon: "tag", title: c.reason2Title, desc: c.reason2Desc },
+      { icon: "truck", title: c.reason3Title, desc: c.reason3Desc },
+      { icon: "support", title: c.reason4Title, desc: c.reason4Desc },
+    ],
+    brands: ["PHILIPS", "OSRAM", "Schneider", "HAVELLS", "ORIENT", "PAK FAN"],
+    seasons: [
+      {
+        title: c.seasonSummerTitle,
+        items: c.seasonSummerItems,
+        image: img("seasonSummerImage", ASSETS.fanPoster),
+        alt: "Ceiling fans for summer",
+        link: "/products?category=fans",
+      },
+      {
+        title: c.seasonWinterTitle,
+        items: c.seasonWinterItems,
+        image: img("seasonWinterImage", ASSETS.heatingAppliances),
+        alt: "Water heaters for winter",
+        link: "/products?category=appliances",
+      },
+    ],
+  };
+}
 
 function Icon({ name, size = 20, className = "" }) {
   const paths = {
@@ -160,7 +180,7 @@ function SectionHead({ title, subtitle, action, onAction, titleId }) {
       {action && (
         <button
           onClick={onAction}
-          className="step press inline-flex items-center gap-1 px-4 min-h-11 rounded-full text-[14px] font-semibold hover:bg-brand-blue-light"
+          className="step press inline-flex items-center gap-1 px-4 min-h-11 rounded-lg text-[14px] font-semibold hover:bg-brand-blue-light"
           style={{ backgroundColor: "#ffffff", border: `1px solid ${LINE}`, color: BLUE }}
         >
           {action}
@@ -179,7 +199,7 @@ function ProductTile({ product, favorites, toggleFavorite, handleAddToCart, navi
   return (
     <article
       className="lift zoom bg-white rounded-xl p-3 flex flex-col justify-between gap-2 h-full"
-      style={{ border: `1px solid ${LINE}`, boxShadow: SOFT }}
+      style={{ border: `1px solid ${LINE}` }}
     >
       <div className="relative">
         <button
@@ -199,7 +219,7 @@ function ProductTile({ product, favorites, toggleFavorite, handleAddToCart, navi
 
         {isOutOfStock && (
           <span
-            className="absolute top-2 left-2 px-2.5 py-1 rounded-full text-[12px] font-semibold"
+            className="absolute top-2 left-2 px-2.5 py-1 rounded-md text-[12px] font-semibold"
             style={{ backgroundColor: DISCOUNT, color: "#ffffff" }}
           >
             Sold out
@@ -236,7 +256,7 @@ function ProductTile({ product, favorites, toggleFavorite, handleAddToCart, navi
           {product.name}
         </h3>
         <p className="font-display text-[16px] tabular-nums mt-0.5" style={{ color: BLUE, fontWeight: 600 }}>
-          Rs {product.price}
+          {priceLabel(product.price)}
         </p>
       </div>
 
@@ -259,131 +279,136 @@ function ProductTile({ product, favorites, toggleFavorite, handleAddToCart, navi
 
 export default function Home({ products, handleAddToCart, toggleFavorite, favorites }) {
   const navigate = useNavigate();
+  const c = useSiteContent("home");
+  const { categories, features, summerItems, offers, rangeCards, reasons, brands, seasons } = buildHomeContent(c);
   const latest = [...(products || [])]
     .sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0))
     .slice(0, 4);
 
   return (
     <div className="pb-16 lg:pb-0" style={{ backgroundColor: "#F4F6FA" }}>
-      {/* Hero */}
-      <section className="bg-white py-5 lg:py-6">
-        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div
-            className="rounded-2xl overflow-hidden grid grid-cols-2 lg:grid-cols-12 gap-0"
-            style={{ border: `1px solid ${LINE}`, backgroundColor: LIGHT, boxShadow: SOFT }}
-          >
-            <div className="col-span-2 lg:col-span-5 p-5 sm:p-8 lg:p-8 flex flex-col justify-center items-start gap-3 sm:gap-4">
-              <span
-                className="enter inline-flex items-center px-3.5 py-1.5 rounded-full text-[12px] font-semibold tracking-wide"
-                style={{ backgroundColor: "#ffffff", border: `1px solid ${LINE}`, color: INK }}
-              >
-                SADAAT ELECTRICAL STORE
-              </span>
+      {/* Hero: full screen below the header */}
+      <section className="relative overflow-hidden text-white">
+        <img
+          src={c.heroImage || ASSETS.hero}
+          alt=""
+          aria-hidden="true"
+          fetchPriority="high"
+          decoding="async"
+          className="absolute inset-0 w-full h-full object-cover"
+          style={{ objectPosition: "70% 50%" }}
+        />
+        <span
+          aria-hidden="true"
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(to right, rgba(8,24,46,0.94) 0%, rgba(8,24,46,0.82) 42%, rgba(8,24,46,0.45) 72%, rgba(8,24,46,0.25) 100%)",
+          }}
+        />
+        <span
+          aria-hidden="true"
+          className="absolute inset-x-0 bottom-0 h-40"
+          style={{
+            background:
+              "linear-gradient(to top, rgba(8,24,46,0.85) 0%, rgba(8,24,46,0) 100%)",
+          }}
+        />
 
-              <h1
-                className="enter enter-2 font-display text-[30px] lg:text-[44px] leading-[1.18] lg:leading-[1.18]"
-                style={{ color: INK, fontWeight: 700, letterSpacing: "-0.5px" }}
-              >
-                Electrical Products for Your Home and Business
-              </h1>
-
-              <p className="enter enter-2 text-[16px] leading-[24px]" style={{ color: MUTED }}>
-                Lighting, wiring and appliances for homes and shops across Swat.
-              </p>
-
-              <div className="enter enter-3 flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-3 pt-1 w-full sm:w-auto">
-                <button
-                  onClick={() => navigate("/products")}
-                  className="step press inline-flex items-center justify-center gap-2 px-6 min-h-12 rounded-lg text-[14px] font-semibold"
-                  style={{ backgroundColor: BLUE, color: "#ffffff", boxShadow: "0 1px 2px rgba(0,0,0,0.06)" }}
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+          <div className="flex flex-col justify-center min-h-[calc(100svh-9.75rem)] lg:min-h-[calc(100svh-10.75rem)] py-12 lg:py-16">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-end w-full">
+              <div className="lg:col-span-7 flex flex-col items-start gap-4 sm:gap-5 max-w-2xl">
+                <h1
+                  className="enter enter-2 font-display text-[38px] sm:text-[52px] lg:text-[64px] leading-[1.08]"
+                  style={{ fontWeight: 700, letterSpacing: "-0.5px" }}
                 >
-                  Shop all products
-                  <Icon name="arrow" size={18} />
-                </button>
-                <button
-                  onClick={() => navigate("/contact")}
-                  className="step press inline-flex items-center justify-center min-h-12 px-6 rounded-lg text-[14px] font-semibold"
-                  style={{ backgroundColor: "#ffffff", border: `1px solid ${LINE}`, color: INK }}
-                >
-                  Visit the store
-                </button>
+                  {c.heroTitle}
+                </h1>
+
+                <p className="enter enter-2 text-[16px] sm:text-[18px] leading-[26px] max-w-xl" style={{ color: "#C9D4E3" }}>
+                  {c.heroSubtitle}
+                </p>
+
+                <div className="enter enter-3 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2 w-full sm:w-auto">
+                  <button
+                    onClick={() => navigate("/products")}
+                    className="step press inline-flex items-center justify-center gap-2 px-7 min-h-12 rounded-lg text-[15px] font-semibold"
+                    style={{ backgroundColor: GOLD, color: NAVY }}
+                  >
+                    {c.heroPrimaryCta}
+                    <Icon name="arrow" size={18} />
+                  </button>
+                  <button
+                    onClick={() => navigate("/contact")}
+                    className="step press inline-flex items-center justify-center min-h-12 px-7 rounded-lg text-[15px] font-semibold"
+                    style={{ backgroundColor: "rgba(255,255,255,0.08)", border: "1px solid rgba(255,255,255,0.45)", color: "#ffffff" }}
+                  >
+                    {c.heroSecondaryCta}
+                  </button>
+                </div>
+
+                <div className="grid grid-cols-3 gap-4 sm:gap-6 pt-5 mt-4 w-full" style={{ borderTop: "1px solid rgba(255,255,255,0.25)" }}>
+                  {[
+                    { value: "Same day", label: "Delivery in Swat" },
+                    { value: "6", label: "Categories" },
+                    { value: "Swat", label: "Location" },
+                  ].map((stat) => (
+                    <div key={stat.label}>
+                      <p className="font-display text-[17px] sm:text-[20px] tabular-nums" style={{ fontWeight: 600 }}>
+                        {stat.value}
+                      </p>
+                      <p className="text-[13px] sm:text-[14px]" style={{ color: "#C9D4E3" }}>
+                        {stat.label}
+                      </p>
+                    </div>
+                  ))}
+                </div>
               </div>
 
-              <div className="grid grid-cols-3 gap-4 pt-3 sm:pt-4 w-full" style={{ borderTop: `1px solid ${LINE}` }}>
-                {[
-                  { value: "500+", label: "Products" },
-                  { value: "6", label: "Categories" },
-                  { value: "Swat", label: "Location" },
-                ].map((stat) => (
-                  <div key={stat.label}>
-                    <p className="font-display text-[15px] sm:text-[18px] tabular-nums" style={{ color: INK, fontWeight: 600 }}>
-                      {stat.value}
-                    </p>
-                    <p className="text-[14px]" style={{ color: MUTED }}>
-                      {stat.label}
-                    </p>
-                  </div>
+              <div className="lg:col-span-5 hidden md:grid grid-cols-2 gap-4">
+                {seasons.map((season) => (
+                  <button
+                    key={season.title}
+                    onClick={() => navigate(season.link)}
+                    className="group relative block w-full h-64 lg:h-80 rounded-xl overflow-hidden text-left"
+                    style={{ border: "1px solid rgba(255,255,255,0.35)" }}
+                    aria-label={season.title}
+                  >
+                    <img
+                      src={season.image}
+                      alt={season.alt}
+                      loading="lazy"
+                      decoding="async"
+                      className="absolute inset-0 w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                      style={{ objectPosition: "0% 50%" }}
+                    />
+                    <span
+                      className="absolute inset-x-0 bottom-0 flex flex-col items-start gap-0.5 px-4 py-3"
+                      style={{ backgroundColor: "rgba(8,24,46,0.88)", color: "#ffffff" }}
+                    >
+                      <span className="flex items-center justify-between w-full text-[15px] font-semibold">
+                        {season.title}
+                        <Icon name="corner" size={16} />
+                      </span>
+                      <span className="text-[13px]" style={{ color: "#C9D4E3" }}>
+                        {season.items}
+                      </span>
+                    </span>
+                  </button>
                 ))}
               </div>
             </div>
-
-            <button
-              onClick={() => navigate("/products?category=lighting")}
-              className="lg:col-span-3 relative min-h-[120px] sm:min-h-[220px] lg:min-h-[400px] overflow-hidden group"
-              style={{ borderTop: `1px solid ${LINE}`, backgroundColor: "#ffffff" }}
-            >
-              <img
-                src={ASSETS.hero}
-                alt="Living room lit by a modern chandelier"
-                fetchPriority="high" decoding="async"
-                decoding="async"
-                className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                style={{ objectPosition: "100% 50%" }}
-              />
-              <span
-                className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-2 px-4 min-h-11 rounded-lg text-[14px] font-semibold"
-                style={{ backgroundColor: "#ffffff", border: `1px solid ${LINE}`, color: INK }}
-              >
-                Shop lighting
-                <span style={{ color: BLUE }}>
-                  <Icon name="corner" size={16} />
-                </span>
-              </span>
-            </button>
-
-            <button
-              onClick={() => navigate("/products?category=switches")}
-              className="lg:col-span-4 relative min-h-[120px] sm:min-h-[220px] lg:min-h-[400px] overflow-hidden group"
-              style={{ borderTop: `1px solid ${LINE}`, backgroundColor: "#ffffff" }}
-            >
-              <img
-                src={ASSETS.switchesBedroom}
-                alt="Touch switches and sockets on a wall"
-                loading="lazy"
-                decoding="async"
-                className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                style={{ objectPosition: "0% 50%" }}
-              />
-              <span
-                className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-2 px-4 min-h-11 rounded-lg text-[14px] font-semibold"
-                style={{ backgroundColor: "#ffffff", border: `1px solid ${LINE}`, color: INK }}
-              >
-                Shop switches
-                <span style={{ color: BLUE }}>
-                  <Icon name="corner" size={16} />
-                </span>
-              </span>
-            </button>
           </div>
         </div>
       </section>
 
       {/* Shop by category */}
-      <section id="categories" className="py-6 lg:py-10" style={{ backgroundColor: WASH }}>
+      <section data-reveal id="categories" className="py-6 lg:py-10" style={{ backgroundColor: WASH }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHead
-            title="Shop by Category"
-            subtitle="Browse our wide range of electrical products"
+            title={c.categoriesTitle}
+            subtitle={c.categoriesSubtitle}
             action="View All"
             onAction={() => navigate("/products")}
           />
@@ -393,8 +418,8 @@ export default function Home({ products, handleAddToCart, toggleFavorite, favori
               <button
                 key={cat.slug}
                 onClick={() => navigate(`/products?category=${cat.slug}`)}
-                className="lift zoom group relative rounded-xl overflow-hidden aspect-[4/3] lg:aspect-[4/5]"
-                style={{ border: `1px solid ${LINE}`, boxShadow: SOFT }}
+                className="lift zoom group relative rounded-xl overflow-hidden aspect-[4/3] lg:aspect-[4/5]" data-reveal
+                style={{ border: `1px solid ${LINE}` }}
               >
                 <img
                   src={cat.image}
@@ -419,12 +444,12 @@ export default function Home({ products, handleAddToCart, toggleFavorite, favori
       </section>
 
       {/* What we sell */}
-      <section id="what-we-sell" className="bg-white section-y" aria-labelledby="what-we-sell-title">
+      <section data-reveal id="what-we-sell" className="bg-white section-y" aria-labelledby="what-we-sell-title">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHead
             titleId="what-we-sell-title"
-            title="What We Sell"
-            subtitle="Electrical goods, lighting and wiring for homes, shops and contractors in Swat."
+            title={c.sellTitle}
+            subtitle={c.sellSubtitle}
             action="View All"
             onAction={() => navigate("/products")}
           />
@@ -433,8 +458,8 @@ export default function Home({ products, handleAddToCart, toggleFavorite, favori
             {features.map((f, fi) => (
               <article
                 key={f.title}
-                className={`lift bg-white rounded-xl overflow-hidden flex flex-col ${fi === 2 ? "col-span-2 lg:col-span-1" : ""}`}
-                style={{ border: `1px solid ${LINE}`, boxShadow: SOFT }}
+                className={`lift bg-white rounded-xl overflow-hidden flex flex-col ${fi === 2 ? "col-span-2 lg:col-span-1" : ""}`} data-reveal
+                style={{ border: `1px solid ${LINE}` }}
               >
                 <div className="zoom relative h-16 sm:h-28 lg:h-32 overflow-hidden" style={{ backgroundColor: LIGHT }}>
                   <img
@@ -451,7 +476,7 @@ export default function Home({ products, handleAddToCart, toggleFavorite, favori
                   />
                   <span
                     className="absolute left-3 bottom-3 sm:left-5 sm:bottom-5 w-9 h-9 sm:w-11 sm:h-11 rounded-full flex items-center justify-center"
-                    style={{ backgroundColor: "#ffffff", color: GOLD_DEEP, boxShadow: "0 2px 8px rgba(8,24,46,0.2)" }}
+                    style={{ backgroundColor: "#ffffff", color: BLUE, border: `1px solid ${LINE}` }}
                   >
                     <Icon name={f.icon} size={20} />
                   </span>
@@ -486,7 +511,7 @@ export default function Home({ products, handleAddToCart, toggleFavorite, favori
 
       {/* Featured products */}
       {products && products.length > 0 && (
-        <section id="featured-products" className="py-6 lg:py-10" style={{ backgroundColor: WASH }}>
+        <section data-reveal id="featured-products" className="py-6 lg:py-10" style={{ backgroundColor: WASH }}>
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <SectionHead
               title="Featured Products"
@@ -511,34 +536,17 @@ export default function Home({ products, handleAddToCart, toggleFavorite, favori
       )}
 
       {/* Offers */}
-      <section id="offers" className="bg-white py-6 lg:py-10">
+      <section data-reveal id="offers" className="bg-white py-6 lg:py-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-6">
-          {[
-            {
-              tag: "Lighting",
-              title: "Up to 20% Off",
-              body: "On selected lighting",
-              cta: "Shop Lighting",
-              image: ASSETS.ledLights,
-              link: "/products?category=lighting",
-            },
-            {
-              tag: "Wiring",
-              title: "Copper Wiring",
-              body: "For home and shop wiring",
-              cta: "Shop wiring",
-              image: ASSETS.copperWire,
-              link: "/products?category=wiring",
-            },
-          ].map((promo) => (
+          {offers.map((promo) => (
                           <div
                 key={promo.title}
-                className="lift rounded-xl p-5 sm:p-6 flex items-center justify-between gap-5"
-                style={{ backgroundColor: LIGHT, border: `1px solid ${LINE}`, boxShadow: SOFT }}
+                className="lift rounded-xl p-5 sm:p-6 flex items-center justify-between gap-5" data-reveal
+                style={{ backgroundColor: LIGHT, border: `1px solid ${LINE}` }}
               >
               <div className="flex flex-col items-start gap-2 sm:gap-3">
                 <span
-                  className="inline-flex items-center px-3 py-1 rounded-full text-[12px] font-semibold"
+                  className="inline-flex items-center px-3 py-1 rounded-md text-[12px] font-semibold"
                   style={{ backgroundColor: "#ffffff", border: `1px solid ${LINE}`, color: INK }}
                 >
                   {promo.tag}
@@ -569,21 +577,14 @@ export default function Home({ products, handleAddToCart, toggleFavorite, favori
       </section>
 
       {/* Summer collection */}
-      <section id="summer-collection" className="py-6 lg:py-10" style={{ backgroundColor: LIGHT }}>
+      <section data-reveal id="summer-collection" className="py-6 lg:py-10" style={{ backgroundColor: LIGHT }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-center">
           <div className="lg:col-span-5 flex flex-col items-start gap-3 lg:gap-4">
-            <span
-              className="inline-flex items-center px-3.5 py-1.5 rounded-full text-[12px] font-semibold"
-              style={{ backgroundColor: "#ffffff", border: `1px solid ${LINE}`, color: INK }}
-            >
-              Summer Collection 2026
-            </span>
-            <h2 className="section-title" style={{ color: INK }}>
-              Beat the Heat This Summer
+                        <h2 className="section-title" style={{ color: INK }}>
+              {c.summerTitle}
             </h2>
             <p className="text-[16px] leading-[24px]" style={{ color: MUTED }}>
-              Stay cool with energy efficient ceiling fans, high speed exhaust fans and
-              inverter friendly cooling appliances built for Swat summers.
+              {c.summerBody}
             </p>
           </div>
 
@@ -592,15 +593,15 @@ export default function Home({ products, handleAddToCart, toggleFavorite, favori
               <button
                 key={item.name}
                 onClick={() => navigate(item.link)}
-                className="lift zoom bg-white rounded-xl p-3 flex flex-col gap-2 text-left"
-                style={{ border: `1px solid ${LINE}`, boxShadow: SOFT }}
+                className="lift zoom bg-white rounded-xl p-3 flex flex-col gap-2 text-left" data-reveal
+                style={{ border: `1px solid ${LINE}` }}
               >
                 <span className="flex flex-wrap items-center justify-between gap-2">
                   <span className="font-display text-[16px]" style={{ color: INK, fontWeight: 600 }}>
                     {item.name}
                   </span>
                   <span
-                    className="inline-flex items-center px-2.5 py-1 rounded-full text-[12px] font-semibold"
+                    className="inline-flex items-center px-2.5 py-1 rounded-md text-[12px] font-semibold"
                     style={{ backgroundColor: DISCOUNT, color: "#ffffff" }}
                   >
                     {item.discount}
@@ -626,11 +627,11 @@ export default function Home({ products, handleAddToCart, toggleFavorite, favori
       </section>
 
       {/* Explore our range */}
-      <section id="explore-range" className="bg-white py-6 lg:py-10">
+      <section data-reveal id="explore-range" className="bg-white py-6 lg:py-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-8">
             <h2 className="section-title" style={{ color: INK }}>
-              Explore Our Range
+              {c.rangeTitle}
             </h2>
           </div>
 
@@ -638,8 +639,8 @@ export default function Home({ products, handleAddToCart, toggleFavorite, favori
             {rangeCards.map((card, ci) => (
               <article
                 key={card.title}
-                className={`lift zoom bg-white rounded-xl overflow-hidden flex flex-col ${ci === 2 ? "col-span-2 lg:col-span-1" : ""}`}
-                style={{ border: `1px solid ${LINE}`, boxShadow: SOFT }}
+                className={`lift zoom bg-white rounded-xl overflow-hidden flex flex-col ${ci === 2 ? "col-span-2 lg:col-span-1" : ""}`} data-reveal
+                style={{ border: `1px solid ${LINE}` }}
               >
                 <div style={{ aspectRatio: "16 / 10", backgroundColor: WASH }}>
                   <img
@@ -676,7 +677,7 @@ export default function Home({ products, handleAddToCart, toggleFavorite, favori
       </section>
 
       {/* Premium switches */}
-      <section id="premium-switches" className="py-6 lg:py-10" style={{ backgroundColor: NAVY }}>
+      <section data-reveal id="premium-switches" className="py-6 lg:py-10" style={{ backgroundColor: NAVY }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
           <div className="lg:col-span-6">
             <div
@@ -684,7 +685,7 @@ export default function Home({ products, handleAddToCart, toggleFavorite, favori
               style={{ border: `1px solid rgba(255,255,255,0.14)`, boxShadow: "0 18px 40px -20px rgba(0,0,0,0.7)", aspectRatio: "16 / 10" }}
             >
               <img
-                src={ASSETS.electricalPoster}
+                src={c.switchesImage || ASSETS.electricalPoster}
                 alt="Premium switches and sockets"
                 loading="lazy"
                 decoding="async"
@@ -702,11 +703,10 @@ export default function Home({ products, handleAddToCart, toggleFavorite, favori
               Limited Time Offer
             </span>
             <h2 className="font-display text-[26px] sm:text-[32px] leading-[1.2]" style={{ color: "#ffffff", fontWeight: 700 }}>
-              Premium Switches and Sockets
+              {c.switchesTitle}
             </h2>
             <p className="text-[16px] leading-[24px]" style={{ color: "rgba(255,255,255,0.72)" }}>
-              Upgrade your walls with modern touch sensitive glass switches, fire retardant
-              polycarbonate plates and universal power sockets for homes and shops.
+              {c.switchesBody}
             </p>
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <button
@@ -714,7 +714,7 @@ export default function Home({ products, handleAddToCart, toggleFavorite, favori
                 className="step press inline-flex items-center justify-center px-6 min-h-12 rounded-lg text-[14px] font-semibold"
                 style={{ backgroundColor: GOLD, color: NAVY, boxShadow: "0 1px 2px rgba(0,0,0,0.2)" }}
               >
-                Shop switches
+                {c.switchesCta}
               </button>
             </div>
           </div>
@@ -722,58 +722,53 @@ export default function Home({ products, handleAddToCart, toggleFavorite, favori
       </section>
 
       {/* Why choose us */}
-      <section id="why-choose-us" className="bg-white py-6 lg:py-10">
+      <section data-reveal id="why-choose-us" className="bg-white py-6 lg:py-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-6">
+          <div className="max-w-2xl mb-2">
             <h2 className="section-title" style={{ color: INK }}>
-              Why Choose Us
+              {c.whyTitle}
             </h2>
             <p className="text-[14px] mt-1" style={{ color: MUTED }}>
-              What you get when you shop with us
+              {c.whySubtitle}
             </p>
           </div>
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-10">
             {reasons.map((r) => (
-              <article
+              <div
                 key={r.title}
-                className="lift bg-white rounded-xl p-4 flex flex-col items-start gap-2"
-                style={{ border: `1px solid ${LINE}`, boxShadow: SOFT }}
+                className="flex items-start gap-3 py-4"
+                style={{ borderBottom: `1px solid ${LINE}` }}
               >
                 <span
-                  className="w-10 h-10 rounded-full flex items-center justify-center"
+                  className="w-10 h-10 rounded-lg flex items-center justify-center shrink-0"
                   style={{ backgroundColor: LIGHT, color: BLUE }}
                 >
-                  <Icon name={r.icon} size={24} />
+                  <Icon name={r.icon} size={22} />
                 </span>
-                <h3 className="font-display text-[16px]" style={{ color: INK, fontWeight: 600 }}>
-                  {r.title}
-                </h3>
-                <p className="text-[14px] leading-[22px]" style={{ color: MUTED }}>
-                  {r.desc}
-                </p>
-              </article>
+                <div>
+                  <h3 className="font-display text-[16px]" style={{ color: INK, fontWeight: 600 }}>
+                    {r.title}
+                  </h3>
+                  <p className="text-[14px] leading-[22px]" style={{ color: MUTED }}>
+                    {r.desc}
+                  </p>
+                </div>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
       {/* Visit our store */}
-      <section id="visit-store" className="py-6 lg:py-10" style={{ backgroundColor: WASH }}>
+      <section data-reveal id="visit-store" className="py-6 lg:py-10" style={{ backgroundColor: WASH }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
           <div className="lg:col-span-5 flex flex-col items-start gap-3 lg:gap-4">
-            <span
-              className="inline-flex items-center px-3.5 py-1.5 rounded-full text-[12px] font-semibold"
-              style={{ backgroundColor: "#ffffff", border: `1px solid ${LINE}`, color: INK }}
-            >
-              Visit Us
-            </span>
-            <h2 className="section-title" style={{ color: INK }}>
-              Come Visit Our Store
+                        <h2 className="section-title" style={{ color: INK }}>
+              {c.visitTitle}
             </h2>
             <p className="text-[14px] leading-[22px]" style={{ color: MUTED }}>
-              Drop by our showroom in Saidu Sharif to inspect lighting fixtures, switches and
-              cables in person.
+              {c.visitBody}
             </p>
 
             <div className="flex flex-col gap-3 w-full pt-1">
@@ -818,7 +813,7 @@ export default function Home({ products, handleAddToCart, toggleFavorite, favori
           <div className="lg:col-span-7">
             <div
               className="map-frame rounded-xl overflow-hidden bg-white h-[260px] sm:h-[320px] lg:h-[340px]"
-              style={{ border: `1px solid ${LINE}`, boxShadow: SOFT }}
+              style={{ border: `1px solid ${LINE}` }}
             >
               <iframe
                 src={STORE.mapsEmbedUrl}
@@ -843,11 +838,11 @@ export default function Home({ products, handleAddToCart, toggleFavorite, favori
       </section>
 
       {/* Trusted brands */}
-      <section className="py-7 lg:py-8" style={{ backgroundColor: BLUE }}>
+      <section data-reveal className="py-7 lg:py-8" style={{ backgroundColor: BLUE }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2
-            className="font-display text-[14px] text-center mb-5 uppercase"
-            style={{ color: GOLD, fontWeight: 600, letterSpacing: "0.16em" }}
+            className="font-display text-[14px] text-center mb-5"
+            style={{ color: "#ffffff", fontWeight: 600 }}
           >
             Brands in Stock
           </h2>
@@ -855,7 +850,7 @@ export default function Home({ products, handleAddToCart, toggleFavorite, favori
             {brands.map((brand) => (
               <span
                 key={brand}
-                className="font-display text-[20px] tracking-wider uppercase select-none transition-colors hover:text-white"
+                className="font-display text-[20px] select-none transition-colors hover:text-white"
                 style={{ color: "rgba(255,255,255,0.72)", fontWeight: 600 }}
               >
                 {brand}
@@ -867,7 +862,7 @@ export default function Home({ products, handleAddToCart, toggleFavorite, favori
 
       {/* Latest products */}
       {latest.length > 0 && (
-        <section id="latest-products" className="py-6 lg:py-10" style={{ backgroundColor: WASH }}>
+        <section data-reveal id="latest-products" className="py-6 lg:py-10" style={{ backgroundColor: WASH }}>
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <SectionHead title="Latest Products" action="View All" onAction={() => navigate("/products")} />
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-6 items-stretch">
@@ -887,18 +882,17 @@ export default function Home({ products, handleAddToCart, toggleFavorite, favori
       )}
 
       {/* Final CTA */}
-      <section className="py-10 lg:py-12" style={{ backgroundColor: NAVY }}>
+      <section data-reveal className="py-10 lg:py-12" style={{ backgroundColor: NAVY }}>
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div
             className="rounded-xl p-6 sm:p-8 text-center flex flex-col items-center gap-3"
             style={{ border: `1px solid rgba(255,255,255,0.14)` }}
           >
             <h2 className="font-display text-[26px] sm:text-[32px] leading-[1.2]" style={{ color: "#ffffff", fontWeight: 700 }}>
-              Ready to Power Up?
+              {c.finalTitle}
             </h2>
             <p className="text-[16px] leading-[24px] max-w-xl" style={{ color: "rgba(255,255,255,0.72)" }}>
-              Whether you are renovating your home, wiring a new office or upgrading your
-              lighting, our team is ready to help you pick the right parts.
+              {c.finalBody}
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
