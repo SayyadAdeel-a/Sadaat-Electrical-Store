@@ -152,6 +152,13 @@ export const deleteCategory = async (id) => {
   return safeJson(res);
 };
 
+// Upload a CSV of products (same fields as the Add Product form).
+// File columns: name, price, stock, category, description, mainImage, thumbnails.
+export const uploadProductsCsv = async (file) => {
+  const res = await request('/products?admin=true&bulk=true', { method: 'POST', body: { csv: await file.text() } });
+  return safeJson(res);
+};
+
 export const uploadImage = async (file) => {
   const signRes = await request('/upload/sign');
   if (!signRes.ok) {

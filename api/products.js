@@ -182,6 +182,103 @@ export default async function handler(req, res) {
     // Admin operations
     const user = verifyToken(req);
     if (!user) return res.status(401).json({ error: 'Unauthorized' });
+    // Admin: POST /api/products?admin=true&bulk=true with { csv } to insert many products at once.
+    // Each row needs name, price and category. Stock, description, mainImage and thumbnails are optional.
+    if (req.method === 'POST' && req.query?.bulk === 'true') {
+      const csvText = String((req.body && req.body.csv) || '').replace(/\uFEFF/, '');
+      const rows = csvText.split(/\r?\n/).filter((line) => line.trim() !== '');
+
+      if (rows.length < 2) {
+        return res.status(400).json({ error: 'The CSV needs a header row and at least one product.' });
+      }
+
+      const header = rows[0].split(',').map((h) => h.trim().replace(/^"|"$/g, '').toLowerCase());
+      const column = {};
+      header.forEach((name, i) => { column[name] = i; });
+
+      const col = (cells, key) => (column[key] === undefined ? '' : (cells[column[key]] || '').trim());
+      const clean = (value) => {
+        const v = String(value || '').trim();
+        return v.length > 1 && v.startsWith('"') && v.endsWith('"') ? v.slice(1, -1).replace(/""/g, '"') : v;
+      };
+
+      const parseCsvLine = (line) => {
+        const cells = [];
+        let cell = "";
+        let quoted = false;
+        for (let i = 0; i < line.length; i++) {
+          const ch = line[i];
+          if (quoted) {
+            if (ch === '"') {
+              if (line[i + 1] === '"') { cell += '"'; i++; }
+              else quoted = false;
+            } else cell += ch;
+          } else if (ch === '"') {
+            quoted = true;
+          } else if (ch === ',') {
+            cells.push(cell);
+            cell = "";
+          } else cell += ch;
+        }
+        cells.push(cell);
+        return cells;
+      };
+
+      const products = [];
+      const errors = [];
+
+      rows.slice(1).forEach((line, i) => {
+        const cells = parseCsvLine(line);
+        const name = clean(col(cells, 'name'));
+        const priceRaw = clean(col(cells, 'price')).replace(/\s/g, '').replace(/,/g, '').replace(/^Rs\.?\s*/i, '');
+        const category = (clean(col(cells, 'category')) || 'lighting').toLowerCase();
+        const stockRaw = clean(col(cells, 'stock'));
+
+        if (!name) { errors.push('Line ' + (i + 2) + ': name is empty.'); return; }
+        if (!/^\d+(\.\d+)?$/.test(priceRaw) || Number(priceRaw) < 0) { errors.push('Line ' + (i + 2) + ': price must be a positive number.'); return; }
+        if (stockRaw !== '' && !/^\d+$/.test(stockRaw)) { errors.push('Line ' + (i + 2) + ': stock must be a whole number.'); return; }
+
+        const thumbRaw = clean(col(cells, 'thumbnails'));
+        products.push({
+          name: name,
+          slug: slugify(name),
+          price: Number(priceRaw),
+          stock: stockRaw ? Number(stockRaw) : 0,
+          category: category,
+          description: clean(col(cells, 'description')) || null,
+          mainImage: clean(col(cells, 'mainimage')) || null,
+          thumbnails: thumbRaw ? thumbRaw.split(';').map((u) => u.trim()).filter(Boolean) : [],
+        });
+      });
+
+      if (errors.length) {
+        return res.status(400).json({ error: 'CSV has errors: ' + errors.slice(0, 10).join(' | ') });
+      }
+      if (!products.length) return res.status(400).json({ error: 'The CSV has no products.' });
+
+      const created = [];
+      const failures = [];
+      for (const product of products) {
+        try {
+          const inserted = await db.execute({
+            sql: 'INSERT INTO products (name, slug, price, stock, category, main_image, thumbnails, description) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+            args: [product.name, product.slug, product.price, product.stock, product.category, product.mainImage, JSON.stringify(product.thumbnails), product.description],
+          });
+          const row = await db.execute({ sql: 'SELECT * FROM products WHERE id = ?', args: [Number(inserted.lastInsertRowid)] });
+          created.push(toProduct(row.rows[0]));
+        } catch (err) {
+          failures.push(product.name + ': ' + err.message);
+        }
+      }
+
+      return res.status(created.length ? 201 : 500).json({
+        success: created.length > 0,
+        created: created.length,
+        failed: failures.length,
+        products: created,
+        errors: failures.slice(0, 10),
+      });
+    }
 
     if (req.method === 'POST' && !req.query?.categories) {
       const { name, price, stock, category } = req.body || {};

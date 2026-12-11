@@ -14,4 +14,11 @@ const db = createClient({
 
 const schema = fs.readFileSync(new URL('./schema.sql', import.meta.url), 'utf8');
 await db.executeMultiple(schema);
+// Upgrade databases created before the stock column existed.
+const cols = await db.execute('PRAGMA table_info(products)');
+if (!cols.rows.some((r) => r.name === 'stock')) {
+  await db.execute('ALTER TABLE products ADD COLUMN stock INTEGER NOT NULL DEFAULT 0');
+  console.log('Added stock column to products.');
+}
+
 console.log('Schema applied (products, categories, users).');

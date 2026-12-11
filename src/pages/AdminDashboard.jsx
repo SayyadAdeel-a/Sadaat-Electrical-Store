@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
-import { getCurrentUser, fetchProducts, fetchCategories, createProduct, updateProduct, deleteProduct, uploadImage } from "../lib/api";
+import { getCurrentUser, fetchProducts, fetchCategories, createProduct, updateProduct, deleteProduct, uploadImage, uploadProductsCsv } from "../lib/api";
+import { parseCsv } from "../lib/csv";
 import AdminHeader from "../components/AdminHeader";
 
 export default function AdminDashboard() {
@@ -11,6 +12,8 @@ export default function AdminDashboard() {
   const [editingProduct, setEditingProduct] = useState(null);
   const [uploading, setUploading] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
+  const [csvStatus, setCsvStatus] = useState(null);
+  const [csvBusy, setCsvBusy] = useState(false);
   const [categoryFilter, setCategoryFilter] = useState("all");
   const [apiCategories, setApiCategories] = useState([]);
   const [showNewCategory, setShowNewCategory] = useState(false);
@@ -146,6 +149,35 @@ export default function AdminDashboard() {
     finally { setLoading(false); }
   };
 
+  const handleCsvUpload = async (e) => {
+    const file = e.target.files[0];
+    e.target.value = "";
+    if (!file) return;
+    setCsvBusy(true);
+    setCsvStatus(null);
+    try {
+      const { rows, errors } = parseCsv(await file.text());
+      if (errors.length) {
+        setCsvStatus({ ok: false, message: errors.slice(0, 3).join(" ") + (errors.length > 3 ? ` and ${errors.length - 3} more.` : "") });
+        return;
+      }
+      if (!rows.length) {
+        setCsvStatus({ ok: false, message: "The file has no valid product rows." });
+        return;
+      }
+      const result = await uploadProductsCsv(file);
+      if (result.error) { setCsvStatus({ ok: false, message: result.error }); return; }
+      setCsvStatus({
+        ok: true,
+        message: `Added ${result.created} product${result.created === 1 ? "" : "s"}` +
+          (result.failed ? `, ${result.failed} failed.`+ " " + (result.errors || []).slice(0, 2).join("; ") : "."),
+      });
+      await loadProducts();
+    } catch (err) {
+      setCsvStatus({ ok: false, message: err.message });
+    } finally { setCsvBusy(false); }
+  };
+
   const handleEdit = (product) => {
     setEditingProduct(product);
     const thumbs = Array.isArray(product.thumbnails) ? product.thumbnails : [];
@@ -269,7 +301,23 @@ export default function AdminDashboard() {
               </>
             )}
           </button>
+
+          <label className={`btn-cta w-full sm:w-auto justify-center flex items-center gap-2 cursor-pointer ${csvBusy ? "opacity-50 pointer-events-none" : ""}`}
+            style={{backgroundColor: '#F5A218', color: '#08182E'}}>
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+            </svg>
+            {csvBusy ? "Uploading..." : "Upload CSV"}
+            <input type="file" accept=".csv" className="sr-only" onChange={handleCsvUpload} disabled={csvBusy} />
+          </label>
         </div>
+
+        {csvStatus && (
+          <p className="text-sm rounded-lg px-4 py-3 mb-6"
+            style={{backgroundColor: csvStatus.ok ? '#D1FAE5' : '#FEF2F2', color: csvStatus.ok ? '#059669' : '#DC2626'}}>
+            {csvStatus.message}
+          </p>
+        )}
 
         {/* Form */}
         {showForm && (
