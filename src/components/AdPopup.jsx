@@ -1,28 +1,51 @@
 import { useState, useEffect, useCallback, useRef } from "react";
-import { AD_IMAGES } from "../lib/assets";
-
-const adImages = AD_IMAGES;
+import { useLocation } from "react-router-dom";
+import { fetchAds } from "../lib/api";
+import { DEFAULT_ADS } from "../lib/defaultAds";
 
 function getRandomDelay() {
   return (Math.random() * 30 + 15) * 1000;
 }
 
-function getRandomImage() {
-  return adImages[Math.floor(Math.random() * adImages.length)];
+function isAdVisible(ad, pathname) {
+  if (!ad.locations.includes("all") && !ad.locations.includes(pathname)) return false;
+  if (ad.startTime && Date.now() < new Date(ad.startTime).getTime()) return false;
+  if (ad.endTime && Date.now() > new Date(ad.endTime).getTime()) return false;
+  return true;
 }
 
 export default function AdPopup() {
   const [show, setShow] = useState(false);
   const [currentImage, setCurrentImage] = useState("");
+  const [ads, setAds] = useState(DEFAULT_ADS);
   const closeRef = useRef(null);
+  const location = useLocation();
+
+  const loadAds = useCallback(async () => {
+    try {
+      const data = await fetchAds();
+      if (data && data.ads) setAds(data.ads);
+    } catch {
+      // keep defaults
+    }
+  }, []);
+
+  useEffect(() => {
+    loadAds();
+  }, [loadAds]);
+
+  const visibleAds = (ads || []).filter((ad) => isAdVisible(ad, location.pathname));
 
   const scheduleNext = useCallback(() => {
     const delay = getRandomDelay();
     return setTimeout(() => {
-      setCurrentImage(getRandomImage());
+      const eligible = (ads || []).filter((ad) => isAdVisible(ad, location.pathname));
+      if (eligible.length === 0) return;
+      const ad = eligible[Math.floor(Math.random() * eligible.length)];
+      setCurrentImage(ad.image);
       setShow(true);
     }, delay);
-  }, []);
+  }, [ads, location.pathname]);
 
   useEffect(() => {
     const hasClosed = sessionStorage.getItem("adPopupClosed");
@@ -53,7 +76,9 @@ export default function AdPopup() {
 
   return (
     <div
-      role="dialog" aria-modal="true" aria-label="Promotional offer"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Promotional offer"
       className="fade-in modal-scroll fixed inset-0 z-[100] flex items-center justify-center p-4 overflow-y-auto"
       style={{ backgroundColor: "rgba(0,0,0,0.6)", backdropFilter: "blur(4px)" }}
       onClick={handleClose}
@@ -74,8 +99,10 @@ export default function AdPopup() {
         <img
           src={currentImage}
           alt="Promotional offer from Sadaat Electrical Store"
-          width={448} height={320}
-          loading="lazy" decoding="async"
+          width={448}
+          height={320}
+          loading="lazy"
+          decoding="async"
           className="w-full rounded-2xl shadow-2xl"
         />
       </div>

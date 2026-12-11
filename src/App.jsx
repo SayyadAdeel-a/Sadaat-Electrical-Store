@@ -22,6 +22,7 @@ const AdminLogin = lazy(() => import("./pages/AdminLogin"));
 const AdminDashboard = lazy(() => import("./pages/AdminDashboard"));
 const AdminContent = lazy(() => import("./pages/AdminContent"));
 const AdminMedia = lazy(() => import("./pages/AdminMedia"));
+const AdminAds = lazy(() => import("./pages/AdminAds"));
 import AdminShell from "./components/AdminShell";
 const NotFound = lazy(() => import("./pages/NotFound"));
 const Privacy = lazy(() => import("./pages/Privacy"));
@@ -212,6 +213,7 @@ function App() {
                   <Route path="/admin/dashboard" element={<WithAdminShell><AdminDashboard /></WithAdminShell>} />
                   <Route path="/admin/content" element={<WithAdminShell><AdminContent /></WithAdminShell>} />
                   <Route path="/admin/media" element={<WithAdminShell><AdminMedia /></WithAdminShell>} />
+                  <Route path="/admin/ads" element={<WithAdminShell><AdminAds /></WithAdminShell>} />
                   <Route path="/admin" element={<WithAdminShell><AdminDashboard /></WithAdminShell>} />
                   <Route path="*" element={<NotFound />} />
                 </Routes>
@@ -233,6 +235,7 @@ function App() {
                 <Route path="/admin/dashboard" element={<WithAdminShell><AdminDashboard /></WithAdminShell>} />
                   <Route path="/admin/content" element={<WithAdminShell><AdminContent /></WithAdminShell>} />
                   <Route path="/admin/media" element={<WithAdminShell><AdminMedia /></WithAdminShell>} />
+                  <Route path="/admin/ads" element={<WithAdminShell><AdminAds /></WithAdminShell>} />
                 <Route path="/admin" element={<WithAdminShell><AdminDashboard /></WithAdminShell>} />
                 <Route path="*" element={<NotFound />} />
                 <Route path="/" element={<Home products={products} handleAddToCart={handleAddToCart} toggleFavorite={toggleFavorite} favorites={favorites} />} />

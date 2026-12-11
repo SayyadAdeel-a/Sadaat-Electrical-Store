@@ -243,3 +243,20 @@ export const registerMediaImage = async (url, page = 'home') => {
   const res = await request(`/content?media=true&page=${encodeURIComponent(page)}`, { method: 'POST', body: { url } });
   return safeJson(res);
 };
+
+// Popup / announcement ads.
+export const fetchAds = async () => {
+  const res = await request('/ads');
+  return safeJson(res);
+};
+
+export const saveAd = async (ad) => {
+  const qs = ad.id ? `?id=${ad.id}` : '';
+  const res = await request(`/ads${qs}`, { method: ad.id ? 'PUT' : 'POST', body: ad });
+  return safeJson(res);
+};
+
+export const deleteAd = async (id) => {
+  const res = await request(`/ads?id=${id}`, { method: 'DELETE' });
+  return safeJson(res);
+};

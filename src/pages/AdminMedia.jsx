@@ -10,7 +10,7 @@ const MUTED = "#4B5563";
 const LIGHT = "#EEF2F8";
 const LINE = "#DCE3EE";
 
-const PAGE_LABEL = { home: "Homepage", about: "About page", contact: "Contact page" };
+const PAGE_LABEL = { home: "Homepage", about: "About page", contact: "Contact page", ads: "Announcements" };
 const KEY_LABEL = {
   heroImage: "Top photo",
   sellImage: "Shop photo",
@@ -77,6 +77,7 @@ export default function AdminMedia() {
           ["home", "Homepage"],
           ["about", "About page"],
           ["contact", "Contact page"],
+          ["ads", "Announcements"],
         ].map(([id, label]) => {
           const active = filter === id;
           return (

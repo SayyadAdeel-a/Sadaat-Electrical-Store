@@ -68,6 +68,13 @@ export default async function handler(req, res) {
           if (key.toLowerCase().includes('image')) add(val, p, key);
         }
       }
+      // Add the popup/announcement images (ad_content table).
+      try {
+        const adRows = await db.execute('SELECT image FROM ad_content');
+        for (const r of adRows.rows) add(r.image, 'ads', 'image');
+      } catch {
+        // ad_content table may not exist yet
+      }
       return res.json({ items });
     }
 
