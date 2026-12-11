@@ -121,7 +121,7 @@ Please confirm the price and delivery.`;
                            <button type="button"
                             aria-label={`Remove ${item.name} from cart`}
                             onClick={() => removeFromCart(item.id)}
-                            className="step press w-11 h-11 rounded-lg flex items-center justify-center shrink-0"
+                            className="step press w-9 h-9 sm:w-11 sm:h-11 rounded-lg flex items-center justify-center shrink-0"
                             style={{backgroundColor: '#fef2f2'}}
                             title="Remove"
                           >
@@ -145,7 +145,7 @@ Please confirm the price and delivery.`;
                           <button type="button"
                             aria-label={`Decrease quantity of ${item.name}`}
                             onClick={() => updateQuantity(item.id, Math.max(1, (item.quantity || 1) - 1))}
-                            className="step press w-11 h-11 flex items-center justify-center text-sm font-medium hover:bg-wash rounded-l-lg"
+                            className="step press w-9 h-9 sm:w-11 sm:h-11 flex items-center justify-center text-sm font-medium hover:bg-wash rounded-l-lg"
                             style={{color: '#4B5563'}}
                           >
                             -
@@ -157,7 +157,7 @@ Please confirm the price and delivery.`;
                             aria-label={`Increase quantity of ${item.name}`}
                             onClick={() => !atMaxStock && updateQuantity(item.id, (item.quantity || 1) + 1)}
                             disabled={atMaxStock || isOutOfStock}
-                            className={`step press w-11 h-11 flex items-center justify-center text-sm font-medium rounded-r-lg ${atMaxStock || isOutOfStock ? 'opacity-50 cursor-not-allowed' : 'hover:bg-wash'}`}
+                            className={`step press w-9 h-9 sm:w-11 sm:h-11 flex items-center justify-center text-sm font-medium rounded-r-lg ${atMaxStock || isOutOfStock ? 'opacity-50 cursor-not-allowed' : 'hover:bg-wash'}`}
                             style={{color: '#4B5563'}}
                           >
                             +

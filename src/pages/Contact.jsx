@@ -258,7 +258,7 @@ export default function Contact() {
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => track("directions_click", { place: "contact_map" })}
-            className="step press mt-4 inline-flex items-center justify-center gap-2 px-5 min-h-11 rounded-lg text-[14px] font-semibold"
+            className="step press mt-4 inline-flex items-center justify-center gap-2 px-4 sm:px-5 min-h-9 sm:min-h-11 rounded-lg text-[13px] sm:text-[14px] font-semibold"
             style={{ backgroundColor: "#ffffff", border: `1px solid ${LINE}`, color: INK }}
           >
             Open in Google Maps

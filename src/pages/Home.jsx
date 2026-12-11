@@ -112,18 +112,26 @@ function buildHomeContent(c) {
     brands: ["PHILIPS", "OSRAM", "Schneider", "HAVELLS", "ORIENT", "PAK FAN"],
     seasons: [
       {
+        theme: "summer",
         title: c.seasonSummerTitle,
         items: c.seasonSummerItems,
         image: img("seasonSummerImage", ASSETS.fanPoster),
         alt: "Ceiling fans for summer",
         link: "/products?category=fans",
+        badge: "Summer picks",
+        line: "Stay cool in the Swat heat",
+        cta: "Shop fans & coolers",
       },
       {
+        theme: "winter",
         title: c.seasonWinterTitle,
         items: c.seasonWinterItems,
         image: img("seasonWinterImage", ASSETS.heatingAppliances),
         alt: "Water heaters for winter",
         link: "/products?category=appliances",
+        badge: "Winter picks",
+        line: "Warmth for cold Swat nights",
+        cta: "Shop heaters",
       },
     ],
   };
@@ -145,6 +153,8 @@ function Icon({ name, size = 20, className = "" }) {
     clock: "M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z",
     chat: "M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z",
     cart: "M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z",
+    sun: "M12 17a5 5 0 100-10 5 5 0 000 10zM12 2v2m0 16v2M4.2 4.2l1.4 1.4m12.8 12.8l1.4 1.4M2 12h2m16 0h2M4.2 19.8l1.4-1.4m12.8-12.8l1.4-1.4",
+    snow: "M12 2v20M3.3 7l17.4 10M20.7 7L3.3 17M12 2l-2 2m2-2l2 2M12 22l-2-2m2 2l2-2",
   };
   return (
     <svg
@@ -180,7 +190,7 @@ function SectionHead({ title, subtitle, action, onAction, titleId }) {
       {action && (
         <button
           onClick={onAction}
-          className="step press inline-flex items-center gap-1 px-4 min-h-11 rounded-lg text-[14px] font-semibold hover:bg-brand-blue-light"
+          className="step press inline-flex items-center gap-1 px-3 sm:px-4 min-h-9 sm:min-h-11 rounded-lg text-[13px] sm:text-[14px] font-semibold hover:bg-brand-blue-light"
           style={{ backgroundColor: "#ffffff", border: `1px solid ${LINE}`, color: BLUE }}
         >
           {action}
@@ -198,14 +208,14 @@ function ProductTile({ product, favorites, toggleFavorite, handleAddToCart, navi
 
   return (
     <article
-      className="lift zoom bg-white rounded-xl p-3 flex flex-col justify-between gap-2 h-full"
+      className="lift zoom bg-white rounded-xl p-2.5 sm:p-3 flex flex-col justify-between gap-1.5 sm:gap-2 h-full"
       style={{ border: `1px solid ${LINE}` }}
     >
       <div className="relative">
         <button
           onClick={() => navigate(`/product/${product.slug}`)}
-          className="block w-full rounded-lg overflow-hidden p-1.5"
-          style={{ backgroundColor: WASH, aspectRatio: "4 / 3" }}
+          className="block w-full rounded-lg overflow-hidden p-1 sm:p-1.5 aspect-[4/3] sm:aspect-[4/3]"
+          style={{ backgroundColor: WASH }}
           aria-label={product.name}
         >
           <img
@@ -229,7 +239,7 @@ function ProductTile({ product, favorites, toggleFavorite, handleAddToCart, navi
         <button
           onClick={() => toggleFavorite(product)}
           aria-label="Add to wishlist"
-          className="step press absolute top-2 right-2 w-11 h-11 rounded-full flex items-center justify-center"
+          className="step press absolute top-2 right-2 w-9 h-9 sm:w-11 sm:h-11 rounded-full flex items-center justify-center"
           style={{ backgroundColor: "#ffffff", border: `1px solid ${LINE}`, color: fav ? BLUE : MUTED }}
         >
           <svg
@@ -263,14 +273,14 @@ function ProductTile({ product, favorites, toggleFavorite, handleAddToCart, navi
       <button
         onClick={() => !isOutOfStock && handleAddToCart(product)}
         disabled={isOutOfStock}
-        className="step press w-full inline-flex items-center justify-center gap-1.5 px-3 min-h-11 rounded-lg text-[14px] font-semibold"
+        className="step press w-full inline-flex items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-3 min-h-9 sm:min-h-11 rounded-lg text-[12px] sm:text-[14px] font-semibold"
         style={
           isOutOfStock
             ? { backgroundColor: "#EEF2F8", color: "#8695A5", cursor: "not-allowed" }
             : { backgroundColor: BLUE, color: "#ffffff" }
         }
       >
-        <Icon name="cart" size={18} />
+        <Icon name="cart" size={18} className="w-4 h-4 sm:w-[18px] sm:h-[18px] shrink-0" />
         {isOutOfStock ? "Sold out" : "Add to Cart"}
       </button>
     </article>
@@ -333,7 +343,7 @@ export default function Home({ products, handleAddToCart, toggleFavorite, favori
                 <div className="enter enter-3 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2 w-full sm:w-auto">
                   <button
                     onClick={() => navigate("/products")}
-                    className="step press inline-flex items-center justify-center gap-2 px-7 min-h-12 rounded-lg text-[15px] font-semibold"
+                    className="step press inline-flex items-center justify-center gap-2 px-5 sm:px-7 min-h-10 sm:min-h-12 rounded-lg text-[14px] sm:text-[15px] font-semibold"
                     style={{ backgroundColor: GOLD, color: NAVY }}
                   >
                     {c.heroPrimaryCta}
@@ -341,7 +351,7 @@ export default function Home({ products, handleAddToCart, toggleFavorite, favori
                   </button>
                   <button
                     onClick={() => navigate("/contact")}
-                    className="step press inline-flex items-center justify-center min-h-12 px-7 rounded-lg text-[15px] font-semibold"
+                    className="step press inline-flex items-center justify-center min-h-10 sm:min-h-12 px-5 sm:px-7 rounded-lg text-[14px] sm:text-[15px] font-semibold"
                     style={{ backgroundColor: "rgba(255,255,255,0.08)", border: "1px solid rgba(255,255,255,0.45)", color: "#ffffff" }}
                   >
                     {c.heroSecondaryCta}
@@ -366,37 +376,97 @@ export default function Home({ products, handleAddToCart, toggleFavorite, favori
                 </div>
               </div>
 
-              <div className="lg:col-span-5 hidden md:grid grid-cols-2 gap-4">
-                {seasons.map((season) => (
-                  <button
-                    key={season.title}
-                    onClick={() => navigate(season.link)}
-                    className="group relative block w-full h-64 lg:h-80 rounded-xl overflow-hidden text-left"
-                    style={{ border: "1px solid rgba(255,255,255,0.35)" }}
-                    aria-label={season.title}
-                  >
-                    <img
-                      src={season.image}
-                      alt={season.alt}
-                      loading="lazy"
-                      decoding="async"
-                      className="absolute inset-0 w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                      style={{ objectPosition: "0% 50%" }}
-                    />
-                    <span
-                      className="absolute inset-x-0 bottom-0 flex flex-col items-start gap-0.5 px-4 py-3"
-                      style={{ backgroundColor: "rgba(8,24,46,0.88)", color: "#ffffff" }}
+              <div className="lg:col-span-5 hidden md:grid grid-cols-2 gap-4 self-center lg:pl-4">
+                {seasons.map((season) => {
+                  const isSummer = season.theme === "summer";
+                  return (
+                    <button
+                      key={season.title}
+                      onClick={() => navigate(season.link)}
+                      className="group relative block w-full h-52 lg:h-[18rem] rounded-xl overflow-hidden text-left press"
+                      style={{
+                        border: "1px solid rgba(255,255,255,0.28)",
+                        boxShadow: "0 24px 44px -20px rgba(0,0,0,0.65)",
+                      }}
+                      aria-label={`${season.title}. ${season.cta}`}
                     >
-                      <span className="flex items-center justify-between w-full text-[15px] font-semibold">
-                        {season.title}
-                        <Icon name="corner" size={16} />
+                      <img
+                        src={season.image}
+                        alt={season.alt}
+                        loading="eager"
+                        decoding="async"
+                        className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                        style={{ objectPosition: "0% 50%" }}
+                      />
+                      <span
+                        aria-hidden="true"
+                        className="absolute inset-0"
+                        style={{
+                          background: isSummer
+                            ? "radial-gradient(ellipse 90% 60% at 85% 0%, rgba(245,162,24,0.45) 0%, rgba(245,162,24,0) 62%)"
+                            : "radial-gradient(ellipse 90% 60% at 85% 0%, rgba(165,216,255,0.38) 0%, rgba(165,216,255,0) 62%)",
+                        }}
+                      />
+                      <span
+                        aria-hidden="true"
+                        className="absolute inset-0"
+                        style={{
+                          background: isSummer
+                            ? "linear-gradient(to top, rgba(58,26,0,0.92) 0%, rgba(58,26,0,0.55) 46%, rgba(58,26,0,0) 100%)"
+                            : "linear-gradient(to top, rgba(6,32,58,0.94) 0%, rgba(6,32,58,0.55) 46%, rgba(6,32,58,0) 100%)",
+                        }}
+                      />
+                      <span
+                        className="absolute top-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold"
+                        style={
+                          isSummer
+                            ? { backgroundColor: GOLD, color: NAVY }
+                            : { backgroundColor: "rgba(255,255,255,0.92)", color: INK }
+                        }
+                      >
+                        <Icon name={isSummer ? "sun" : "snow"} size={14} />
+                        {season.badge}
                       </span>
-                      <span className="text-[13px]" style={{ color: "#C9D4E3" }}>
-                        {season.items}
+                      <span className="absolute inset-x-0 bottom-0 flex flex-col items-start gap-1.5 px-4 pb-4">
+                        <span
+                          className="text-[10px] font-semibold uppercase tracking-[0.14em]"
+                          style={{ color: isSummer ? GOLD : "#A5D8FF" }}
+                        >
+                          {season.line}
+                        </span>
+                        <span className="flex w-full items-center justify-between gap-2">
+                          <span className="font-display text-[17px] lg:text-[19px] leading-tight" style={{ color: "#ffffff", fontWeight: 600 }}>
+                            {season.title}
+                          </span>
+                          <span
+                            className="inline-flex w-8 h-8 shrink-0 items-center justify-center rounded-full border border-white/45 text-white transition-colors group-hover:bg-[#F5A218] group-hover:text-[#08182E] group-hover:border-[#F5A218]"
+                            aria-hidden="true"
+                          >
+                            <Icon name="corner" size={15} />
+                          </span>
+                        </span>
+                        <span className="flex flex-wrap gap-1.5">
+                          {season.items.split(",").map((part) => (
+                            <span
+                              key={part.trim()}
+                              className="px-2 py-0.5 rounded-full text-[11px] font-medium"
+                              style={{ backgroundColor: "rgba(255,255,255,0.14)", border: "1px solid rgba(255,255,255,0.28)", color: "#E8EEF6" }}
+                            >
+                              {part.trim()}
+                            </span>
+                          ))}
+                        </span>
+                        <span
+                          className="inline-flex items-center gap-1.5 pt-0.5 text-[13px] font-semibold"
+                          style={{ color: "#ffffff" }}
+                        >
+                          {season.cta}
+                          <Icon name="arrow" size={14} />
+                        </span>
                       </span>
-                    </span>
-                  </button>
-                ))}
+                    </button>
+                  );
+                })}
               </div>
             </div>
           </div>
@@ -454,14 +524,14 @@ export default function Home({ products, handleAddToCart, toggleFavorite, favori
             onAction={() => navigate("/products")}
           />
 
-          <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 lg:gap-6">
+          <div className="flex gap-4 overflow-x-auto snap-x snap-mandatory no-scrollbar -mx-4 px-4 pb-1 sm:mx-0 sm:px-0 sm:pb-0 sm:grid sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
             {features.map((f, fi) => (
               <article
                 key={f.title}
-                className={`lift bg-white rounded-xl overflow-hidden flex flex-col ${fi === 2 ? "col-span-2 lg:col-span-1" : ""}`} data-reveal
+                className={`lift bg-white rounded-xl overflow-hidden flex flex-col shrink-0 w-[68%] snap-start sm:w-auto sm:shrink ${fi === 2 ? "sm:col-span-2 lg:col-span-1" : ""}`} data-reveal
                 style={{ border: `1px solid ${LINE}` }}
               >
-                <div className="zoom relative h-16 sm:h-28 lg:h-32 overflow-hidden" style={{ backgroundColor: LIGHT }}>
+                <div className="zoom relative h-36 sm:h-28 lg:h-32 overflow-hidden" style={{ backgroundColor: LIGHT }}>
                   <img
                     src={f.image}
                     alt=""
@@ -474,27 +544,21 @@ export default function Home({ products, handleAddToCart, toggleFavorite, favori
                     className="absolute inset-0"
                     style={{ background: `linear-gradient(to top, rgba(8,24,46,0.72) 0%, rgba(8,24,46,0) 65%)` }}
                   />
-                  <span
-                    className="absolute left-3 bottom-3 sm:left-5 sm:bottom-5 w-9 h-9 sm:w-11 sm:h-11 rounded-full flex items-center justify-center"
-                    style={{ backgroundColor: "#ffffff", color: BLUE, border: `1px solid ${LINE}` }}
-                  >
-                    <Icon name={f.icon} size={20} />
-                  </span>
                 </div>
 
-                <div className="p-3 sm:p-4 flex flex-col gap-1.5 sm:gap-2 flex-1">
-                  <h3 className="font-display text-[18px]" style={{ color: INK, fontWeight: 600 }}>
+                <div className="p-4 sm:p-4 lg:p-5 flex flex-col gap-2 flex-1">
+                  <h3 className="font-display text-[16px] sm:text-[18px] leading-snug" style={{ color: INK, fontWeight: 600 }}>
                     {f.title}
                   </h3>
-                  <p className="text-[14px] leading-[22px]" style={{ color: MUTED }}>
+                  <p className="text-[13px] sm:text-[14px] leading-[20px] sm:leading-[22px]" style={{ color: MUTED }}>
                     {f.desc}
                   </p>
-                  <p dir="rtl" lang="ur" className="font-urdu text-[12px] lg:text-[14px] text-right" style={{ color: BLUE }}>
+                  <p dir="rtl" lang="ur" className="font-urdu text-[13px] lg:text-[14px] leading-relaxed text-right" style={{ color: BLUE }}>
                     {f.urdu}
                   </p>
                   <button
                     onClick={() => navigate(f.link)}
-                    className="mt-auto pt-2 inline-flex items-center gap-1.5 self-start text-[14px] font-semibold min-h-11"
+                    className="mt-auto pt-2 inline-flex items-center gap-1.5 self-start text-[13px] sm:text-[14px] font-semibold min-h-9 sm:min-h-11"
                     style={{ color: BLUE }}
                   >
                     {f.cta}
@@ -559,7 +623,7 @@ export default function Home({ products, handleAddToCart, toggleFavorite, favori
                 </p>
                 <button
                   onClick={() => navigate(promo.link)}
-                  className="step press inline-flex items-center justify-center px-5 min-h-11 rounded-lg text-[14px] font-semibold"
+                  className="step press inline-flex items-center justify-center px-4 sm:px-5 min-h-9 sm:min-h-11 rounded-lg text-[13px] sm:text-[14px] font-semibold"
                   style={{ backgroundColor: BLUE, color: "#ffffff" }}
                 >
                   {promo.cta}
@@ -635,11 +699,11 @@ export default function Home({ products, handleAddToCart, toggleFavorite, favori
             </h2>
           </div>
 
-          <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 lg:gap-6">
+          <div className="flex gap-4 overflow-x-auto snap-x snap-mandatory no-scrollbar -mx-4 px-4 pb-1 sm:mx-0 sm:px-0 sm:pb-0 sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-4 lg:gap-6">
             {rangeCards.map((card, ci) => (
               <article
                 key={card.title}
-                className={`lift zoom bg-white rounded-xl overflow-hidden flex flex-col ${ci === 2 ? "col-span-2 lg:col-span-1" : ""}`} data-reveal
+                className={`lift zoom bg-white rounded-xl overflow-hidden flex flex-col shrink-0 w-[68%] snap-start sm:w-auto sm:shrink ${ci === 2 ? "sm:col-span-2 lg:col-span-1" : ""}`} data-reveal
                 style={{ border: `1px solid ${LINE}` }}
               >
                 <div style={{ aspectRatio: "16 / 10", backgroundColor: WASH }}>
@@ -663,7 +727,7 @@ export default function Home({ products, handleAddToCart, toggleFavorite, favori
                   </div>
                   <button
                     onClick={() => navigate(card.link)}
-                    className="inline-flex items-center gap-1 text-[14px] font-semibold min-h-11 mt-1"
+                    className="inline-flex items-center gap-1 text-[13px] sm:text-[14px] font-semibold min-h-9 sm:min-h-11 mt-1"
                     style={{ color: BLUE }}
                   >
                     Shop {card.title.toLowerCase()}
@@ -711,7 +775,7 @@ export default function Home({ products, handleAddToCart, toggleFavorite, favori
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <button
                 onClick={() => navigate("/products?category=switches")}
-                className="step press inline-flex items-center justify-center px-6 min-h-12 rounded-lg text-[14px] font-semibold"
+                className="step press inline-flex items-center justify-center px-5 sm:px-6 min-h-10 sm:min-h-12 rounded-lg text-[13px] sm:text-[14px] font-semibold"
                 style={{ backgroundColor: GOLD, color: NAVY, boxShadow: "0 1px 2px rgba(0,0,0,0.2)" }}
               >
                 {c.switchesCta}
@@ -802,7 +866,7 @@ export default function Home({ products, handleAddToCart, toggleFavorite, favori
 
             <a
               href={`tel:${STORE.phone}`}
-              className="step press inline-flex items-center justify-center gap-2 px-6 min-h-12 rounded-lg text-[14px] font-semibold mt-2"
+              className="step press inline-flex items-center justify-center gap-2 px-5 sm:px-6 min-h-10 sm:min-h-12 rounded-lg text-[13px] sm:text-[14px] font-semibold mt-2"
               style={{ backgroundColor: BLUE, color: "#ffffff", boxShadow: "0 1px 2px rgba(0,0,0,0.06)" }}
             >
               <Icon name="phone" size={18} />
@@ -827,7 +891,7 @@ export default function Home({ products, handleAddToCart, toggleFavorite, favori
               href={STORE.mapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="press mt-3 inline-flex items-center justify-center gap-2 px-5 min-h-11 rounded-lg text-[14px] font-semibold"
+              className="press mt-3 inline-flex items-center justify-center gap-2 px-4 sm:px-5 min-h-9 sm:min-h-11 rounded-lg text-[13px] sm:text-[14px] font-semibold"
               style={{ backgroundColor: "#ffffff", border: `1px solid ${LINE}`, color: INK }}
             >
               Open in Google Maps
@@ -898,7 +962,7 @@ export default function Home({ products, handleAddToCart, toggleFavorite, favori
             <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
               <a
                 href={`tel:${STORE.phone}`}
-                className="press inline-flex items-center justify-center gap-2 px-6 min-h-12 rounded-lg text-[14px] font-semibold"
+                className="press inline-flex items-center justify-center gap-2 px-5 sm:px-6 min-h-10 sm:min-h-12 rounded-lg text-[13px] sm:text-[14px] font-semibold"
                 style={{ backgroundColor: GOLD, color: NAVY, boxShadow: "0 1px 2px rgba(0,0,0,0.2)" }}
               >
                 <Icon name="phone" size={18} />
@@ -908,7 +972,7 @@ export default function Home({ products, handleAddToCart, toggleFavorite, favori
                 href={`https://wa.me/${STORE.whatsapp}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="press inline-flex items-center justify-center gap-2 px-6 min-h-12 rounded-lg text-[14px] font-semibold"
+                className="press inline-flex items-center justify-center gap-2 px-5 sm:px-6 min-h-10 sm:min-h-12 rounded-lg text-[13px] sm:text-[14px] font-semibold"
                 style={{ backgroundColor: WHATSAPP, color: "#ffffff", boxShadow: "0 1px 2px rgba(0,0,0,0.06)" }}
               >
                 <Icon name="chat" size={18} />

@@ -104,7 +104,7 @@ export default function Favorites({ favorites, addToCart, removeFromFavorites })
                 <button type="button"
                   aria-label={`Remove ${product.name} from wishlist`}
                   onClick={() => removeFromFavorites(product.id)}
-                  className="press absolute top-3 right-3 w-10 h-10 rounded-full flex items-center justify-center z-10"
+                  className="press absolute top-3 right-3 w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center z-10"
                   style={{backgroundColor: '#ffffff', boxShadow: '0 2px 8px rgba(0,0,0,0.15)'}}
                   title="Remove from wishlist"
                 >

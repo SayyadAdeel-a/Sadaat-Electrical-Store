@@ -7,8 +7,19 @@ function getRandomDelay() {
   return (Math.random() * 30 + 15) * 1000;
 }
 
+function locationKey(pathname) {
+  if (pathname === "/") return "home";
+  if (pathname === "/about") return "about";
+  if (pathname === "/contact") return "contact";
+  if (pathname.startsWith("/products") || pathname.startsWith("/product/")) return "products";
+  if (pathname === "/cart") return "cart";
+  if (pathname === "/favorites") return "favorites";
+  return "all";
+}
+
 function isAdVisible(ad, pathname) {
-  if (!ad.locations.includes("all") && !ad.locations.includes(pathname)) return false;
+  const locs = Array.isArray(ad.locations) && ad.locations.length > 0 ? ad.locations : ["all"];
+  if (!locs.includes("all") && !locs.includes(locationKey(pathname))) return false;
   if (ad.startTime && Date.now() < new Date(ad.startTime).getTime()) return false;
   if (ad.endTime && Date.now() > new Date(ad.endTime).getTime()) return false;
   return true;
@@ -21,20 +32,20 @@ export default function AdPopup() {
   const closeRef = useRef(null);
   const location = useLocation();
 
-  const loadAds = useCallback(async () => {
-    try {
-      const data = await fetchAds();
-      if (data && data.ads) setAds(data.ads);
-    } catch {
-      // keep defaults
-    }
-  }, []);
-
   useEffect(() => {
-    loadAds();
-  }, [loadAds]);
-
-  const visibleAds = (ads || []).filter((ad) => isAdVisible(ad, location.pathname));
+    let alive = true;
+    (async () => {
+      try {
+        const data = await fetchAds();
+        if (alive && data && data.ads) setAds(data.ads);
+      } catch {
+        // keep defaults
+      }
+    })();
+    return () => {
+      alive = false;
+    };
+  }, []);
 
   const scheduleNext = useCallback(() => {
     const delay = getRandomDelay();

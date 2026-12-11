@@ -251,8 +251,12 @@ export const fetchAds = async () => {
 };
 
 export const saveAd = async (ad) => {
-  const qs = ad.id ? `?id=${ad.id}` : '';
-  const res = await request(`/ads${qs}`, { method: ad.id ? 'PUT' : 'POST', body: ad });
+  const { id, ...payload } = ad;
+  if (id) {
+    const res = await request(`/ads?id=${id}`, { method: 'PUT', body: payload });
+    return safeJson(res);
+  }
+  const res = await request('/ads', { method: 'POST', body: payload });
   return safeJson(res);
 };
 

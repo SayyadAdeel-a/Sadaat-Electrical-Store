@@ -69,7 +69,7 @@ export default function ProductDetail({ products, handleAddToCart, toggleFavorit
     return (
       <div className="flex flex-col justify-center items-center min-h-[60vh] gap-4" role="status" aria-live="polite">
         <div aria-hidden="true" className="w-8 h-8 border-3 rounded-full animate-spin" style={{borderColor: '#DCE3EE', borderTopColor: '#0E2647'}} />
-        <p className="text-sm" style={{color: '#4B5563'}}>Loading product…</p>
+        <p className="text-sm" style={{color: '#4B5563'}}>Loading productï¿½</p>
       </div>
     );
   }
@@ -170,7 +170,7 @@ Please confirm the price and delivery.`;
                 aria-label={isFav ? `Remove ${product.name} from wishlist` : `Add ${product.name} to wishlist`}
                 aria-pressed={isFav}
                 onClick={() => toggleFavorite(product)}
-                className={`step press shrink-0 w-11 h-11 flex items-center justify-center border rounded-lg ${
+                className={`step press shrink-0 w-9 h-9 sm:w-11 sm:h-11 flex items-center justify-center border rounded-lg ${
                   isFav ? 'bg-error-light border-error-line' : 'hover:bg-wash'
                 }`}
                 style={isFav ? {color: '#DC2626'} : {borderColor: '#DCE3EE', color: '#8695A5'}}

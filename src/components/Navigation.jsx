@@ -3,6 +3,9 @@ import { Link, useNavigate } from "react-router-dom";
 import BrandLockup from "./BrandLockup";
 import { STORE } from "../lib/store";
 import { track } from "../lib/track";
+import { fetchProducts } from "../lib/api";
+import { getOptimizedProductImage } from "../lib/images";
+import { priceLabel } from "../lib/format";
 
 const INK = "#0E2647";
 const NAVY = "#08182E";
@@ -61,6 +64,11 @@ function Icon({ name, size = 20, className = "" }) {
 export default function Navigation({ cartCount, favCount }) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
+  const [suggestions, setSuggestions] = useState([]);
+  const [showSuggestions, setShowSuggestions] = useState(false);
+  const [searchLoading, setSearchLoading] = useState(false);
+  const searchWrapRef = useRef(null);
+  const searchSeqRef = useRef(0);
   const menuButtonRef = useRef(null);
 
   useEffect(() => {
@@ -78,6 +86,40 @@ export default function Navigation({ cartCount, favCount }) {
       document.body.style.overflow = "";
     };
   }, [isMobileMenuOpen]);
+  useEffect(() => {
+    const term = searchTerm.trim();
+    if (term.length < 2) {
+      setSuggestions([]);
+      setSearchLoading(false);
+      return undefined;
+    }
+    setSearchLoading(true);
+    const seq = ++searchSeqRef.current;
+    const timer = setTimeout(async () => {
+      try {
+        const data = await fetchProducts({ search: term, limit: 6, page: 1 });
+        if (searchSeqRef.current !== seq) return;
+        const items = Array.isArray(data) ? data : data?.products || [];
+        setSuggestions(items);
+      } catch {
+        if (searchSeqRef.current === seq) setSuggestions([]);
+      } finally {
+        if (searchSeqRef.current === seq) setSearchLoading(false);
+      }
+    }, 200);
+    return () => clearTimeout(timer);
+  }, [searchTerm]);
+
+  useEffect(() => {
+    const onDown = (e) => {
+      if (searchWrapRef.current && !searchWrapRef.current.contains(e.target)) {
+        setShowSuggestions(false);
+      }
+    };
+    document.addEventListener("mousedown", onDown);
+    return () => document.removeEventListener("mousedown", onDown);
+  }, []);
+
   const navigate = useNavigate();
 
   const goSearch = () => {
@@ -85,12 +127,24 @@ export default function Navigation({ cartCount, favCount }) {
     track("search", { search_term: searchTerm.trim() });
     navigate(`/products?search=${encodeURIComponent(searchTerm.trim())}`);
     setSearchTerm("");
+    setShowSuggestions(false);
     setIsMobileMenuOpen(false);
   };
 
   const handleSearch = (e) => {
     if (e.key === "Enter") goSearch();
+    if (e.key === "Escape") setShowSuggestions(false);
   };
+
+  const openSuggestion = (product) => {
+    const slug = product.slug || product.id || product._id;
+    if (!slug) return;
+    setShowSuggestions(false);
+    setSearchTerm("");
+    navigate(`/product/${slug}`);
+  };
+
+  const showPanel = showSuggestions && searchTerm.trim().length >= 2;
 
   return (
     <header className="sticky top-0 z-50">
@@ -127,7 +181,7 @@ export default function Navigation({ cartCount, favCount }) {
           <div className="flex items-center gap-2 sm:gap-3">
             <button type="button" ref={menuButtonRef}
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="lg:hidden w-11 h-11 rounded-lg flex items-center justify-center"
+              className="lg:hidden w-9 h-9 sm:w-11 sm:h-11 rounded-lg flex items-center justify-center"
               style={{ backgroundColor: LIGHT, color: INK }}
               aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
               aria-expanded={isMobileMenuOpen}
@@ -145,7 +199,7 @@ export default function Navigation({ cartCount, favCount }) {
             </Link>
           </div>
 
-          <div className="w-full lg:flex-1 lg:max-w-xl order-3 lg:order-2">
+          <div ref={searchWrapRef} className="relative w-full lg:flex-1 lg:max-w-xl order-3 lg:order-2">
             <div
               className="flex items-center w-full overflow-hidden rounded-lg focus-within:ring-2 focus-within:ring-[#F5A218]"
               style={{ backgroundColor: WASH, border: `1px solid ${LINE}` }}
@@ -154,10 +208,13 @@ export default function Navigation({ cartCount, favCount }) {
                 name="search" autoComplete="off" spellCheck={false}
                 type="search"
                 aria-label="Search for products"
-                placeholder="Search for products, brands and more…"
+                placeholder="Search for products, brands and moreï¿½"
                 value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
+                onChange={(e) => { setSearchTerm(e.target.value); setShowSuggestions(true); }}
+                onFocus={() => setShowSuggestions(true)}
                 onKeyDown={handleSearch}
+                aria-expanded={showPanel}
+                aria-controls="search-suggestions"
                 className="w-full bg-transparent px-4 py-2.5 text-[14px] focus:outline-none"
                 style={{ color: INK }}
               />
@@ -170,6 +227,78 @@ export default function Navigation({ cartCount, favCount }) {
                 <Icon name="search" size={20} />
               </button>
             </div>
+
+            {showPanel && (
+              <div
+                id="search-suggestions"
+                role="listbox"
+                aria-label="Search suggestions"
+                className="absolute left-0 right-0 top-full z-50 mt-2 overflow-hidden rounded-lg bg-white"
+                style={{ border: `1px solid ${LINE}` }}
+              >
+                {searchLoading ? (
+                  <p className="px-4 py-3 text-[14px]" style={{ color: MUTED }}>Searching</p>
+                ) : suggestions.length > 0 ? (
+                  <>
+                    <ul>
+                      {suggestions.map((product) => (
+                        <li key={product._id || product.id || product.slug}>
+                          <button
+                            type="button"
+                            role="option"
+                            aria-selected={false}
+                            onClick={() => openSuggestion(product)}
+                            className="flex w-full items-center gap-3 px-3 py-2.5 text-left hover:bg-[#FDF1DE]"
+                          >
+                            {product.mainImage ? (
+                              <img
+                                src={getOptimizedProductImage(product.mainImage, 120)}
+                                alt=""
+                                width={48}
+                                height={48}
+                                loading="lazy"
+                                decoding="async"
+                                className="h-12 w-12 shrink-0 rounded-md object-cover"
+                                style={{ border: `1px solid ${LINE}` }}
+                              />
+                            ) : (
+                              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-md text-[12px]" style={{ backgroundColor: LIGHT, color: MUTED }}>
+                                No photo
+                              </span>
+                            )}
+                            <span className="min-w-0 flex-1">
+                              <span className="block truncate text-[14px] font-semibold" style={{ color: INK }}>{product.name}</span>
+                              <span className="block text-[12px] capitalize" style={{ color: MUTED }}>{product.category || ""}</span>
+                            </span>
+                            <span className="shrink-0 text-[14px] font-semibold tabular-nums" style={{ color: INK }}>{priceLabel(product.price)}</span>
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                    <button
+                      type="button"
+                      onClick={goSearch}
+                      className="flex w-full items-center justify-center px-3 sm:px-4 min-h-9 sm:min-h-11 text-[13px] sm:text-[14px] font-semibold hover:brightness-110"
+                      style={{ backgroundColor: LIGHT, color: INK, borderTop: `1px solid ${LINE}` }}
+                    >
+                      View all results for {searchTerm.trim()}
+                    </button>
+                  </>
+                ) : (
+                  <div className="px-4 py-3">
+                    <p className="text-[14px]" style={{ color: MUTED }}>No products found.</p>
+                    <button
+                      type="button"
+                      onClick={goSearch}
+                      className="mt-1 text-[14px] font-semibold"
+                      style={{ color: INK }}
+                    >
+                      Search for {searchTerm.trim()}
+                    </button>
+                  </div>
+                )}
+              </div>
+            )}
           </div>
 
           <div className="flex items-center gap-2 sm:gap-2.5 order-2 lg:order-3">
@@ -184,7 +313,7 @@ export default function Navigation({ cartCount, favCount }) {
             <Link
               to="/favorites"
               aria-label="Wishlist"
-              className="relative w-11 h-11 rounded-full flex items-center justify-center hover:bg-[#FDF1DE]"
+              className="relative w-9 h-9 sm:w-11 sm:h-11 rounded-full flex items-center justify-center hover:bg-[#FDF1DE]"
               style={{ backgroundColor: LIGHT, color: INK }}
             >
               <Icon name="heart" size={20} />
@@ -201,7 +330,7 @@ export default function Navigation({ cartCount, favCount }) {
             <Link
               to="/cart"
               aria-label="Shopping cart"
-              className="relative w-11 h-11 rounded-full flex items-center justify-center hover:bg-[#FDF1DE]"
+              className="relative w-9 h-9 sm:w-11 sm:h-11 rounded-full flex items-center justify-center hover:bg-[#FDF1DE]"
               style={{ backgroundColor: LIGHT, color: INK }}
             >
               <Icon name="cart" size={20} />
@@ -220,7 +349,7 @@ export default function Navigation({ cartCount, favCount }) {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => track("whatsapp_click", { place: "header" })}
-              className="hidden sm:inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg text-[14px] font-semibold min-h-11 hover:brightness-110"
+              className="hidden sm:inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg text-[13px] sm:text-[14px] font-semibold min-h-9 sm:min-h-11 hover:brightness-110"
               style={{ backgroundColor: "#15803D", color: "#ffffff" }}
             >
               <Icon name="chat" size={18} />
@@ -254,7 +383,7 @@ export default function Navigation({ cartCount, favCount }) {
               <BrandLockup iconClass="h-10" wordmarkClass="w-36" gapClass="gap-2" alt="" />
               <button
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="w-11 h-11 rounded-lg flex items-center justify-center"
+                className="w-9 h-9 sm:w-11 sm:h-11 rounded-lg flex items-center justify-center"
                 style={{ backgroundColor: LIGHT, color: INK }}
                 aria-label="Close menu"
               >
@@ -300,7 +429,7 @@ export default function Navigation({ cartCount, favCount }) {
             <div className="grid grid-cols-2 gap-3 mt-6 px-4">
               <a
                 href={`tel:${STORE.phone}`}
-                className="inline-flex items-center justify-center gap-2 min-h-11 px-4 rounded-lg text-[14px] font-semibold"
+                className="inline-flex items-center justify-center gap-2 min-h-9 sm:min-h-11 px-3 sm:px-4 rounded-lg text-[13px] sm:text-[14px] font-semibold"
                 style={{ backgroundColor: INK, color: "#ffffff" }}
               >
                 <Icon name="phone" size={18} />
@@ -310,7 +439,7 @@ export default function Navigation({ cartCount, favCount }) {
                 href={`https://wa.me/${STORE.whatsapp}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 min-h-11 px-4 rounded-lg text-[14px] font-semibold"
+                className="inline-flex items-center justify-center gap-2 min-h-9 sm:min-h-11 px-3 sm:px-4 rounded-lg text-[13px] sm:text-[14px] font-semibold"
                 style={{ backgroundColor: "#15803D", color: "#ffffff" }}
               >
                 <Icon name="chat" size={18} />

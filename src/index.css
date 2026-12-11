@@ -165,15 +165,22 @@ button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 3rem;
-  padding-left: 1.5rem;
-  padding-right: 1.5rem;
+  min-height: 2.5rem;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
   border-radius: 0.5rem;
   font-size: 14px;
   font-weight: 600;
   letter-spacing: normal;
   text-transform: none;
   transition: background-color var(--transition-base), color var(--transition-base), border-color var(--transition-base), filter var(--transition-base), transform var(--transition-fast), box-shadow var(--transition-base);
+}
+@media (min-width: 640px) {
+  .btn-cta {
+    min-height: 3rem;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
 }
 .btn-cta:hover:not(:disabled) {
   filter: brightness(1.07);

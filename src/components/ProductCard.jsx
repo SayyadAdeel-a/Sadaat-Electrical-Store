@@ -17,10 +17,10 @@ export default function ProductCard({ product, onAddToCart, isFavorite, onToggle
   const isOutOfStock = stock === 0;
 
   return (
-    <div className="lift zoom group relative flex h-full flex-col rounded-xl bg-white p-3" style={{border: '1px solid #DCE3EE'}}
+    <div className="lift zoom group relative flex h-full flex-col rounded-xl bg-white p-2.5 sm:p-3" style={{border: '1px solid #DCE3EE'}}
 >
       {/* Image */}
-      <Link to={`/product/${product.slug}`} className="block relative aspect-[4/3] overflow-hidden mb-1.5 sm:mb-2 rounded-lg bg-brand-blue-light">
+      <Link to={`/product/${product.slug}`} className="block relative aspect-square sm:aspect-[4/3] overflow-hidden mb-2 sm:mb-2 rounded-lg bg-brand-blue-light">
         <img
           src={getOptimizedProductImage(selectedImage, 400)}
           alt={product.name}
@@ -40,7 +40,7 @@ export default function ProductCard({ product, onAddToCart, isFavorite, onToggle
             aria-label={isFavorite ? `Remove ${product.name} from wishlist` : `Add ${product.name} to wishlist`}
             aria-pressed={Boolean(isFavorite)}
             onClick={(e) => { e.preventDefault(); onToggleFavorite(product); }}
-            className="step press absolute top-1.5 right-1.5 sm:top-3 sm:right-3 w-11 h-11 flex items-center justify-center bg-white/90 hover:bg-white rounded-full transition-colors"
+            className="step press absolute top-1.5 right-1.5 sm:top-3 sm:right-3 w-8 h-8 sm:w-11 sm:h-11 flex items-center justify-center bg-white/90 hover:bg-white rounded-full transition-colors"
           >
             <svg aria-hidden="true" className="w-3.5 h-3.5 sm:w-4 sm:h-4" viewBox="0 0 24 24" fill={isFavorite ? "currentColor" : "none"} stroke="currentColor" strokeWidth={2}>
               <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
@@ -78,7 +78,7 @@ export default function ProductCard({ product, onAddToCart, isFavorite, onToggle
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
           <Link to={`/product/${product.slug}`}>
-            <h3 className="text-xs sm:text-[13px] font-medium leading-tight truncate hover:underline">
+            <h3 className="text-xs sm:text-[13px] font-medium leading-tight line-clamp-2 sm:truncate hover:underline">
               {product.name}
             </h3>
           </Link>
@@ -88,7 +88,7 @@ export default function ProductCard({ product, onAddToCart, isFavorite, onToggle
           aria-label={isOutOfStock ? `${product.name} is out of stock` : `Add ${product.name} to cart`}
           onClick={() => (isOutOfStock ? undefined : onAddToCart(product))}
           disabled={isOutOfStock}
-          className={`step press shrink-0 w-11 h-11 flex items-center justify-center rounded-lg ${
+          className={`step press shrink-0 w-9 h-9 sm:w-11 sm:h-11 flex items-center justify-center rounded-lg ${
             isOutOfStock
               ? "bg-brand-blue-light border border-outline text-subtle cursor-not-allowed"
               : "border border-outline hover:bg-ink hover:text-white hover:border-ink"

@@ -104,13 +104,20 @@ export default async function handler(req, res) {
           sql: 'UPDATE ad_content SET image = ?, start_time = ?, end_time = ?, locations = ? WHERE id = ?',
           args: [image, startTime, endTime, JSON.stringify(locations), id],
         });
-        const rows = await db.execute('SELECT id, image, start_time, end_time, locations FROM ad_content WHERE id = ?', [id]);
-        if (rows.rows.length === 0) return res.status(404).json({ error: 'Not found' });
+        let rows = await db.execute('SELECT id, image, start_time, end_time, locations FROM ad_content WHERE id = ?', [id]);
+        if (rows.rows.length === 0) {
+          // First save of a default popup: insert it with its id.
+          await db.execute({
+            sql: 'INSERT INTO ad_content (id, image, start_time, end_time, locations) VALUES (?, ?, ?, ?, ?)',
+            args: [id, image, startTime, endTime, JSON.stringify(locations)],
+          });
+          rows = await db.execute('SELECT id, image, start_time, end_time, locations FROM ad_content WHERE id = ?', [id]);
+        }
         const r = rows.rows[0];
         return res.json({ id: r.id, image: r.image, startTime: r.start_time || null, endTime: r.end_time || null, locations: parseLocations(r.locations) });
       }
 
-      const res2 = await db.execute({
+      await db.execute({
         sql: 'INSERT INTO ad_content (image, start_time, end_time, locations) VALUES (?, ?, ?, ?)',
         args: [image, startTime, endTime, JSON.stringify(locations)],
       });

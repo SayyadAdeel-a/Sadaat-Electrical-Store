@@ -131,7 +131,7 @@ export default function AllProducts({ handleAddToCart, toggleFavorite, favorites
                 id="product-search" name="search" autoComplete="off" spellCheck={false}
                 aria-label="Search products" inputMode="search"
                 type="search"
-                placeholder="Search products…"
+                placeholder="Search productsï¿½"
                 value={searchInput}
                 onChange={(e) => setSearchInput(e.target.value)}
                 className="w-full px-3.5 py-2 pr-10 sm:px-5 sm:py-2.5 lg:py-3 sm:pr-12 bg-white border rounded-lg text-sm focus-visible:ring-2 focus-visible:ring-[#B26A00] focus:border-transparent"
@@ -170,7 +170,7 @@ export default function AllProducts({ handleAddToCart, toggleFavorite, favorites
                 key={cat.slug}
                 aria-pressed={selectedCategory === cat.slug}
                 onClick={() => handleFilterChange({ category: cat.slug })}
-                className="step press shrink-0 px-3 py-2 sm:px-4 rounded-lg text-xs sm:text-sm font-semibold transition-colors min-h-11 flex items-center"
+                className="step press shrink-0 px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors min-h-9 sm:min-h-11 flex items-center"
                 style={selectedCategory === cat.slug
                   ? {backgroundColor: '#0E2647', color: '#ffffff'}
                   : {backgroundColor: '#F7F9FC', color: '#4B5563', border: '1px solid #DCE3EE'}}
@@ -186,10 +186,10 @@ export default function AllProducts({ handleAddToCart, toggleFavorite, favorites
       <section className="section-y">
         <div className="max-w-7xl mx-auto px-3 sm:px-4 lg:px-6">
           {loading ? (
-            <div className="grid grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-4 lg:gap-5" aria-busy="true" aria-label="Loading products">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-5" aria-busy="true" aria-label="Loading products">
               {Array.from({ length: 8 }).map((_, i) => (
                 <div key={i} className="rounded-xl p-2.5 sm:p-4 bg-white" style={{ border: "1px solid #DCE3EE" }}>
-                  <div className="skeleton rounded-lg mb-3" style={{ aspectRatio: "4 / 3" }} />
+                  <div className="skeleton rounded-lg mb-3 aspect-square sm:aspect-auto" style={{ aspectRatio: "4 / 3" }} />
                   <div className="skeleton h-3 w-14 rounded mb-2" />
                   <div className="skeleton h-4 w-full rounded mb-2" />
                   <div className="skeleton h-4 w-16 rounded" />
@@ -198,7 +198,7 @@ export default function AllProducts({ handleAddToCart, toggleFavorite, favorites
             </div>
           ) : products.length > 0 ? (
             <>
-              <div data-reveal className="grid grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-4 lg:gap-5">
+              <div data-reveal className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-5">
                 {products.map((product) => (
                   <ProductCard
                     key={product.id}
@@ -216,7 +216,7 @@ export default function AllProducts({ handleAddToCart, toggleFavorite, favorites
                   <button type="button" aria-label="Previous page"
                     onClick={() => handlePageChange(page - 1)}
                     disabled={page === 1}
-                    className="step press w-11 h-11 flex items-center justify-center text-xs sm:text-sm font-medium border rounded-lg hover:border-ink disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+                    className="step press w-9 h-9 sm:w-11 sm:h-11 flex items-center justify-center text-xs sm:text-sm font-medium border rounded-lg hover:border-ink disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
                     style={{borderColor: '#DCE3EE'}}
                   >
                     <svg aria-hidden="true" className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -240,7 +240,7 @@ export default function AllProducts({ handleAddToCart, toggleFavorite, favorites
                         aria-label={`Page ${pageNum}`}
                         aria-current={page === pageNum ? "page" : undefined}
                         onClick={() => handlePageChange(pageNum)}
-                        className="step press w-11 h-11 flex items-center justify-center text-sm font-medium rounded-lg"
+                        className="step press w-9 h-9 sm:w-11 sm:h-11 flex items-center justify-center text-sm font-medium rounded-lg"
                         style={page === pageNum ? 
                           {backgroundColor: '#0E2647', color: '#ffffff'} : 
                           {border: '1px solid #DCE3EE', color: '#4B5563'}
@@ -253,7 +253,7 @@ export default function AllProducts({ handleAddToCart, toggleFavorite, favorites
                   <button type="button" aria-label="Next page"
                     onClick={() => handlePageChange(page + 1)}
                     disabled={page === totalPages}
-                    className="step press w-11 h-11 flex items-center justify-center text-xs sm:text-sm font-medium border rounded-lg hover:border-ink disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+                    className="step press w-9 h-9 sm:w-11 sm:h-11 flex items-center justify-center text-xs sm:text-sm font-medium border rounded-lg hover:border-ink disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
                     style={{borderColor: '#DCE3EE'}}
                   >
                     <svg aria-hidden="true" className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -276,7 +276,7 @@ export default function AllProducts({ handleAddToCart, toggleFavorite, favorites
                 <p className="text-sm mb-5" style={{color: '#4B5563'}}>Try a different search or category.</p>
               <button
                 onClick={() => handleFilterChange({ category: "all", search: "" })}
-                className="step press px-6 py-3 text-sm font-semibold rounded-lg min-h-11"
+                className="step press px-5 sm:px-6 py-2 sm:py-3 text-[13px] sm:text-sm font-semibold rounded-lg min-h-9 sm:min-h-11"
                 style={{backgroundColor: '#0E2647', color: '#ffffff'}}
               >
                 Clear Filters

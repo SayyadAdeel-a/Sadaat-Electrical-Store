@@ -59,20 +59,20 @@ export default function AdminAds() {
     return () => { alive = false; };
   }, []);
 
-  const setVal = (id, key, val) => {
-    setAds((prev) => prev.map((a) => (a.id === id ? { ...a, [key]: val } : a)));
+  const setVal = (idx, key, val) => {
+    setAds((prev) => prev.map((a, i) => (i === idx ? { ...a, [key]: val } : a)));
   };
 
-  const toggleLocation = (id, loc) => {
-    setAds((prev) => prev.map((a) => {
-      if (a.id !== id) return a;
+  const toggleLocation = (idx, loc) => {
+    setAds((prev) => prev.map((a, i) => {
+      if (i !== idx) return a;
       const current = a.locations || [];
       const next = current.includes(loc) ? current.filter((l) => l !== loc) : [...current, loc];
       return { ...a, locations: next };
     }));
   };
 
-  const handleSave = async (ad) => {
+  const handleSave = async (ad, idx) => {
     setError("");
     setMessage("");
     try {
@@ -84,7 +84,10 @@ export default function AdminAds() {
         locations: ad.locations || ["all"],
       });
       if (result.error) throw new Error(result.error);
-      setMessage(`Saved ad #${ad.id}.`);
+      if (result && result.id && result.image) {
+        setAds((prev) => prev.map((a, i) => (i === idx ? result : a)));
+      }
+      setMessage(`Saved popup #${result && result.id ? result.id : ad.id}.`);
     } catch (err) {
       setError(err.message || "Save failed.");
     }
@@ -100,14 +103,14 @@ export default function AdminAds() {
     setNewAdImage(AD_IMAGES[0] || "");
   };
 
-  const handleUploadImage = async (file) => {
+  const handleUploadImage = async (file, idx) => {
     setError("");
     try {
       const up = await uploadImage(file, "ads");
       const url = up && (up.url || up.secure_url);
       if (!url) throw new Error("Upload failed.");
-      setAds((prev) => prev.map((a) => ({ ...a, image: url })));
-      setMessage("Image uploaded to Cloudinary.");
+      setAds((prev) => prev.map((a, i) => (i === idx ? { ...a, image: url } : a)));
+      setMessage("Image uploaded. Click Save changes to use it.");
     } catch (err) {
       setError(err.message || "Upload failed.");
     }
@@ -155,8 +158,8 @@ export default function AdminAds() {
       )}
 
       <div className="mt-6 space-y-4">
-        {ads.map((ad) => (
-          <div key={ad.id} className="rounded-xl p-4" style={{ backgroundColor: "#ffffff", border: `1px solid ${LINE}` }}>
+        {ads.map((ad, idx) => (
+          <div key={ad.id ?? `new-${idx}`} className="rounded-xl p-4" style={{ backgroundColor: "#ffffff", border: `1px solid ${LINE}` }}>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-3">
                 {ad.image ? (
@@ -164,7 +167,7 @@ export default function AdminAds() {
                 ) : (
                   <div className="w-16 h-16 rounded-lg flex items-center justify-center text-[12px]" style={{ backgroundColor: LIGHT, color: MUTED }}>No image</div>
                 )}
-                <span className="text-[14px] font-semibold" style={{ color: INK }}>Popup #{ad.id}</span>
+                <span className="text-[14px] font-semibold" style={{ color: INK }}>{ad.id ? `Popup #${ad.id}` : "New popup (not saved yet)"}</span>
               </div>
               <div className="flex flex-wrap gap-2">
                 <input
@@ -172,7 +175,7 @@ export default function AdminAds() {
                   accept="image/*"
                   className="sr-only"
                   aria-label="Upload a new popup image"
-                  onChange={async (e) => { const f = e.target.files && e.target.files[0]; if (f) await handleUploadImage(f); e.target.value = ""; }}
+                  onChange={async (e) => { const f = e.target.files && e.target.files[0]; if (f) await handleUploadImage(f, idx); e.target.value = ""; }}
                 />
                 <label className="press inline-flex items-center px-4 min-h-11 rounded-lg text-[14px] font-semibold cursor-pointer" style={{ backgroundColor: INK, color: "#ffffff" }}>
                   Upload image
@@ -182,23 +185,23 @@ export default function AdminAds() {
 
             <div className="mt-4 grid grid-cols-1 md:grid-cols-4 gap-4">
               <div>
-                <label htmlFor={`ad-${ad.id}-start`} className="block text-[12px] font-semibold mb-1.5" style={{ color: MUTED }}>Start time</label>
+                <label htmlFor={`ad-${idx}-start`} className="block text-[12px] font-semibold mb-1.5" style={{ color: MUTED }}>Start time</label>
                 <input
-                  id={`ad-${ad.id}-start`}
+                  id={`ad-${idx}-start`}
                   type="datetime-local"
                   value={toLocalInput(ad.startTime)}
-                  onChange={(e) => setVal(ad.id, "startTime", e.target.value)}
+                  onChange={(e) => setVal(idx, "startTime", e.target.value)}
                   className="w-full rounded-lg px-3 py-2.5 text-[14px] outline-none"
                   style={{ border: `1px solid ${LINE}`, backgroundColor: "#F4F6FA", color: INK }}
                 />
               </div>
               <div>
-                <label htmlFor={`ad-${ad.id}-end`} className="block text-[12px] font-semibold mb-1.5" style={{ color: MUTED }}>End time</label>
+                <label htmlFor={`ad-${idx}-end`} className="block text-[12px] font-semibold mb-1.5" style={{ color: MUTED }}>End time</label>
                 <input
-                  id={`ad-${ad.id}-end`}
+                  id={`ad-${idx}-end`}
                   type="datetime-local"
                   value={toLocalInput(ad.endTime)}
-                  onChange={(e) => setVal(ad.id, "endTime", e.target.value)}
+                  onChange={(e) => setVal(idx, "endTime", e.target.value)}
                   className="w-full rounded-lg px-3 py-2.5 text-[14px] outline-none"
                   style={{ border: `1px solid ${LINE}`, backgroundColor: "#F4F6FA", color: INK }}
                 />
@@ -215,7 +218,7 @@ export default function AdminAds() {
                       key={opt.id}
                       type="button"
                       aria-pressed={active}
-                      onClick={() => toggleLocation(ad.id, opt.id)}
+                      onClick={() => toggleLocation(idx, opt.id)}
                       className="press px-3 min-h-11 rounded-lg text-[13px] font-semibold"
                       style={active
                         ? { backgroundColor: INK, color: "#ffffff" }
@@ -229,9 +232,10 @@ export default function AdminAds() {
             </div>
 
             <div className="mt-4 flex flex-wrap gap-2">
-              <button type="button" onClick={() => handleSave(ad)} className="press btn-cta inline-flex items-center justify-center px-5 min-h-11 rounded-lg text-[14px] font-semibold" style={{ backgroundColor: GOLD, color: "#08182E" }}>
+              <button type="button" onClick={() => handleSave(ad, idx)} className="press btn-cta inline-flex items-center justify-center px-5 min-h-11 rounded-lg text-[14px] font-semibold" style={{ backgroundColor: GOLD, color: "#08182E" }}>
                 Save changes
               </button>
+              {ad.id && (
               <button
                 type="button"
                 onClick={async () => {
@@ -248,6 +252,7 @@ export default function AdminAds() {
               >
                 Delete
               </button>
+              )}
             </div>
           </div>
         ))}
