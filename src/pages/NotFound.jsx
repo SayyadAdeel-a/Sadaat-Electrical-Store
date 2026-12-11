@@ -19,12 +19,6 @@ export default function NotFound() {
         style={{ background: "linear-gradient(135deg, #0E2647 0%, #08182E 100%)" }}
       >
         <div className="relative max-w-7xl mx-auto px-4 lg:px-6 text-center">
-          <span
-            className="inline-block px-4 py-1.5 text-[10px] font-semibold tracking-[0.12em] uppercase rounded-full mb-6"
-            style={{ backgroundColor: "rgba(14,38,71,0.2)", color: "#F5A218" }}
-          >
-            Page not found
-          </span>
           <h1 className="text-2xl lg:text-3xl font-semibold text-white mb-3">This page is not here</h1>
           <p className="text-base" style={{ color: MIST }}>
             The link may be old, or the address may have a typing mistake.

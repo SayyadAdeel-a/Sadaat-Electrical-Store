@@ -7,6 +7,11 @@ cloudinary.config({
   api_secret: process.env.CLOUDINARY_API_SECRET,
 });
 
+// Only these folders may be signed. Product photos go to one clean folder.
+const ALLOWED_FOLDERS = {
+  products: 'sadaat-electrical-store/products',
+};
+
 export default async function handler(req, res) {
   const user = verifyToken(req);
   if (!user) return res.status(401).json({ error: 'Unauthorized' });
@@ -19,8 +24,10 @@ export default async function handler(req, res) {
     return res.status(500).json({ error: 'Cloudinary not configured' });
   }
 
+  const kind = String(req.query?.kind || 'products');
+  const folder = ALLOWED_FOLDERS[kind] || ALLOWED_FOLDERS.products;
+
   const timestamp = Math.round(Date.now() / 1000);
-  const folder = 'sadaat-electrical-store';
   const params = { timestamp, folder };
   const signature = cloudinary.utils.api_sign_request(params, apiSecret);
 

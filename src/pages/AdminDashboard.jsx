@@ -1,8 +1,46 @@
 import { useState, useEffect, useCallback } from "react";
+import { formatPrice } from "../lib/format";
 import { useNavigate } from "react-router-dom";
 import { getCurrentUser, fetchProducts, fetchCategories, createProduct, updateProduct, deleteProduct, uploadImage, uploadProductsCsv } from "../lib/api";
 import { parseCsv } from "../lib/csv";
 import AdminHeader from "../components/AdminHeader";
+
+// Only Cloudinary links may be saved. Anything else (a preview, a typed link)
+// is dropped so image data never lands in Turso.
+const isCloudinaryUrl = (url) => typeof url === "string" && /^https?:\/\/res\.cloudinary\.com\//.test(url);
+
+// Camera button (mobile) + gallery picker. capture="environment" opens the
+// phone camera directly, so the owner can take a live photo of the product.
+function ImagePickers({ onMain, onMore, uploading, variant = "main" }) {
+  const btnClass =
+    "press inline-flex items-center justify-center gap-2 px-4 min-h-11 rounded-lg text-[14px] font-semibold cursor-pointer hover:brightness-110";
+  const camIcon = (
+    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path strokeLinecap="round" strokeLinejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+      <path strokeLinecap="round" strokeLinejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+    </svg>
+  );
+  return (
+    <div className="flex flex-wrap gap-2">
+      <label
+        className={`${btnClass} sm:hidden`}
+        style={{ backgroundColor: "#0E2647", color: "#ffffff", opacity: uploading ? 0.6 : 1 }}
+      >
+        {camIcon} Open Camera
+        <input type="file" accept="image/*" capture="environment" className="sr-only"
+          onChange={variant === "main" ? onMain : onMore} disabled={uploading} />
+      </label>
+      <label
+        className={`${btnClass} bg-[#EEF2F8] text-[#0E2647]`}
+        style={{ opacity: uploading ? 0.6 : 1 }}
+      >
+        {variant === "main" ? "Choose from gallery" : "Add photos"}
+        <input type="file" accept="image/*" multiple={variant !== "main"}
+          className="sr-only" onChange={variant === "main" ? onMain : onMore} disabled={uploading} />
+      </label>
+    </div>
+  );
+}
 
 export default function AdminDashboard() {
   const [user, setUser] = useState(null);
@@ -76,9 +114,8 @@ export default function AdminDashboard() {
     const file = e.target.files[0];
     if (file) {
       setMainImageFile(file);
-      const reader = new FileReader();
-      reader.onloadend = () => setFormData({ ...formData, mainImage: reader.result });
-      reader.readAsDataURL(file);
+      // Preview only. The real save goes to Cloudinary on submit, never into the database.
+      setFormData({ ...formData, mainImage: URL.createObjectURL(file) });
     }
   };
 
@@ -92,9 +129,7 @@ export default function AdminDashboard() {
     }));
     Promise.all(readers).then(results => {
       setThumbnailFiles(prev => [...prev, ...results].slice(0, 5));
-      results.forEach(r => {
-        setFormData(prev => ({ ...prev, thumbnails: [...(prev.thumbnails || []), r.dataUrl] }));
-      });
+      // Do not store data URLs in form state. Files upload to Cloudinary on submit.
     });
   };
 
@@ -109,7 +144,7 @@ export default function AdminDashboard() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
-    let mainImageUrl = formData.mainImage;
+    let mainImageUrl = isCloudinaryUrl(formData.mainImage) ? formData.mainImage : "";
     let thumbnailUrls = [];
 
     if (mainImageFile && mainImageFile instanceof File) {
@@ -130,7 +165,7 @@ export default function AdminDashboard() {
     const stockValue = parseInt(formData.stock) || 0;
     const productData = {
       name: formData.name, price: parseInt(formData.price), stock: stockValue, category: formData.category,
-      description: formData.description, mainImage: mainImageUrl, thumbnails: thumbnailUrls,
+      description: formData.description, mainImage: mainImageUrl, thumbnails: thumbnailUrls.filter(isCloudinaryUrl),
     };
 
     try {
@@ -224,8 +259,6 @@ export default function AdminDashboard() {
     "w-full px-4 py-2.5 rounded-lg text-[14px] focus:outline-none focus:ring-2 focus:ring-[#F5A218] focus:border-transparent";
   const inputStyle = { border: `1px solid ${LINE}`, backgroundColor: WASH, color: INK };
   const selectStyle = { border: `1px solid ${LINE}`, backgroundColor: "#ffffff", color: INK };
-  const fileClass =
-    "w-full px-4 py-3 rounded-lg text-[14px] focus:outline-none focus:ring-2 focus:ring-[#F5A218] focus:border-transparent file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-[14px] file:font-semibold";
 
   const stats = [
     {
@@ -242,7 +275,7 @@ export default function AdminDashboard() {
     },
     {
       label: "Total Value",
-      value: `Rs. ${filteredProducts.reduce((sum, p) => sum + p.price, 0).toLocaleString()}`,
+      value: `Rs. ${formatPrice(filteredProducts.reduce((sum, p) => sum + p.price, 0))}`,
       icon: "M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z",
       iconColor: GOLD_DEEP,
     },
@@ -262,12 +295,6 @@ export default function AdminDashboard() {
         {/* Page head */}
         <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
           <div className="flex flex-col items-start gap-2">
-            <span
-              className="inline-flex items-center px-3.5 py-1.5 rounded-full text-[12px] font-semibold tracking-wide"
-              style={{ backgroundColor: "#ffffff", border: `1px solid ${LINE}`, color: INK }}
-            >
-              ADMIN DASHBOARD
-            </span>
             <h1 className="section-title" style={{ color: INK }}>Products</h1>
             <p className="text-[14px]" style={{ color: MUTED }}>{products.length} total products</p>
           </div>
@@ -287,14 +314,14 @@ export default function AdminDashboard() {
             >
               {showForm ? (
                 <>
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">
+                  <svg aria-hidden="true" className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
                   </svg>
                   Cancel
                 </>
               ) : (
                 <>
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">
+                  <svg aria-hidden="true" className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
                   </svg>
                   Add Product
@@ -306,17 +333,17 @@ export default function AdminDashboard() {
               className={`press w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 min-h-12 rounded-lg text-[14px] font-semibold cursor-pointer hover:brightness-110 ${csvBusy ? "opacity-50 pointer-events-none" : ""}`}
               style={{ backgroundColor: GOLD, color: NAVY }}
             >
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">
+              <svg aria-hidden="true" className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
               </svg>
-              {csvBusy ? "Uploading..." : "Upload CSV"}
+              {csvBusy ? "Uploading…" : "Upload CSV"}
               <input type="file" accept=".csv" className="sr-only" onChange={handleCsvUpload} disabled={csvBusy} />
             </label>
           </div>
         </div>
 
         {csvStatus && (
-          <p
+          <p role="status" aria-live="polite"
             className="text-[14px] font-semibold rounded-xl px-4 py-3 mb-6"
             style={{
               backgroundColor: csvStatus.ok ? "#D1FAE5" : "#FEF2F2",
@@ -340,7 +367,7 @@ export default function AdminDashboard() {
                 className="w-10 h-10 rounded-full flex items-center justify-center"
                 style={{ backgroundColor: LIGHT, color: stat.iconColor }}
               >
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">
+                <svg aria-hidden="true" className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">
                   <path strokeLinecap="round" strokeLinejoin="round" d={stat.icon} />
                 </svg>
               </span>
@@ -361,25 +388,25 @@ export default function AdminDashboard() {
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div>
-                  <label className="block text-[12px] font-semibold mb-2" style={{ color: MUTED }}>Product Name</label>
-                  <input type="text" name="name" value={formData.name} onChange={handleInputChange}
+                  <label htmlFor="pd-name" className="block text-[12px] font-semibold mb-2" style={{ color: MUTED }}>Product Name</label>
+                  <input id="pd-name" autoComplete="off" type="text" name="name" value={formData.name} onChange={handleInputChange}
                     className={inputClass} style={inputStyle} required />
                 </div>
                 <div>
-                  <label className="block text-[12px] font-semibold mb-2" style={{ color: MUTED }}>Price (Rs.)</label>
-                  <input type="number" name="price" value={formData.price} onChange={handleInputChange}
+                  <label htmlFor="pd-price" className="block text-[12px] font-semibold mb-2" style={{ color: MUTED }}>Price (Rs.)</label>
+                  <input id="pd-price" inputMode="numeric" type="number" name="price" value={formData.price} onChange={handleInputChange}
                     className={inputClass} style={inputStyle} required />
                 </div>
                 <div>
-                  <label className="block text-[12px] font-semibold mb-2" style={{ color: MUTED }}>Stock</label>
-                  <input type="number" name="stock" value={formData.stock} onChange={handleInputChange} min="0"
+                  <label htmlFor="pd-stock" className="block text-[12px] font-semibold mb-2" style={{ color: MUTED }}>Stock</label>
+                  <input id="pd-stock" inputMode="numeric" type="number" name="stock" value={formData.stock} onChange={handleInputChange} min="0"
                     className={inputClass} style={inputStyle} placeholder="0" />
                 </div>
                 <div className="md:col-span-3">
-                  <label className="block text-[12px] font-semibold mb-2" style={{ color: MUTED }}>Category</label>
+                  <label htmlFor="pd-category" className="block text-[12px] font-semibold mb-2" style={{ color: MUTED }}>Category</label>
                   {!showNewCategory ? (
                     <div className="flex gap-2">
-                      <select name="category" value={formData.category} onChange={handleInputChange}
+                      <select id="pd-category" name="category" value={formData.category} onChange={handleInputChange}
                         className={`${inputClass} flex-1`} style={selectStyle}>
                         {apiCategories.map(c => (
                           <option key={c.slug || c.name} value={c.slug || c.name}>
@@ -395,8 +422,8 @@ export default function AdminDashboard() {
                     </div>
                   ) : (
                     <div className="flex gap-2">
-                      <input type="text" name="category" value={formData.category} onChange={handleInputChange}
-                        placeholder="Enter new category name"
+                      <input id="pd-category" type="text" name="category" value={formData.category} onChange={handleInputChange}
+                        placeholder="Enter new category name…"
                         className={`${inputClass} flex-1`} style={inputStyle} required />
                       <button type="button" onClick={() => { setShowNewCategory(false); setFormData({ ...formData, category: apiCategories[0]?.slug || 'lighting' }); }}
                         className="press inline-flex items-center px-4 min-h-11 rounded-lg text-[14px] font-semibold whitespace-nowrap hover:bg-[#EEF2F8]"
@@ -408,17 +435,13 @@ export default function AdminDashboard() {
                 </div>
                 <div>
                   <label className="block text-[12px] font-semibold mb-2" style={{ color: MUTED }}>Main Image</label>
-                  <input type="file" accept="image/*" onChange={handleMainImageChange}
-                    className={`${fileClass} file:bg-[#EEF2F8] file:text-[#0E2647] hover:file:bg-[#DCE3EE]`}
-                    style={inputStyle} />
+                  <ImagePickers variant="main" onMain={handleMainImageChange} onMore={handleThumbnailChange} uploading={uploading} />
                   {formData.mainImage && <img src={formData.mainImage} alt="Preview" className="mt-3 w-20 h-20 object-cover rounded-lg" style={{ border: `1px solid ${LINE}` }} />}
                 </div>
               </div>
               <div>
                 <label className="block text-[12px] font-semibold mb-2" style={{ color: MUTED }}>Additional Images (max 5)</label>
-                <input type="file" accept="image/*" multiple onChange={handleThumbnailChange}
-                  className={`${fileClass} file:bg-[#EEF2F8] file:text-[#0E2647] hover:file:bg-[#DCE3EE]`}
-                  style={inputStyle} />
+                <ImagePickers variant="extra" onMain={handleMainImageChange} onMore={handleThumbnailChange} uploading={uploading} />
                 {existingThumbnails.length > 0 && (
                   <div className="flex gap-2 mt-3 flex-wrap">
                     {existingThumbnails.map((url, idx) => (
@@ -445,14 +468,14 @@ export default function AdminDashboard() {
                 )}
               </div>
               <div>
-                <label className="block text-[12px] font-semibold mb-2" style={{ color: MUTED }}>Description</label>
-                <textarea name="description" value={formData.description} onChange={handleInputChange} rows="3"
+                <label htmlFor="pd-desc" className="block text-[12px] font-semibold mb-2" style={{ color: MUTED }}>Description</label>
+                <textarea id="pd-desc" name="description" value={formData.description} onChange={handleInputChange} rows="3"
                   className={inputClass} style={inputStyle} />
               </div>
               <button type="submit" disabled={loading || uploading}
                 className="press w-full sm:w-auto inline-flex items-center justify-center px-6 min-h-12 rounded-lg text-[14px] font-semibold text-white hover:brightness-110"
                 style={{ backgroundColor: BLUE }}>
-                {loading ? "Saving..." : uploading ? "Uploading..." : editingProduct ? "Update Product" : "Create Product"}
+                {loading ? "Saving product…" : uploading ? "Uploading photo…" : editingProduct ? "Update product" : "Create product"}
               </button>
             </form>
           </div>
@@ -461,14 +484,14 @@ export default function AdminDashboard() {
         {/* Filters */}
         <div className="flex flex-col sm:flex-row gap-3 mb-6">
           <div className="relative flex-1 max-w-sm">
-            <input type="text" placeholder="Search products..." value={searchQuery} onChange={e => setSearchQuery(e.target.value)}
+            <input aria-label="Search products" name="admin-search" autoComplete="off" spellCheck={false} inputMode="search" type="search" placeholder="Search products…" value={searchQuery} onChange={e => setSearchQuery(e.target.value)}
               className="w-full pl-11 pr-4 py-2.5 rounded-lg text-[14px] focus:outline-none focus:ring-2 focus:ring-[#F5A218] focus:border-transparent"
               style={inputStyle} />
-            <svg className="absolute left-4 top-3.5 w-5 h-5 pointer-events-none" style={{ color: MUTED }} fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">
+            <svg aria-hidden="true" className="absolute left-4 top-3.5 w-5 h-5 pointer-events-none" style={{ color: MUTED }} fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">
               <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
             </svg>
           </div>
-          <select value={categoryFilter} onChange={e => setCategoryFilter(e.target.value)}
+          <select aria-label="Filter by category" name="admin-category" value={categoryFilter} onChange={e => setCategoryFilter(e.target.value)}
             className="px-4 py-2.5 rounded-lg text-[14px] focus:outline-none focus:ring-2 focus:ring-[#F5A218] focus:border-transparent"
             style={selectStyle}>
             <option value="all">All Categories</option>
@@ -478,9 +501,9 @@ export default function AdminDashboard() {
 
         {/* Products table */}
         {loading ? (
-          <div className="text-center py-8">
-            <div className="w-8 h-8 border-2 rounded-full animate-spin mx-auto" style={{ borderColor: LINE, borderTopColor: BLUE }} />
-            <p className="text-[14px] mt-4" style={{ color: MUTED }}>Loading products...</p>
+          <div className="text-center py-8" role="status" aria-live="polite">
+            <div aria-hidden="true" className="w-8 h-8 border-2 rounded-full animate-spin mx-auto" style={{ borderColor: LINE, borderTopColor: BLUE }} />
+            <p className="text-[14px] mt-4" style={{ color: MUTED }}>Loading products…</p>
           </div>
         ) : (
           <div className="bg-white rounded-xl overflow-hidden" style={{ border: `1px solid ${LINE}`, boxShadow: SOFT }}>
@@ -488,11 +511,11 @@ export default function AdminDashboard() {
               <table className="w-full text-[14px]">
                 <thead>
                   <tr style={{ backgroundColor: LIGHT, borderBottom: `1px solid ${LINE}` }}>
-                    <th className="text-left p-2 sm:p-4 text-[12px] font-semibold" style={{ color: MUTED }}>Product</th>
-                    <th className="text-left p-2 sm:p-4 text-[12px] font-semibold hidden sm:table-cell" style={{ color: MUTED }}>Category</th>
-                    <th className="text-left p-2 sm:p-4 text-[12px] font-semibold hidden md:table-cell" style={{ color: MUTED }}>Stock</th>
-                    <th className="text-left p-2 sm:p-4 text-[12px] font-semibold" style={{ color: MUTED }}>Price</th>
-                    <th className="text-right p-2 sm:p-4 text-[12px] font-semibold" style={{ color: MUTED }}>Actions</th>
+                    <th scope="col" className="text-left p-2 sm:p-4 text-[12px] font-semibold" style={{ color: MUTED }}>Product</th>
+                    <th scope="col" className="text-left p-2 sm:p-4 text-[12px] font-semibold hidden sm:table-cell" style={{ color: MUTED }}>Category</th>
+                    <th scope="col" className="text-left p-2 sm:p-4 text-[12px] font-semibold hidden md:table-cell" style={{ color: MUTED }}>Stock</th>
+                    <th scope="col" className="text-left p-2 sm:p-4 text-[12px] font-semibold" style={{ color: MUTED }}>Price</th>
+                    <th scope="col" className="text-right p-2 sm:p-4 text-[12px] font-semibold" style={{ color: MUTED }}>Actions</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -524,25 +547,26 @@ export default function AdminDashboard() {
                             <span className="inline-flex items-center px-2.5 py-1 text-[12px] font-semibold rounded-full" style={{ backgroundColor: "#D1FAE5", color: "#059669" }}>In stock ({stock})</span>
                           )}
                         </td>
-                        <td className="p-2 sm:p-4 font-display font-semibold tabular-nums whitespace-nowrap" style={{ color: INK }}>Rs. {product.price.toLocaleString()}</td>
+                        <td className="p-2 sm:p-4 font-display font-semibold tabular-nums whitespace-nowrap" style={{ color: INK }}>Rs. {formatPrice(product.price)}</td>
                         <td className="p-2 sm:p-4 text-right">
                           <div className="flex items-center justify-end gap-1 sm:gap-2">
                             <a href={`/product/${product.slug}`} target="_blank" rel="noopener noreferrer"
+                              aria-label={`View ${product.name} on store`}
                               className="hidden sm:flex w-11 h-11 rounded-full items-center justify-center hover:bg-[#FDF1DE] transition-colors" style={{ color: INK }} title="View">
-                              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">
+                              <svg aria-hidden="true" className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">
                                 <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                                 <path strokeLinecap="round" strokeLinejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
                               </svg>
                             </a>
                             <button onClick={() => handleEdit(product)} aria-label="Edit product"
                               className="w-11 h-11 rounded-full flex items-center justify-center hover:bg-[#FDF1DE] transition-colors" style={{ color: GOLD_DEEP }} title="Edit">
-                              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">
+                              <svg aria-hidden="true" className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">
                                 <path strokeLinecap="round" strokeLinejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
                               </svg>
                             </button>
                             <button onClick={() => handleDelete(product.id)} aria-label="Delete product"
                               className="w-11 h-11 rounded-full flex items-center justify-center hover:bg-[#FEF2F2] transition-colors" style={{ color: "#DC2626" }} title="Delete">
-                              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">
+                              <svg aria-hidden="true" className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">
                                 <path strokeLinecap="round" strokeLinejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
                               </svg>
                             </button>
@@ -556,7 +580,7 @@ export default function AdminDashboard() {
             </div>
             {filteredProducts.length === 0 && (
               <div className="text-center py-8">
-                <svg className="w-12 h-12 mx-auto mb-4" style={{ color: "#C9D4E3" }} fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
+                <svg aria-hidden="true" className="w-12 h-12 mx-auto mb-4" style={{ color: "#C9D4E3" }} fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
                 </svg>
                 <p className="text-[14px]" style={{ color: MUTED }}>

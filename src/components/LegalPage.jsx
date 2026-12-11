@@ -19,7 +19,7 @@ export default function LegalPage({ eyebrow, title, intro, updated, sections, de
       >
         <div className="relative max-w-7xl mx-auto px-4 lg:px-6 text-center">
           <span
-            className="inline-block px-4 py-1.5 text-[10px] font-semibold tracking-[0.12em] uppercase rounded-full mb-6"
+            className="inline-block px-4 py-1.5 text-[10px] font-semibold  rounded-full mb-6"
             style={{ backgroundColor: "rgba(14,38,71,0.2)", color: GOLD }}
           >
             {eyebrow}
@@ -37,7 +37,7 @@ export default function LegalPage({ eyebrow, title, intro, updated, sections, de
             className="rounded-xl p-6 sm:p-8 bg-white"
             style={{ border: `1px solid ${LINE}`, boxShadow: "0 4px 20px -2px rgba(14, 38, 71, 0.08)" }}
           >
-            <p className="text-xs font-semibold tracking-wider uppercase mb-6" style={{ color: MUTED }}>
+            <p className="text-xs font-semibold  mb-6" style={{ color: MUTED }}>
               Last updated: {updated}
             </p>
 

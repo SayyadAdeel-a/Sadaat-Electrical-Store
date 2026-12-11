@@ -8,6 +8,8 @@ export const STORE = {
   address: "Faizabad Rd, Saidu Sharif, 19130, Pakistan",
   area: "Saidu Sharif, Khyber Pakhtunkhwa",
   mapsUrl: "https://www.google.com/maps/place/?q=place_id:ChIJYy1g4yg93DgR_9CdD-FzBQc",
+  // Live Google Map embed for the store (owner-provided iframe)
+  mapsEmbedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d873.450386853641!2d72.35236094850237!3d34.75878110924138!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38dc3d28e3602d63%3A0x70573e10f9dd0ff!2zU2FkYWF0IEVsZWN0cmljYWwgU3RvcmUg2LPYp9iv2KfYqiDYp9mE24zaqdm52LHbjNqp2YQg2LPZudmI2LE!5e1!3m2!1sen!2s!4v1796991843464!5m2!1sen!2s",
   // Opening hours from the Google Business listing.
   hours: [
     { days: "Monday - Thursday", open: 8, close: 19 },

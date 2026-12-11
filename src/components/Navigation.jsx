@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import BrandLockup from "./BrandLockup";
 import { STORE } from "../lib/store";
@@ -63,6 +63,23 @@ function Icon({ name, size = 20, className = "" }) {
 export default function Navigation({ cartCount, favCount }) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
+  const menuButtonRef = useRef(null);
+
+  useEffect(() => {
+    if (!isMobileMenuOpen) return undefined;
+    const onKey = (e) => {
+      if (e.key === "Escape") {
+        setIsMobileMenuOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
+  }, [isMobileMenuOpen]);
   const navigate = useNavigate();
 
   const goSearch = () => {
@@ -142,7 +159,7 @@ export default function Navigation({ cartCount, favCount }) {
       <div style={{ backgroundColor: "#ffffff", borderBottom: `1px solid ${LINE}` }}>
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-2 sm:gap-3">
           <div className="flex items-center gap-2 sm:gap-3">
-            <button
+            <button type="button" ref={menuButtonRef}
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               className="lg:hidden w-11 h-11 rounded-lg flex items-center justify-center"
               style={{ backgroundColor: LIGHT, color: INK }}
@@ -168,16 +185,17 @@ export default function Navigation({ cartCount, favCount }) {
               style={{ backgroundColor: WASH, border: `1px solid ${LINE}` }}
             >
               <input
+                name="search" autoComplete="off" spellCheck={false}
                 type="search"
                 aria-label="Search for products"
-                placeholder="Search for products, brands and more..."
+                placeholder="Search for products, brands and more…"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 onKeyDown={handleSearch}
                 className="w-full bg-transparent px-4 py-2.5 text-[14px] focus:outline-none"
                 style={{ color: INK }}
               />
-              <button
+              <button type="button"
                 onClick={goSearch}
                 className="inline-flex items-center justify-center px-4 py-2.5 hover:brightness-110"
                 style={{ backgroundColor: INK, color: "#ffffff" }}
@@ -257,7 +275,7 @@ export default function Navigation({ cartCount, favCount }) {
 
         {/* Mobile menu, full screen */}
         {isMobileMenuOpen && (
-          <nav aria-label="Mobile menu" className="lg:hidden fixed inset-0 z-50 bg-white overflow-y-auto">
+          <nav aria-label="Mobile menu" className="modal-scroll lg:hidden fixed inset-0 z-50 bg-white overflow-y-auto overscroll-contain">
             <div className="flex items-center justify-between gap-3 px-4 py-3" style={{ borderBottom: `1px solid ${LINE}` }}>
               <BrandLockup iconClass="h-10" wordmarkClass="w-36" gapClass="gap-2" alt="" />
               <button

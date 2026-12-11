@@ -159,8 +159,10 @@ export const uploadProductsCsv = async (file) => {
   return safeJson(res);
 };
 
-export const uploadImage = async (file) => {
-  const signRes = await request('/upload/sign');
+export const uploadImage = async (file, kind = 'products') => {
+  // Shrink big phone photos before upload so saves stay fast and small.
+  const readyFile = await shrinkImage(file);
+  const signRes = await request(`/upload/sign?kind=${encodeURIComponent(kind)}`);
   if (!signRes.ok) {
     const err = await safeJson(signRes);
     throw new Error(err.error || 'Failed to get upload signature');
@@ -168,7 +170,7 @@ export const uploadImage = async (file) => {
   const { cloudName, apiKey, signature, timestamp, folder } = await signRes.json();
 
   const formData = new FormData();
-  formData.append('file', file);
+  formData.append('file', readyFile);
   formData.append('cloud_name', cloudName);
   formData.append('api_key', apiKey);
   formData.append('timestamp', timestamp);
@@ -188,3 +190,28 @@ export const uploadImage = async (file) => {
   const data = await uploadRes.json();
   return { url: data.secure_url };
 };
+
+// Resize a photo to a max width of 1600px in the browser. Small files pass through.
+export const shrinkImage = (file) => new Promise((resolve) => {
+  if (!file || !String(file.type || '').startsWith('image/') || file.type === 'image/gif') {
+    resolve(file);
+    return;
+  }
+  const img = new Image();
+  const url = URL.createObjectURL(file);
+  img.onload = () => {
+    URL.revokeObjectURL(url);
+    const maxWidth = 1600;
+    if (img.width <= maxWidth) { resolve(file); return; }
+    const canvas = document.createElement('canvas');
+    canvas.width = maxWidth;
+    canvas.height = Math.round((img.height * maxWidth) / img.width);
+    canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+    canvas.toBlob((blob) => {
+      if (!blob) { resolve(file); return; }
+      resolve(new File([blob], file.name.replace(/\.[^.]+$/, '') + '.jpg', { type: 'image/jpeg' }));
+    }, 'image/jpeg', 0.85);
+  };
+  img.onerror = () => { URL.revokeObjectURL(url); resolve(file); };
+  img.src = url;
+});

@@ -1,6 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import { getOptimizedProductImage } from "../lib/images";
 import { STORE, HOURS_TEXT } from "../lib/store";
+import { ASSETS } from "../lib/assets";
 
 /* Brand blue stays the same as the current website */
 const BLUE = "#0E2647";
@@ -17,12 +18,12 @@ const DISCOUNT = "#DC2626";
 const SOFT = "0 4px 20px -2px rgba(14, 38, 71, 0.08)";
 
 const categories = [
-  { name: "Lighting", slug: "lighting", image: "/images/led_split_screen_poster.webp" },
-  { name: "Switches", slug: "switches", image: "/images/switches_bedroom_split_screen.webp" },
-  { name: "Wiring", slug: "wiring", image: "/images/copper_wire_split_screen.webp" },
-  { name: "Fans", slug: "fans", image: "/images/split_screen_fan_poster.webp" },
-  { name: "Appliances", slug: "appliances", image: "/images/split_screen_heating_appliances_bathroom.webp" },
-  { name: "Accessories", slug: "accessories", image: "/images/pvc_conduit_split_screen.webp" },
+  { name: "Lighting", slug: "lighting", image: ASSETS.ledLights },
+  { name: "Switches", slug: "switches", image: ASSETS.switchesBedroom },
+  { name: "Wiring", slug: "wiring", image: ASSETS.copperWire },
+  { name: "Fans", slug: "fans", image: ASSETS.fanPoster },
+  { name: "Appliances", slug: "appliances", image: ASSETS.heatingAppliances },
+  { name: "Accessories", slug: "accessories", image: ASSETS.pvcConduit },
 ];
 
 const features = [
@@ -31,7 +32,7 @@ const features = [
     title: "Electrical Goods",
     desc: "Bulbs, cables, sockets, breakers and hand tools for a home or a shop. Tell us the job and we find the right part.",
     urdu: "اعلیٰ معیار کے الیکٹریکل پروڈکٹس",
-    image: "/images/electrical_components_ceiling_split.webp",
+    image: ASSETS.componentsCeiling,
     link: "/products",
     cta: "Shop electrical goods",
   },
@@ -40,7 +41,7 @@ const features = [
     title: "LED Lighting",
     desc: "Ceiling lights, panel lights, tube lights and outdoor lamps. Warm light for rooms, bright light for shops and yards.",
     urdu: "ایل ای ڈی لائٹنگ حل",
-    image: "/images/led_split_screen_poster.webp",
+    image: ASSETS.ledLights,
     link: "/products?category=lighting",
     cta: "See lighting",
   },
@@ -49,36 +50,36 @@ const features = [
     title: "Switches and Wiring",
     desc: "Switches, sockets, plugs and copper wire for new wiring or a repair. We help you size the load for each room.",
     urdu: "سمارٹ سوئچ اور وائرنگ",
-    image: "/images/switches_bedroom_split_screen.webp",
+    image: ASSETS.switchesBedroom,
     link: "/products?category=switches",
     cta: "See switches",
   },
 ];
 
 const summerItems = [
-  { name: "Ceiling Fans", image: "/images/split_screen_fan_poster.webp", discount: "15% Off", link: "/products?category=fans" },
-  { name: "Water Heaters", image: "/images/split_screen_heating_appliances_bathroom.webp", discount: "10% Off", link: "/products?category=appliances" },
-  { name: "LED Lights", image: "/images/led_split_screen_poster.webp", discount: "20% Off", link: "/products?category=lighting" },
-  { name: "Smart Switches", image: "/images/switches_bedroom_split_screen.webp", discount: "12% Off", link: "/products?category=switches" },
+  { name: "Ceiling Fans", image: ASSETS.fanPoster, discount: "15% Off", link: "/products?category=fans" },
+  { name: "Water Heaters", image: ASSETS.heatingAppliances, discount: "10% Off", link: "/products?category=appliances" },
+  { name: "LED Lights", image: ASSETS.ledLights, discount: "20% Off", link: "/products?category=lighting" },
+  { name: "Smart Switches", image: ASSETS.switchesBedroom, discount: "12% Off", link: "/products?category=switches" },
 ];
 
 const rangeCards = [
   {
     title: "Solar Solutions",
     desc: "Hybrid inverters, solar panels and DC breakers for reliable backup power.",
-    image: "/images/solar_split_screen.webp",
+    image: ASSETS.solar,
     link: "/products?category=appliances",
   },
   {
     title: "Luxury Lighting",
     desc: "Modern chandeliers, wall sconces and warm architectural LED fixtures.",
-    image: "/images/luxury_lighting_split_screen.webp",
+    image: ASSETS.luxuryLighting,
     link: "/products?category=lighting",
   },
   {
     title: "Electrical Components",
     desc: "Distribution boards, circuit breakers and industrial grade switchgear.",
-    image: "/images/electrical_components_ceiling_split.webp",
+    image: ASSETS.componentsCeiling,
     link: "/products?category=accessories",
   },
 ];
@@ -159,7 +160,7 @@ function SectionHead({ title, subtitle, action, onAction, titleId }) {
       {action && (
         <button
           onClick={onAction}
-          className="inline-flex items-center gap-1 px-4 min-h-11 rounded-full text-[14px] font-semibold hover:bg-brand-blue-light"
+          className="step press inline-flex items-center gap-1 px-4 min-h-11 rounded-full text-[14px] font-semibold hover:bg-brand-blue-light"
           style={{ backgroundColor: "#ffffff", border: `1px solid ${LINE}`, color: BLUE }}
         >
           {action}
@@ -208,7 +209,7 @@ function ProductTile({ product, favorites, toggleFavorite, handleAddToCart, navi
         <button
           onClick={() => toggleFavorite(product)}
           aria-label="Add to wishlist"
-          className="absolute top-2 right-2 w-11 h-11 rounded-full flex items-center justify-center"
+          className="step press absolute top-2 right-2 w-11 h-11 rounded-full flex items-center justify-center"
           style={{ backgroundColor: "#ffffff", border: `1px solid ${LINE}`, color: fav ? BLUE : MUTED }}
         >
           <svg
@@ -242,7 +243,7 @@ function ProductTile({ product, favorites, toggleFavorite, handleAddToCart, navi
       <button
         onClick={() => !isOutOfStock && handleAddToCart(product)}
         disabled={isOutOfStock}
-        className="press w-full inline-flex items-center justify-center gap-1.5 px-3 min-h-11 rounded-lg text-[14px] font-semibold"
+        className="step press w-full inline-flex items-center justify-center gap-1.5 px-3 min-h-11 rounded-lg text-[14px] font-semibold"
         style={
           isOutOfStock
             ? { backgroundColor: "#EEF2F8", color: "#8695A5", cursor: "not-allowed" }
@@ -293,7 +294,7 @@ export default function Home({ products, handleAddToCart, toggleFavorite, favori
               <div className="enter enter-3 flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-3 pt-1 w-full sm:w-auto">
                 <button
                   onClick={() => navigate("/products")}
-                  className="press inline-flex items-center justify-center gap-2 px-6 min-h-12 rounded-lg text-[14px] font-semibold"
+                  className="step press inline-flex items-center justify-center gap-2 px-6 min-h-12 rounded-lg text-[14px] font-semibold"
                   style={{ backgroundColor: BLUE, color: "#ffffff", boxShadow: "0 1px 2px rgba(0,0,0,0.06)" }}
                 >
                   Shop all products
@@ -301,7 +302,7 @@ export default function Home({ products, handleAddToCart, toggleFavorite, favori
                 </button>
                 <button
                   onClick={() => navigate("/contact")}
-                  className="inline-flex items-center justify-center min-h-12 px-6 rounded-lg text-[14px] font-semibold"
+                  className="step press inline-flex items-center justify-center min-h-12 px-6 rounded-lg text-[14px] font-semibold"
                   style={{ backgroundColor: "#ffffff", border: `1px solid ${LINE}`, color: INK }}
                 >
                   Visit the store
@@ -332,11 +333,11 @@ export default function Home({ products, handleAddToCart, toggleFavorite, favori
               style={{ borderTop: `1px solid ${LINE}`, backgroundColor: "#ffffff" }}
             >
               <img
-                src="/images/split_screen_hero.webp"
+                src={ASSETS.hero}
                 alt="Living room lit by a modern chandelier"
-                loading="eager"
+                fetchPriority="high" decoding="async"
                 decoding="async"
-                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                 style={{ objectPosition: "100% 50%" }}
               />
               <span
@@ -356,11 +357,11 @@ export default function Home({ products, handleAddToCart, toggleFavorite, favori
               style={{ borderTop: `1px solid ${LINE}`, backgroundColor: "#ffffff" }}
             >
               <img
-                src="/images/switches_bedroom_split_screen.webp"
+                src={ASSETS.switchesBedroom}
                 alt="Touch switches and sockets on a wall"
-                loading="eager"
+                loading="lazy"
                 decoding="async"
-                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                 style={{ objectPosition: "0% 50%" }}
               />
               <span
@@ -518,7 +519,7 @@ export default function Home({ products, handleAddToCart, toggleFavorite, favori
               title: "Up to 20% Off",
               body: "On selected lighting",
               cta: "Shop Lighting",
-              image: "/images/led_split_screen_poster.webp",
+              image: ASSETS.ledLights,
               link: "/products?category=lighting",
             },
             {
@@ -526,7 +527,7 @@ export default function Home({ products, handleAddToCart, toggleFavorite, favori
               title: "Copper Wiring",
               body: "For home and shop wiring",
               cta: "Shop wiring",
-              image: "/images/copper_wire_split_screen.webp",
+              image: ASSETS.copperWire,
               link: "/products?category=wiring",
             },
           ].map((promo) => (
@@ -550,7 +551,7 @@ export default function Home({ products, handleAddToCart, toggleFavorite, favori
                 </p>
                 <button
                   onClick={() => navigate(promo.link)}
-                  className="press inline-flex items-center justify-center px-5 min-h-11 rounded-lg text-[14px] font-semibold"
+                  className="step press inline-flex items-center justify-center px-5 min-h-11 rounded-lg text-[14px] font-semibold"
                   style={{ backgroundColor: BLUE, color: "#ffffff" }}
                 >
                   {promo.cta}
@@ -683,7 +684,7 @@ export default function Home({ products, handleAddToCart, toggleFavorite, favori
               style={{ border: `1px solid rgba(255,255,255,0.14)`, boxShadow: "0 18px 40px -20px rgba(0,0,0,0.7)", aspectRatio: "16 / 10" }}
             >
               <img
-                src="/images/split_screen_electrical_poster.webp"
+                src={ASSETS.electricalPoster}
                 alt="Premium switches and sockets"
                 loading="lazy"
                 decoding="async"
@@ -710,7 +711,7 @@ export default function Home({ products, handleAddToCart, toggleFavorite, favori
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <button
                 onClick={() => navigate("/products?category=switches")}
-                className="press inline-flex items-center justify-center px-6 min-h-12 rounded-lg text-[14px] font-semibold"
+                className="step press inline-flex items-center justify-center px-6 min-h-12 rounded-lg text-[14px] font-semibold"
                 style={{ backgroundColor: GOLD, color: NAVY, boxShadow: "0 1px 2px rgba(0,0,0,0.2)" }}
               >
                 Shop switches
@@ -806,7 +807,7 @@ export default function Home({ products, handleAddToCart, toggleFavorite, favori
 
             <a
               href={`tel:${STORE.phone}`}
-              className="press inline-flex items-center justify-center gap-2 px-6 min-h-12 rounded-lg text-[14px] font-semibold mt-2"
+              className="step press inline-flex items-center justify-center gap-2 px-6 min-h-12 rounded-lg text-[14px] font-semibold mt-2"
               style={{ backgroundColor: BLUE, color: "#ffffff", boxShadow: "0 1px 2px rgba(0,0,0,0.06)" }}
             >
               <Icon name="phone" size={18} />
@@ -816,32 +817,27 @@ export default function Home({ products, handleAddToCart, toggleFavorite, favori
 
           <div className="lg:col-span-7">
             <div
-              className="rounded-xl overflow-hidden bg-white h-[200px] sm:h-[260px] lg:h-[340px]"
+              className="map-frame rounded-xl overflow-hidden bg-white h-[260px] sm:h-[320px] lg:h-[340px]"
               style={{ border: `1px solid ${LINE}`, boxShadow: SOFT }}
             >
-              <a
-                href={STORE.mapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="zoom block relative w-full h-full"
-                aria-label="Open the store location in Google Maps"
-              >
-                <img
-                  src="/shop-front.webp"
-                  alt="Sadaat Electrical Store storefront in Saidu Sharif"
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full h-full object-cover"
-                />
-                <span
-                  className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-3 px-4 min-h-11 rounded-lg text-[14px] font-semibold"
-                  style={{ backgroundColor: "#ffffff", border: `1px solid ${LINE}`, color: INK, boxShadow: SOFT }}
-                >
-                  Open in Google Maps
-                  <Icon name="corner" size={16} />
-                </span>
-              </a>
+              <iframe
+                src={STORE.mapsEmbedUrl}
+                title="Sadaat Electrical Store on Google Maps"
+                loading="lazy"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+              />
             </div>
+            <a
+              href={STORE.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="press mt-3 inline-flex items-center justify-center gap-2 px-5 min-h-11 rounded-lg text-[14px] font-semibold"
+              style={{ backgroundColor: "#ffffff", border: `1px solid ${LINE}`, color: INK }}
+            >
+              Open in Google Maps
+              <Icon name="corner" size={16} />
+            </a>
           </div>
         </div>
       </section>

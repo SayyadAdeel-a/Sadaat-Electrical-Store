@@ -21,6 +21,18 @@ function parseThumbnails(raw) {
   }
 }
 
+// Images live in Cloudinary. Turso stores only the link, never the photo data.
+// A data URL or a local path is dropped so photo bytes can never land in Turso.
+const CLOUDINARY_URL = /^https:\/\/res\.cloudinary\.com\//;
+function cloudImageUrl(value) {
+  const url = typeof value === 'string' ? value.trim() : '';
+  return CLOUDINARY_URL.test(url) ? url : null;
+}
+function cloudThumbnails(list) {
+  if (!Array.isArray(list)) return [];
+  return list.map(cloudImageUrl).filter(Boolean).slice(0, 5);
+}
+
 // Row -> API shape (keeps _id for backward compatibility with the frontend)
 function toProduct(row) {
   if (!row) return null;
@@ -246,8 +258,8 @@ export default async function handler(req, res) {
           stock: stockRaw ? Number(stockRaw) : 0,
           category: category,
           description: clean(col(cells, 'description')) || null,
-          mainImage: clean(col(cells, 'mainimage')) || null,
-          thumbnails: thumbRaw ? thumbRaw.split(';').map((u) => u.trim()).filter(Boolean) : [],
+          mainImage: cloudImageUrl(clean(col(cells, 'mainimage'))),
+          thumbnails: thumbRaw ? thumbRaw.split(';').map((u) => cloudImageUrl(clean(u))).filter(Boolean) : [],
         });
       });
 
@@ -296,8 +308,8 @@ export default async function handler(req, res) {
           Number(price),
           stockValue,
           category,
-          req.body.mainImage || null,
-          JSON.stringify(Array.isArray(req.body.thumbnails) ? req.body.thumbnails : []),
+          cloudImageUrl(req.body.mainImage),
+          JSON.stringify(cloudThumbnails(req.body.thumbnails)),
           req.body.description || null,
         ],
       });
@@ -339,9 +351,9 @@ export default async function handler(req, res) {
       if (data.price !== undefined) set('price', Number(data.price));
       if (data.stock !== undefined) set('stock', Number.isInteger(Number(data.stock)) && Number(data.stock) >= 0 ? Number(data.stock) : 0);
       if (data.category !== undefined) set('category', data.category);
-      if (data.mainImage !== undefined) set('main_image', data.mainImage || null);
+      if (data.mainImage !== undefined) set('main_image', cloudImageUrl(data.mainImage));
       if (data.description !== undefined) set('description', data.description || null);
-      if (data.thumbnails !== undefined) set('thumbnails', JSON.stringify(Array.isArray(data.thumbnails) ? data.thumbnails : []));
+      if (data.thumbnails !== undefined) set('thumbnails', JSON.stringify(cloudThumbnails(data.thumbnails)));
       fields.push('updated_at = CURRENT_TIMESTAMP');
       args.push(pid);
 

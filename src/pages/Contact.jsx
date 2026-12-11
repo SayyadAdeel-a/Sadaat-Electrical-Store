@@ -1,6 +1,7 @@
 import { STORE, getOpenState, hourRows } from "../lib/store";
 import { usePageMeta } from "../lib/seo";
 import { track } from "../lib/track";
+import { ASSETS } from "../lib/assets";
 
 const INK = "#0E2647";
 const MUTED = "#4B5563";
@@ -60,7 +61,7 @@ export default function Contact() {
       "@context": "https://schema.org",
       "@type": "ElectronicsStore",
       name: STORE.name,
-      image: "/sadaat-logo-full.webp",
+      image: ASSETS.logoFull,
       telephone: STORE.phone,
       email: STORE.email,
       address: {
@@ -85,11 +86,11 @@ export default function Contact() {
       {/* Hero Section */}
       <section className="relative py-8 lg:py-10 overflow-hidden" style={{ background: "linear-gradient(135deg, #0E2647 0%, #08182E 100%)" }}>
         <div className="absolute inset-0 opacity-15">
-          <img src="/images/split_screen_electrical_wires.webp" alt="" className="w-full h-full object-cover" />
+          <img src={ASSETS.electricalWires} alt="" className="w-full h-full object-cover" />
         </div>
         <div className="absolute inset-0" style={{ background: "linear-gradient(to right, rgba(8,24,46,0.94) 0%, rgba(8,24,46,0.74) 100%)" }} />
         <div className="relative max-w-7xl mx-auto px-4 lg:px-6 text-center">
-          <span className="inline-block px-4 py-1.5 text-[10px] font-semibold tracking-[0.12em] uppercase rounded-full mb-6" style={{ backgroundColor: "rgba(14,38,71,0.2)", color: GOLD }}>
+          <span className="inline-block px-4 py-1.5 text-xs font-semibold rounded-full mb-6" style={{ backgroundColor: "rgba(14,38,71,0.2)", color: GOLD }}>
             Get in Touch
           </span>
           <h1 className="text-2xl lg:text-3xl font-semibold mb-4 text-white">Contact Us</h1>
@@ -155,7 +156,7 @@ export default function Contact() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16">
             {/* Left - Store Info */}
             <div>
-              <span className="text-[10px] font-semibold tracking-[0.12em] uppercase mb-3 block" style={{ color: INK }}>Store Information</span>
+              <span className="text-xs font-semibold mb-3 block" style={{ color: INK }}>Store Information</span>
               <h2 className="section-title mb-4" style={{ color: INK }}>Visit Our Store</h2>
 
               <div className="space-y-3 sm:space-y-5 mb-4 sm:mb-6">
@@ -164,7 +165,7 @@ export default function Contact() {
                     <Icon name="location" />
                   </div>
                   <div>
-                    <p className="text-xs font-semibold tracking-wider uppercase mb-1" style={{ color: MUTED }}>Location</p>
+                    <p className="text-xs font-semibold mb-1" style={{ color: MUTED }}>Location</p>
                     <p className="text-sm font-medium" style={{ color: INK }}>{STORE.address}</p>
                   </div>
                 </div>
@@ -174,7 +175,7 @@ export default function Contact() {
                     <Icon name="phone" />
                   </div>
                   <div>
-                    <p className="text-xs font-semibold tracking-wider uppercase mb-1" style={{ color: MUTED }}>Phone</p>
+                    <p className="text-xs font-semibold mb-1" style={{ color: MUTED }}>Phone</p>
                     <a href={`tel:${STORE.phone}`} className="text-sm font-medium tabular-nums hover:underline" style={{ color: INK }}>
                       {STORE.phoneLabel}
                     </a>
@@ -186,7 +187,7 @@ export default function Contact() {
                     <Icon name="mail" />
                   </div>
                   <div>
-                    <p className="text-xs font-semibold tracking-wider uppercase mb-1" style={{ color: MUTED }}>Email</p>
+                    <p className="text-xs font-semibold mb-1" style={{ color: MUTED }}>Email</p>
                     <a href={`mailto:${STORE.email}`} className="text-sm font-medium hover:underline" style={{ color: INK }}>
                       {STORE.email}
                     </a>
@@ -225,7 +226,7 @@ export default function Contact() {
 
             {/* Right - FAQ */}
             <div>
-              <span className="text-[10px] font-semibold tracking-[0.12em] uppercase mb-3 block" style={{ color: INK }}>FAQ</span>
+              <span className="text-xs font-semibold mb-3 block" style={{ color: INK }}>FAQ</span>
               <h2 className="section-title mb-4" style={{ color: INK }}>Common Questions</h2>
 
               <div className="space-y-3">
@@ -250,32 +251,31 @@ export default function Contact() {
       <section className="section-y" style={{ backgroundColor: WASH }}>
         <div className="max-w-7xl mx-auto px-4 lg:px-6">
           <div className="text-center mb-6">
-            <span className="text-[10px] font-semibold tracking-[0.12em] uppercase mb-3 block" style={{ color: INK }}>Find Us</span>
+            <span className="text-xs font-semibold mb-3 block" style={{ color: INK }}>Find Us</span>
             <h2 className="section-title" style={{ color: INK }}>Our Location</h2>
+          </div>
+          <div
+            className="map-frame relative h-[240px] sm:h-[320px] lg:h-[400px] rounded-xl overflow-hidden"
+            style={{ boxShadow: CARD }}
+          >
+            <iframe
+              src={STORE.mapsEmbedUrl}
+              title="Sadaat Electrical Store on Google Maps"
+              loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+            />
           </div>
           <a
             href={STORE.mapsUrl}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => track("directions_click", { place: "contact_map" })}
-            className="zoom relative block h-[200px] sm:h-[240px] lg:h-[320px] rounded-xl overflow-hidden"
-            style={{ boxShadow: CARD }}
-            aria-label="Open the store location in Google Maps"
+            className="step press mt-4 inline-flex items-center justify-center gap-2 px-5 min-h-11 rounded-lg text-[14px] font-semibold"
+            style={{ backgroundColor: "#ffffff", border: `1px solid ${LINE}`, color: INK }}
           >
-            <img
-              src="/images/store-map.webp"
-              alt="Map of Faizabad Road in Saidu Sharif with the Sadaat Electrical Store pin"
-              loading="lazy"
-              decoding="async"
-              className="w-full h-full object-cover"
-            />
-            <span
-              className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-3 px-4 min-h-11 rounded-lg text-[14px] font-semibold"
-              style={{ backgroundColor: "#ffffff", border: `1px solid ${LINE}`, color: INK }}
-            >
-              Open in Google Maps
-              <span aria-hidden="true">↗</span>
-            </span>
+            Open in Google Maps
+            <span aria-hidden="true">↗</span>
           </a>
         </div>
       </section>

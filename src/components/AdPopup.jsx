@@ -1,10 +1,7 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
+import { AD_IMAGES } from "../lib/assets";
 
-const adImages = [
-  "/ad/summer_sale_poster.webp",
-  "/ad/summer_electrical_poster.webp",
-  "/ad/sadaat_electrical_summer_poster.webp",
-];
+const adImages = AD_IMAGES;
 
 function getRandomDelay() {
   return (Math.random() * 30 + 15) * 1000;
@@ -17,6 +14,7 @@ function getRandomImage() {
 export default function AdPopup() {
   const [show, setShow] = useState(false);
   const [currentImage, setCurrentImage] = useState("");
+  const closeRef = useRef(null);
 
   const scheduleNext = useCallback(() => {
     const delay = getRandomDelay();
@@ -34,35 +32,49 @@ export default function AdPopup() {
     return () => clearTimeout(timer);
   }, [scheduleNext]);
 
-  const handleClose = () => {
+  const handleClose = useCallback(() => {
     setShow(false);
     sessionStorage.setItem("adPopupClosed", "true");
-  };
+  }, []);
+
+  useEffect(() => {
+    if (!show) return undefined;
+    const onKey = (e) => { if (e.key === "Escape") handleClose(); };
+    document.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    closeRef.current?.focus();
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
+  }, [show, handleClose]);
 
   if (!show || !currentImage) return null;
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center p-4"
+      role="dialog" aria-modal="true" aria-label="Promotional offer"
+      className="fade-in modal-scroll fixed inset-0 z-[100] flex items-center justify-center p-4 overflow-y-auto"
       style={{ backgroundColor: "rgba(0,0,0,0.6)", backdropFilter: "blur(4px)" }}
       onClick={handleClose}
     >
       <div
-        className="relative max-w-md w-full animate-in zoom-in duration-200"
+        className="pop-in relative max-w-md w-full"
         onClick={(e) => e.stopPropagation()}
       >
-        <button
+        <button type="button" ref={closeRef} aria-label="Close offer"
           onClick={handleClose}
           className="absolute -top-3 -right-3 w-9 h-9 rounded-full flex items-center justify-center z-10 press"
           style={{ backgroundColor: "#ffffff", boxShadow: "0 2px 12px rgba(0,0,0,0.2)" }}
         >
-          <svg className="w-5 h-5" fill="none" stroke="#4B5563" viewBox="0 0 24 24">
+          <svg aria-hidden="true" className="w-5 h-5" fill="none" stroke="#4B5563" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
         <img
           src={currentImage}
-          alt="Promotional Offer"
+          alt="Promotional offer from Sadaat Electrical Store"
+          width={448} height={320}
           className="w-full rounded-2xl shadow-2xl"
         />
       </div>
