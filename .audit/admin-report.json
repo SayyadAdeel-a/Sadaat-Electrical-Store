@@ -1,0 +1,1192 @@
+[
+  {
+    "path": "/admin/dashboard",
+    "overflowX": 0,
+    "broken": [],
+    "marquee": {
+      "anim": "marquee",
+      "dur": "32s",
+      "moved": true,
+      "bg": "rgb(8, 24, 46)"
+    },
+    "sections": [],
+    "headings": [
+      {
+        "tag": "H2",
+        "text": "Products",
+        "size": 32,
+        "weight": "700"
+      },
+      {
+        "tag": "H3",
+        "text": "Quick Links",
+        "size": 16,
+        "weight": "600"
+      },
+      {
+        "tag": "H3",
+        "text": "Company",
+        "size": 16,
+        "weight": "600"
+      },
+      {
+        "tag": "H3",
+        "text": "Contact Us",
+        "size": 16,
+        "weight": "600"
+      }
+    ],
+    "mainWidth": 1440,
+    "mainPad": [
+      0,
+      0
+    ],
+    "tableFit": {
+      "scrollWidth": 1230,
+      "clientWidth": 1230
+    },
+    "buttons": [
+      {
+        "text": "Skip to content",
+        "h": 44,
+        "bg": "rgb(255, 255, 255)",
+        "r": "8px",
+        "fs": 16,
+        "tt": "none"
+      },
+      {
+        "text": "+92 342 9619908",
+        "h": 18,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "0px",
+        "fs": 12,
+        "tt": "none"
+      },
+      {
+        "text": "sayyadzada@hotmail",
+        "h": 18,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "0px",
+        "fs": 12,
+        "tt": "none"
+      },
+      {
+        "text": "About Us",
+        "h": 28,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "0px",
+        "fs": 12,
+        "tt": "none"
+      },
+      {
+        "text": "Contact",
+        "h": 28,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "0px",
+        "fs": 12,
+        "tt": "none"
+      },
+      {
+        "text": "SadaatSadaat Elect",
+        "h": 44,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "0px",
+        "fs": 16,
+        "tt": "none"
+      },
+      {
+        "text": "",
+        "h": 40,
+        "bg": "rgb(14, 38, 71)",
+        "r": "0px",
+        "fs": 16,
+        "tt": "none"
+      },
+      {
+        "text": "",
+        "h": 44,
+        "bg": "rgb(238, 242, 248)",
+        "r": "3.35544e+07px",
+        "fs": 16,
+        "tt": "none"
+      },
+      {
+        "text": "",
+        "h": 44,
+        "bg": "rgb(238, 242, 248)",
+        "r": "3.35544e+07px",
+        "fs": 16,
+        "tt": "none"
+      },
+      {
+        "text": "WhatsApp",
+        "h": 44,
+        "bg": "rgb(21, 128, 61)",
+        "r": "8px",
+        "fs": 14,
+        "tt": "none"
+      },
+      {
+        "text": "All Products",
+        "h": 44,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "0px",
+        "fs": 14,
+        "tt": "none"
+      },
+      {
+        "text": "Lighting",
+        "h": 44,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "0px",
+        "fs": 14,
+        "tt": "none"
+      },
+      {
+        "text": "Switches and Socke",
+        "h": 44,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "0px",
+        "fs": 14,
+        "tt": "none"
+      },
+      {
+        "text": "Wiring",
+        "h": 44,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "0px",
+        "fs": 14,
+        "tt": "none"
+      },
+      {
+        "text": "Fans",
+        "h": 44,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "0px",
+        "fs": 14,
+        "tt": "none"
+      },
+      {
+        "text": "Home Appliances",
+        "h": 44,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "0px",
+        "fs": 14,
+        "tt": "none"
+      },
+      {
+        "text": "Accessories",
+        "h": 44,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "0px",
+        "fs": 14,
+        "tt": "none"
+      },
+      {
+        "text": "Admin",
+        "h": 32,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "0px",
+        "fs": 16,
+        "tt": "none"
+      },
+      {
+        "text": "Products",
+        "h": 32,
+        "bg": "rgb(14, 38, 71)",
+        "r": "8px",
+        "fs": 12,
+        "tt": "uppercase"
+      },
+      {
+        "text": "Sign Out",
+        "h": 32,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "8px",
+        "fs": 12,
+        "tt": "uppercase"
+      },
+      {
+        "text": "Add Product",
+        "h": 48,
+        "bg": "rgb(14, 38, 71)",
+        "r": "8px",
+        "fs": 14,
+        "tt": "none"
+      },
+      {
+        "text": "",
+        "h": 32,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "8px",
+        "fs": 14,
+        "tt": "none"
+      },
+      {
+        "text": "",
+        "h": 32,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "8px",
+        "fs": 14,
+        "tt": "none"
+      },
+      {
+        "text": "",
+        "h": 32,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "8px",
+        "fs": 14,
+        "tt": "none"
+      },
+      {
+        "text": "",
+        "h": 32,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "8px",
+        "fs": 14,
+        "tt": "none"
+      },
+      {
+        "text": "",
+        "h": 32,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "8px",
+        "fs": 14,
+        "tt": "none"
+      },
+      {
+        "text": "",
+        "h": 32,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "8px",
+        "fs": 14,
+        "tt": "none"
+      },
+      {
+        "text": "",
+        "h": 32,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "8px",
+        "fs": 14,
+        "tt": "none"
+      },
+      {
+        "text": "",
+        "h": 32,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "8px",
+        "fs": 14,
+        "tt": "none"
+      },
+      {
+        "text": "",
+        "h": 32,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "8px",
+        "fs": 14,
+        "tt": "none"
+      },
+      {
+        "text": "",
+        "h": 32,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "8px",
+        "fs": 14,
+        "tt": "none"
+      },
+      {
+        "text": "",
+        "h": 32,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "8px",
+        "fs": 14,
+        "tt": "none"
+      },
+      {
+        "text": "",
+        "h": 32,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "8px",
+        "fs": 14,
+        "tt": "none"
+      },
+      {
+        "text": "",
+        "h": 32,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "8px",
+        "fs": 14,
+        "tt": "none"
+      },
+      {
+        "text": "",
+        "h": 32,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "8px",
+        "fs": 14,
+        "tt": "none"
+      },
+      {
+        "text": "",
+        "h": 32,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "8px",
+        "fs": 14,
+        "tt": "none"
+      },
+      {
+        "text": "",
+        "h": 32,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "8px",
+        "fs": 14,
+        "tt": "none"
+      },
+      {
+        "text": "",
+        "h": 32,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "8px",
+        "fs": 14,
+        "tt": "none"
+      },
+      {
+        "text": "",
+        "h": 32,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "8px",
+        "fs": 14,
+        "tt": "none"
+      },
+      {
+        "text": "",
+        "h": 32,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "8px",
+        "fs": 14,
+        "tt": "none"
+      },
+      {
+        "text": "",
+        "h": 32,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "8px",
+        "fs": 14,
+        "tt": "none"
+      },
+      {
+        "text": "",
+        "h": 32,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "8px",
+        "fs": 14,
+        "tt": "none"
+      },
+      {
+        "text": "",
+        "h": 32,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "8px",
+        "fs": 14,
+        "tt": "none"
+      },
+      {
+        "text": "",
+        "h": 32,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "8px",
+        "fs": 14,
+        "tt": "none"
+      },
+      {
+        "text": "",
+        "h": 32,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "8px",
+        "fs": 14,
+        "tt": "none"
+      },
+      {
+        "text": "",
+        "h": 32,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "8px",
+        "fs": 14,
+        "tt": "none"
+      },
+      {
+        "text": "",
+        "h": 32,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "8px",
+        "fs": 14,
+        "tt": "none"
+      },
+      {
+        "text": "",
+        "h": 32,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "8px",
+        "fs": 14,
+        "tt": "none"
+      },
+      {
+        "text": "",
+        "h": 32,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "8px",
+        "fs": 14,
+        "tt": "none"
+      },
+      {
+        "text": "",
+        "h": 32,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "8px",
+        "fs": 14,
+        "tt": "none"
+      },
+      {
+        "text": "",
+        "h": 32,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "8px",
+        "fs": 14,
+        "tt": "none"
+      },
+      {
+        "text": "",
+        "h": 32,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "8px",
+        "fs": 14,
+        "tt": "none"
+      },
+      {
+        "text": "",
+        "h": 32,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "8px",
+        "fs": 14,
+        "tt": "none"
+      },
+      {
+        "text": "",
+        "h": 32,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "8px",
+        "fs": 14,
+        "tt": "none"
+      },
+      {
+        "text": "",
+        "h": 32,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "8px",
+        "fs": 14,
+        "tt": "none"
+      },
+      {
+        "text": "",
+        "h": 32,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "8px",
+        "fs": 14,
+        "tt": "none"
+      },
+      {
+        "text": "",
+        "h": 32,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "8px",
+        "fs": 14,
+        "tt": "none"
+      },
+      {
+        "text": "Sadaat Electrical ",
+        "h": 44,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "0px",
+        "fs": 16,
+        "tt": "none"
+      },
+      {
+        "text": "",
+        "h": 44,
+        "bg": "rgba(255, 255, 255, 0.08)",
+        "r": "3.35544e+07px",
+        "fs": 16,
+        "tt": "none"
+      },
+      {
+        "text": "",
+        "h": 44,
+        "bg": "rgba(255, 255, 255, 0.08)",
+        "r": "3.35544e+07px",
+        "fs": 16,
+        "tt": "none"
+      },
+      {
+        "text": "All Products",
+        "h": 32,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "0px",
+        "fs": 16,
+        "tt": "none"
+      },
+      {
+        "text": "Lighting",
+        "h": 32,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "0px",
+        "fs": 16,
+        "tt": "none"
+      },
+      {
+        "text": "Switches and Socke",
+        "h": 32,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "0px",
+        "fs": 16,
+        "tt": "none"
+      },
+      {
+        "text": "Wiring",
+        "h": 32,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "0px",
+        "fs": 16,
+        "tt": "none"
+      },
+      {
+        "text": "Fans",
+        "h": 32,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "0px",
+        "fs": 16,
+        "tt": "none"
+      },
+      {
+        "text": "Home Appliances",
+        "h": 32,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "0px",
+        "fs": 16,
+        "tt": "none"
+      },
+      {
+        "text": "About Us",
+        "h": 32,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "0px",
+        "fs": 16,
+        "tt": "none"
+      },
+      {
+        "text": "Contact",
+        "h": 32,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "0px",
+        "fs": 16,
+        "tt": "none"
+      },
+      {
+        "text": "Privacy Policy",
+        "h": 32,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "0px",
+        "fs": 16,
+        "tt": "none"
+      },
+      {
+        "text": "Terms and Conditio",
+        "h": 32,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "0px",
+        "fs": 16,
+        "tt": "none"
+      },
+      {
+        "text": "+92 342 9619908",
+        "h": 32,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "0px",
+        "fs": 14,
+        "tt": "none"
+      },
+      {
+        "text": "sayyadzada@hotmail",
+        "h": 32,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "0px",
+        "fs": 14,
+        "tt": "none"
+      },
+      {
+        "text": "Facebook",
+        "h": 18,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "0px",
+        "fs": 12,
+        "tt": "none"
+      },
+      {
+        "text": "Privacy Policy",
+        "h": 18,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "0px",
+        "fs": 12,
+        "tt": "none"
+      },
+      {
+        "text": "Terms",
+        "h": 18,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "0px",
+        "fs": 12,
+        "tt": "none"
+      }
+    ],
+    "cards": [
+      {
+        "r": "0px",
+        "border": "rgb(14, 38, 71)",
+        "bg": "rgb(244, 246, 250)"
+      },
+      {
+        "r": "0px",
+        "border": "rgb(14, 38, 71)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "r": "0px",
+        "border": "rgb(14, 38, 71)",
+        "bg": "rgba(0, 0, 0, 0)"
+      }
+    ],
+    "navHover": {
+      "found": true,
+      "x": 152.921875,
+      "y": 172
+    },
+    "width": 1440,
+    "navHoverAfter": {
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "bg": "rgb(245, 162, 24)"
+    },
+    "formSubmit": "{\"h\":48,\"label\":\"Create Product\"}",
+    "formInputs": "{\"h\":46,\"fs\":14,\"r\":\"8px\"}",
+    "formOverflowX": 0
+  },
+  {
+    "path": "/admin/dashboard",
+    "overflowX": 0,
+    "broken": [],
+    "marquee": {
+      "anim": "marquee",
+      "dur": "32s",
+      "moved": true,
+      "bg": "rgb(8, 24, 46)"
+    },
+    "sections": [],
+    "headings": [
+      {
+        "tag": "H2",
+        "text": "Products",
+        "size": 26,
+        "weight": "700"
+      },
+      {
+        "tag": "H3",
+        "text": "Quick Links",
+        "size": 16,
+        "weight": "600"
+      },
+      {
+        "tag": "H3",
+        "text": "Company",
+        "size": 16,
+        "weight": "600"
+      },
+      {
+        "tag": "H3",
+        "text": "Contact Us",
+        "size": 16,
+        "weight": "600"
+      }
+    ],
+    "mainWidth": 390,
+    "mainPad": [
+      0,
+      0
+    ],
+    "tableFit": {
+      "scrollWidth": 356,
+      "clientWidth": 356
+    },
+    "buttons": [
+      {
+        "text": "Skip to content",
+        "h": 44,
+        "bg": "rgb(255, 255, 255)",
+        "r": "8px",
+        "fs": 16,
+        "tt": "none"
+      },
+      {
+        "text": "+92 342 9619908",
+        "h": 18,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "0px",
+        "fs": 12,
+        "tt": "none"
+      },
+      {
+        "text": "",
+        "h": 44,
+        "bg": "rgb(238, 242, 248)",
+        "r": "8px",
+        "fs": 16,
+        "tt": "none"
+      },
+      {
+        "text": "SadaatSadaat Elect",
+        "h": 40,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "0px",
+        "fs": 16,
+        "tt": "none"
+      },
+      {
+        "text": "",
+        "h": 40,
+        "bg": "rgb(14, 38, 71)",
+        "r": "0px",
+        "fs": 16,
+        "tt": "none"
+      },
+      {
+        "text": "",
+        "h": 44,
+        "bg": "rgb(238, 242, 248)",
+        "r": "3.35544e+07px",
+        "fs": 16,
+        "tt": "none"
+      },
+      {
+        "text": "",
+        "h": 44,
+        "bg": "rgb(238, 242, 248)",
+        "r": "3.35544e+07px",
+        "fs": 16,
+        "tt": "none"
+      },
+      {
+        "text": "",
+        "h": 44,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "8px",
+        "fs": 16,
+        "tt": "none"
+      },
+      {
+        "text": "Admin",
+        "h": 32,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "0px",
+        "fs": 16,
+        "tt": "none"
+      },
+      {
+        "text": "Sign Out",
+        "h": 32,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "8px",
+        "fs": 12,
+        "tt": "uppercase"
+      },
+      {
+        "text": "Add Product",
+        "h": 48,
+        "bg": "rgb(14, 38, 71)",
+        "r": "8px",
+        "fs": 14,
+        "tt": "none"
+      },
+      {
+        "text": "",
+        "h": 28,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "8px",
+        "fs": 14,
+        "tt": "none"
+      },
+      {
+        "text": "",
+        "h": 28,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "8px",
+        "fs": 14,
+        "tt": "none"
+      },
+      {
+        "text": "",
+        "h": 28,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "8px",
+        "fs": 14,
+        "tt": "none"
+      },
+      {
+        "text": "",
+        "h": 28,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "8px",
+        "fs": 14,
+        "tt": "none"
+      },
+      {
+        "text": "",
+        "h": 28,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "8px",
+        "fs": 14,
+        "tt": "none"
+      },
+      {
+        "text": "",
+        "h": 28,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "8px",
+        "fs": 14,
+        "tt": "none"
+      },
+      {
+        "text": "",
+        "h": 28,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "8px",
+        "fs": 14,
+        "tt": "none"
+      },
+      {
+        "text": "",
+        "h": 28,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "8px",
+        "fs": 14,
+        "tt": "none"
+      },
+      {
+        "text": "",
+        "h": 28,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "8px",
+        "fs": 14,
+        "tt": "none"
+      },
+      {
+        "text": "",
+        "h": 28,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "8px",
+        "fs": 14,
+        "tt": "none"
+      },
+      {
+        "text": "",
+        "h": 28,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "8px",
+        "fs": 14,
+        "tt": "none"
+      },
+      {
+        "text": "",
+        "h": 28,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "8px",
+        "fs": 14,
+        "tt": "none"
+      },
+      {
+        "text": "",
+        "h": 28,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "8px",
+        "fs": 14,
+        "tt": "none"
+      },
+      {
+        "text": "",
+        "h": 28,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "8px",
+        "fs": 14,
+        "tt": "none"
+      },
+      {
+        "text": "",
+        "h": 28,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "8px",
+        "fs": 14,
+        "tt": "none"
+      },
+      {
+        "text": "",
+        "h": 28,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "8px",
+        "fs": 14,
+        "tt": "none"
+      },
+      {
+        "text": "",
+        "h": 28,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "8px",
+        "fs": 14,
+        "tt": "none"
+      },
+      {
+        "text": "",
+        "h": 28,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "8px",
+        "fs": 14,
+        "tt": "none"
+      },
+      {
+        "text": "",
+        "h": 28,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "8px",
+        "fs": 14,
+        "tt": "none"
+      },
+      {
+        "text": "",
+        "h": 28,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "8px",
+        "fs": 14,
+        "tt": "none"
+      },
+      {
+        "text": "",
+        "h": 28,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "8px",
+        "fs": 14,
+        "tt": "none"
+      },
+      {
+        "text": "",
+        "h": 28,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "8px",
+        "fs": 14,
+        "tt": "none"
+      },
+      {
+        "text": "",
+        "h": 28,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "8px",
+        "fs": 14,
+        "tt": "none"
+      },
+      {
+        "text": "",
+        "h": 28,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "8px",
+        "fs": 14,
+        "tt": "none"
+      },
+      {
+        "text": "Sadaat Electrical ",
+        "h": 44,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "0px",
+        "fs": 16,
+        "tt": "none"
+      },
+      {
+        "text": "",
+        "h": 44,
+        "bg": "rgba(255, 255, 255, 0.08)",
+        "r": "3.35544e+07px",
+        "fs": 16,
+        "tt": "none"
+      },
+      {
+        "text": "",
+        "h": 44,
+        "bg": "rgba(255, 255, 255, 0.08)",
+        "r": "3.35544e+07px",
+        "fs": 16,
+        "tt": "none"
+      },
+      {
+        "text": "All Products",
+        "h": 32,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "0px",
+        "fs": 16,
+        "tt": "none"
+      },
+      {
+        "text": "Lighting",
+        "h": 32,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "0px",
+        "fs": 16,
+        "tt": "none"
+      },
+      {
+        "text": "Switches and Socke",
+        "h": 32,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "0px",
+        "fs": 16,
+        "tt": "none"
+      },
+      {
+        "text": "Wiring",
+        "h": 32,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "0px",
+        "fs": 16,
+        "tt": "none"
+      },
+      {
+        "text": "Fans",
+        "h": 32,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "0px",
+        "fs": 16,
+        "tt": "none"
+      },
+      {
+        "text": "Home Appliances",
+        "h": 32,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "0px",
+        "fs": 16,
+        "tt": "none"
+      },
+      {
+        "text": "About Us",
+        "h": 32,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "0px",
+        "fs": 16,
+        "tt": "none"
+      },
+      {
+        "text": "Contact",
+        "h": 32,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "0px",
+        "fs": 16,
+        "tt": "none"
+      },
+      {
+        "text": "Privacy Policy",
+        "h": 32,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "0px",
+        "fs": 16,
+        "tt": "none"
+      },
+      {
+        "text": "Terms and Conditio",
+        "h": 32,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "0px",
+        "fs": 16,
+        "tt": "none"
+      },
+      {
+        "text": "+92 342 9619908",
+        "h": 32,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "0px",
+        "fs": 14,
+        "tt": "none"
+      },
+      {
+        "text": "sayyadzada@hotmail",
+        "h": 32,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "0px",
+        "fs": 14,
+        "tt": "none"
+      },
+      {
+        "text": "Facebook",
+        "h": 18,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "0px",
+        "fs": 12,
+        "tt": "none"
+      },
+      {
+        "text": "Privacy Policy",
+        "h": 18,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "0px",
+        "fs": 12,
+        "tt": "none"
+      },
+      {
+        "text": "Terms",
+        "h": 18,
+        "bg": "rgba(0, 0, 0, 0)",
+        "r": "0px",
+        "fs": 12,
+        "tt": "none"
+      },
+      {
+        "text": "",
+        "h": 44,
+        "bg": "rgb(14, 38, 71)",
+        "r": "3.35544e+07px",
+        "fs": 16,
+        "tt": "none"
+      }
+    ],
+    "cards": [
+      {
+        "r": "0px",
+        "border": "rgb(14, 38, 71)",
+        "bg": "rgb(244, 246, 250)"
+      },
+      {
+        "r": "0px",
+        "border": "rgb(14, 38, 71)",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "r": "0px",
+        "border": "rgb(14, 38, 71)",
+        "bg": "rgba(0, 0, 0, 0)"
+      }
+    ],
+    "navHover": {
+      "found": true,
+      "x": 62.765625,
+      "y": 94.5
+    },
+    "width": 390,
+    "navHoverAfter": {
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "bg": "rgb(245, 162, 24)"
+    },
+    "formSubmit": "{\"h\":48,\"label\":\"Create Product\"}",
+    "formInputs": "{\"h\":49,\"fs\":16,\"r\":\"8px\"}",
+    "formOverflowX": 0
+  }
+]

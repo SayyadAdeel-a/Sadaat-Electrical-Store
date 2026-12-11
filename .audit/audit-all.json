@@ -1,0 +1,969 @@
+{
+  "pages": [
+    {
+      "name": "home",
+      "width": 1440,
+      "path": "/",
+      "heading": "Quality Electrical Products for Your Home and Business",
+      "design": {
+        "bodyBg": "rgb(255, 255, 255)",
+        "h1": {
+          "size": "44px",
+          "weight": "700",
+          "color": "rgb(14, 38, 71)",
+          "family": "Poppins"
+        },
+        "h2": {
+          "size": "32px",
+          "weight": "700",
+          "color": "rgb(14, 38, 71)"
+        },
+        "cta": null,
+        "card": {
+          "radius": "12px",
+          "border": "rgb(220, 227, 238)"
+        },
+        "navTransition": "all",
+        "sectionPadding": {
+          "top": "0px",
+          "bottom": "0px"
+        },
+        "marqueeAnim": "marquee 32s",
+        "overflowX": 0
+      },
+      "bar": null,
+      "brokenImages": [],
+      "errors": []
+    },
+    {
+      "name": "home",
+      "width": 390,
+      "path": "/",
+      "heading": "Quality Electrical Products for Your Home and Business",
+      "design": {
+        "bodyBg": "rgb(255, 255, 255)",
+        "h1": {
+          "size": "30px",
+          "weight": "700",
+          "color": "rgb(14, 38, 71)",
+          "family": "Poppins"
+        },
+        "h2": {
+          "size": "26px",
+          "weight": "700",
+          "color": "rgb(14, 38, 71)"
+        },
+        "cta": null,
+        "card": {
+          "radius": "12px",
+          "border": "rgb(220, 227, 238)"
+        },
+        "navTransition": "all",
+        "sectionPadding": {
+          "top": "0px",
+          "bottom": "0px"
+        },
+        "marqueeAnim": "marquee 32s",
+        "overflowX": 0
+      },
+      "bar": {
+        "present": true,
+        "bars": 1,
+        "bar": {
+          "top": 783,
+          "height": 61
+        },
+        "overlap": []
+      },
+      "brokenImages": [],
+      "errors": []
+    },
+    {
+      "name": "products",
+      "width": 1440,
+      "path": "/products",
+      "heading": "All Products",
+      "design": {
+        "bodyBg": "rgb(255, 255, 255)",
+        "h1": {
+          "size": "30px",
+          "weight": "600",
+          "color": "rgb(255, 255, 255)",
+          "family": "Poppins"
+        },
+        "h2": null,
+        "cta": null,
+        "card": null,
+        "navTransition": "all",
+        "sectionPadding": {
+          "top": "64px",
+          "bottom": "64px"
+        },
+        "marqueeAnim": "marquee 32s",
+        "overflowX": 0
+      },
+      "bar": null,
+      "brokenImages": [],
+      "errors": []
+    },
+    {
+      "name": "products",
+      "width": 390,
+      "path": "/products",
+      "heading": "All Products",
+      "design": {
+        "bodyBg": "rgb(255, 255, 255)",
+        "h1": {
+          "size": "24px",
+          "weight": "600",
+          "color": "rgb(255, 255, 255)",
+          "family": "Poppins"
+        },
+        "h2": null,
+        "cta": null,
+        "card": null,
+        "navTransition": "all",
+        "sectionPadding": {
+          "top": "48px",
+          "bottom": "48px"
+        },
+        "marqueeAnim": "marquee 32s",
+        "overflowX": 0
+      },
+      "bar": {
+        "present": true,
+        "bars": 1,
+        "bar": {
+          "top": 783,
+          "height": 61
+        },
+        "overlap": []
+      },
+      "brokenImages": [],
+      "errors": []
+    },
+    {
+      "name": "product-detail",
+      "width": 1440,
+      "path": "/product/led-bulb-12w",
+      "heading": "LED Bulb 12W",
+      "design": {
+        "bodyBg": "rgb(255, 255, 255)",
+        "h1": {
+          "size": "30px",
+          "weight": "600",
+          "color": "rgb(14, 38, 71)",
+          "family": "Poppins"
+        },
+        "h2": {
+          "size": "32px",
+          "weight": "700",
+          "color": "rgb(14, 38, 71)"
+        },
+        "cta": {
+          "height": 48,
+          "radius": "8px",
+          "size": "14px"
+        },
+        "card": {
+          "radius": "12px",
+          "border": "rgb(14, 38, 71)"
+        },
+        "navTransition": "all",
+        "sectionPadding": {
+          "top": "48px",
+          "bottom": "0px"
+        },
+        "marqueeAnim": "marquee 32s",
+        "overflowX": 0
+      },
+      "bar": null,
+      "brokenImages": [],
+      "errors": []
+    },
+    {
+      "name": "product-detail",
+      "width": 390,
+      "path": "/product/led-bulb-12w",
+      "heading": "LED Bulb 12W",
+      "design": {
+        "bodyBg": "rgb(255, 255, 255)",
+        "h1": {
+          "size": "24px",
+          "weight": "600",
+          "color": "rgb(14, 38, 71)",
+          "family": "Poppins"
+        },
+        "h2": {
+          "size": "26px",
+          "weight": "700",
+          "color": "rgb(14, 38, 71)"
+        },
+        "cta": {
+          "height": 48,
+          "radius": "8px",
+          "size": "14px"
+        },
+        "card": {
+          "radius": "12px",
+          "border": "rgb(14, 38, 71)"
+        },
+        "navTransition": "all",
+        "sectionPadding": {
+          "top": "40px",
+          "bottom": "0px"
+        },
+        "marqueeAnim": "marquee 32s",
+        "overflowX": 0
+      },
+      "bar": {
+        "present": true,
+        "bars": 1,
+        "bar": {
+          "top": 783,
+          "height": 61
+        },
+        "overlap": []
+      },
+      "brokenImages": [],
+      "errors": []
+    },
+    {
+      "name": "cart",
+      "width": 1440,
+      "path": "/cart",
+      "heading": "Shopping Cart",
+      "design": {
+        "bodyBg": "rgb(255, 255, 255)",
+        "h1": {
+          "size": "30px",
+          "weight": "600",
+          "color": "rgb(255, 255, 255)",
+          "family": "Poppins"
+        },
+        "h2": {
+          "size": "14px",
+          "weight": "600",
+          "color": "rgb(14, 38, 71)"
+        },
+        "cta": {
+          "height": 48,
+          "radius": "8px",
+          "size": "14px"
+        },
+        "card": {
+          "radius": "12px",
+          "border": "rgb(220, 227, 238)"
+        },
+        "navTransition": "all",
+        "sectionPadding": {
+          "top": "64px",
+          "bottom": "64px"
+        },
+        "marqueeAnim": "marquee 32s",
+        "overflowX": 0
+      },
+      "bar": null,
+      "brokenImages": [],
+      "errors": []
+    },
+    {
+      "name": "cart",
+      "width": 390,
+      "path": "/cart",
+      "heading": "Shopping Cart",
+      "design": {
+        "bodyBg": "rgb(255, 255, 255)",
+        "h1": {
+          "size": "24px",
+          "weight": "600",
+          "color": "rgb(255, 255, 255)",
+          "family": "Poppins"
+        },
+        "h2": {
+          "size": "14px",
+          "weight": "600",
+          "color": "rgb(14, 38, 71)"
+        },
+        "cta": {
+          "height": 48,
+          "radius": "8px",
+          "size": "14px"
+        },
+        "card": {
+          "radius": "12px",
+          "border": "rgb(220, 227, 238)"
+        },
+        "navTransition": "all",
+        "sectionPadding": {
+          "top": "48px",
+          "bottom": "48px"
+        },
+        "marqueeAnim": "marquee 32s",
+        "overflowX": 0
+      },
+      "bar": {
+        "present": true,
+        "bars": 1,
+        "bar": {
+          "top": 783,
+          "height": 61
+        },
+        "overlap": []
+      },
+      "brokenImages": [],
+      "errors": []
+    },
+    {
+      "name": "wishlist",
+      "width": 1440,
+      "path": "/favorites",
+      "heading": "Wishlist",
+      "design": {
+        "bodyBg": "rgb(255, 255, 255)",
+        "h1": {
+          "size": "30px",
+          "weight": "600",
+          "color": "rgb(255, 255, 255)",
+          "family": "Poppins"
+        },
+        "h2": {
+          "size": "32px",
+          "weight": "700",
+          "color": "rgb(14, 38, 71)"
+        },
+        "cta": {
+          "height": 48,
+          "radius": "8px",
+          "size": "14px"
+        },
+        "card": null,
+        "navTransition": "all",
+        "sectionPadding": {
+          "top": "64px",
+          "bottom": "64px"
+        },
+        "marqueeAnim": "marquee 32s",
+        "overflowX": 0
+      },
+      "bar": null,
+      "brokenImages": [],
+      "errors": []
+    },
+    {
+      "name": "wishlist",
+      "width": 390,
+      "path": "/favorites",
+      "heading": "Wishlist",
+      "design": {
+        "bodyBg": "rgb(255, 255, 255)",
+        "h1": {
+          "size": "24px",
+          "weight": "600",
+          "color": "rgb(255, 255, 255)",
+          "family": "Poppins"
+        },
+        "h2": {
+          "size": "26px",
+          "weight": "700",
+          "color": "rgb(14, 38, 71)"
+        },
+        "cta": {
+          "height": 48,
+          "radius": "8px",
+          "size": "14px"
+        },
+        "card": null,
+        "navTransition": "all",
+        "sectionPadding": {
+          "top": "48px",
+          "bottom": "48px"
+        },
+        "marqueeAnim": "marquee 32s",
+        "overflowX": 0
+      },
+      "bar": {
+        "present": true,
+        "bars": 1,
+        "bar": {
+          "top": 783,
+          "height": 61
+        },
+        "overlap": []
+      },
+      "brokenImages": [],
+      "errors": []
+    },
+    {
+      "name": "contact",
+      "width": 1440,
+      "path": "/contact",
+      "heading": "Contact Us",
+      "design": {
+        "bodyBg": "rgb(255, 255, 255)",
+        "h1": {
+          "size": "30px",
+          "weight": "600",
+          "color": "rgb(255, 255, 255)",
+          "family": "Poppins"
+        },
+        "h2": {
+          "size": "32px",
+          "weight": "700",
+          "color": "rgb(14, 38, 71)"
+        },
+        "cta": {
+          "height": 48,
+          "radius": "8px",
+          "size": "14px"
+        },
+        "card": {
+          "radius": "12px",
+          "border": "rgb(14, 38, 71)"
+        },
+        "navTransition": "all",
+        "sectionPadding": {
+          "top": "64px",
+          "bottom": "64px"
+        },
+        "marqueeAnim": "marquee 32s",
+        "overflowX": 0
+      },
+      "bar": null,
+      "brokenImages": [],
+      "errors": []
+    },
+    {
+      "name": "contact",
+      "width": 390,
+      "path": "/contact",
+      "heading": "Contact Us",
+      "design": {
+        "bodyBg": "rgb(255, 255, 255)",
+        "h1": {
+          "size": "24px",
+          "weight": "600",
+          "color": "rgb(255, 255, 255)",
+          "family": "Poppins"
+        },
+        "h2": {
+          "size": "26px",
+          "weight": "700",
+          "color": "rgb(14, 38, 71)"
+        },
+        "cta": {
+          "height": 48,
+          "radius": "8px",
+          "size": "14px"
+        },
+        "card": {
+          "radius": "12px",
+          "border": "rgb(14, 38, 71)"
+        },
+        "navTransition": "all",
+        "sectionPadding": {
+          "top": "48px",
+          "bottom": "48px"
+        },
+        "marqueeAnim": "marquee 32s",
+        "overflowX": 0
+      },
+      "bar": {
+        "present": true,
+        "bars": 1,
+        "bar": {
+          "top": 783,
+          "height": 61
+        },
+        "overlap": []
+      },
+      "brokenImages": [],
+      "errors": []
+    },
+    {
+      "name": "privacy",
+      "width": 1440,
+      "path": "/privacy",
+      "heading": "Privacy Policy",
+      "design": {
+        "bodyBg": "rgb(255, 255, 255)",
+        "h1": {
+          "size": "30px",
+          "weight": "600",
+          "color": "rgb(255, 255, 255)",
+          "family": "Poppins"
+        },
+        "h2": {
+          "size": "18px",
+          "weight": "600",
+          "color": "rgb(14, 38, 71)"
+        },
+        "cta": {
+          "height": 48,
+          "radius": "8px",
+          "size": "14px"
+        },
+        "card": {
+          "radius": "12px",
+          "border": "rgb(220, 227, 238)"
+        },
+        "navTransition": "all",
+        "sectionPadding": {
+          "top": "64px",
+          "bottom": "64px"
+        },
+        "marqueeAnim": "marquee 32s",
+        "overflowX": 0
+      },
+      "bar": null,
+      "brokenImages": [],
+      "errors": []
+    },
+    {
+      "name": "privacy",
+      "width": 390,
+      "path": "/privacy",
+      "heading": "Privacy Policy",
+      "design": {
+        "bodyBg": "rgb(255, 255, 255)",
+        "h1": {
+          "size": "24px",
+          "weight": "600",
+          "color": "rgb(255, 255, 255)",
+          "family": "Poppins"
+        },
+        "h2": {
+          "size": "18px",
+          "weight": "600",
+          "color": "rgb(14, 38, 71)"
+        },
+        "cta": {
+          "height": 48,
+          "radius": "8px",
+          "size": "14px"
+        },
+        "card": {
+          "radius": "12px",
+          "border": "rgb(220, 227, 238)"
+        },
+        "navTransition": "all",
+        "sectionPadding": {
+          "top": "48px",
+          "bottom": "48px"
+        },
+        "marqueeAnim": "marquee 32s",
+        "overflowX": 0
+      },
+      "bar": {
+        "present": true,
+        "bars": 1,
+        "bar": {
+          "top": 783,
+          "height": 61
+        },
+        "overlap": []
+      },
+      "brokenImages": [],
+      "errors": []
+    },
+    {
+      "name": "terms",
+      "width": 1440,
+      "path": "/terms",
+      "heading": "Terms and Conditions",
+      "design": {
+        "bodyBg": "rgb(255, 255, 255)",
+        "h1": {
+          "size": "30px",
+          "weight": "600",
+          "color": "rgb(255, 255, 255)",
+          "family": "Poppins"
+        },
+        "h2": {
+          "size": "18px",
+          "weight": "600",
+          "color": "rgb(14, 38, 71)"
+        },
+        "cta": {
+          "height": 48,
+          "radius": "8px",
+          "size": "14px"
+        },
+        "card": {
+          "radius": "12px",
+          "border": "rgb(220, 227, 238)"
+        },
+        "navTransition": "all",
+        "sectionPadding": {
+          "top": "64px",
+          "bottom": "64px"
+        },
+        "marqueeAnim": "marquee 32s",
+        "overflowX": 0
+      },
+      "bar": null,
+      "brokenImages": [],
+      "errors": []
+    },
+    {
+      "name": "terms",
+      "width": 390,
+      "path": "/terms",
+      "heading": "Terms and Conditions",
+      "design": {
+        "bodyBg": "rgb(255, 255, 255)",
+        "h1": {
+          "size": "24px",
+          "weight": "600",
+          "color": "rgb(255, 255, 255)",
+          "family": "Poppins"
+        },
+        "h2": {
+          "size": "18px",
+          "weight": "600",
+          "color": "rgb(14, 38, 71)"
+        },
+        "cta": {
+          "height": 48,
+          "radius": "8px",
+          "size": "14px"
+        },
+        "card": {
+          "radius": "12px",
+          "border": "rgb(220, 227, 238)"
+        },
+        "navTransition": "all",
+        "sectionPadding": {
+          "top": "48px",
+          "bottom": "48px"
+        },
+        "marqueeAnim": "marquee 32s",
+        "overflowX": 0
+      },
+      "bar": {
+        "present": true,
+        "bars": 1,
+        "bar": {
+          "top": 783,
+          "height": 61
+        },
+        "overlap": []
+      },
+      "brokenImages": [],
+      "errors": []
+    },
+    {
+      "name": "404",
+      "width": 1440,
+      "path": "/missing-page-audit",
+      "heading": "This page is not here",
+      "design": {
+        "bodyBg": "rgb(255, 255, 255)",
+        "h1": {
+          "size": "30px",
+          "weight": "600",
+          "color": "rgb(255, 255, 255)",
+          "family": "Poppins"
+        },
+        "h2": {
+          "size": "32px",
+          "weight": "700",
+          "color": "rgb(14, 38, 71)"
+        },
+        "cta": {
+          "height": 48,
+          "radius": "8px",
+          "size": "14px"
+        },
+        "card": null,
+        "navTransition": "all",
+        "sectionPadding": {
+          "top": "64px",
+          "bottom": "64px"
+        },
+        "marqueeAnim": "marquee 32s",
+        "overflowX": 0
+      },
+      "bar": null,
+      "brokenImages": [],
+      "errors": []
+    },
+    {
+      "name": "404",
+      "width": 390,
+      "path": "/missing-page-audit",
+      "heading": "This page is not here",
+      "design": {
+        "bodyBg": "rgb(255, 255, 255)",
+        "h1": {
+          "size": "24px",
+          "weight": "600",
+          "color": "rgb(255, 255, 255)",
+          "family": "Poppins"
+        },
+        "h2": {
+          "size": "26px",
+          "weight": "700",
+          "color": "rgb(14, 38, 71)"
+        },
+        "cta": {
+          "height": 48,
+          "radius": "8px",
+          "size": "14px"
+        },
+        "card": null,
+        "navTransition": "all",
+        "sectionPadding": {
+          "top": "48px",
+          "bottom": "48px"
+        },
+        "marqueeAnim": "marquee 32s",
+        "overflowX": 0
+      },
+      "bar": {
+        "present": true,
+        "bars": 1,
+        "bar": {
+          "top": 783,
+          "height": 61
+        },
+        "overlap": []
+      },
+      "brokenImages": [],
+      "errors": []
+    },
+    {
+      "name": "cart-empty",
+      "width": 1440,
+      "path": "/cart",
+      "heading": "Shopping Cart",
+      "design": {
+        "bodyBg": "rgb(255, 255, 255)",
+        "h1": {
+          "size": "30px",
+          "weight": "600",
+          "color": "rgb(255, 255, 255)",
+          "family": "Poppins"
+        },
+        "h2": {
+          "size": "32px",
+          "weight": "700",
+          "color": "rgb(14, 38, 71)"
+        },
+        "cta": {
+          "height": 48,
+          "radius": "8px",
+          "size": "14px"
+        },
+        "card": null,
+        "navTransition": "all",
+        "sectionPadding": {
+          "top": "64px",
+          "bottom": "64px"
+        },
+        "marqueeAnim": "marquee 32s",
+        "overflowX": 0
+      },
+      "bar": null,
+      "brokenImages": [],
+      "errors": []
+    },
+    {
+      "name": "cart-empty",
+      "width": 390,
+      "path": "/cart",
+      "heading": "Shopping Cart",
+      "design": {
+        "bodyBg": "rgb(255, 255, 255)",
+        "h1": {
+          "size": "24px",
+          "weight": "600",
+          "color": "rgb(255, 255, 255)",
+          "family": "Poppins"
+        },
+        "h2": {
+          "size": "26px",
+          "weight": "700",
+          "color": "rgb(14, 38, 71)"
+        },
+        "cta": {
+          "height": 48,
+          "radius": "8px",
+          "size": "14px"
+        },
+        "card": null,
+        "navTransition": "all",
+        "sectionPadding": {
+          "top": "48px",
+          "bottom": "48px"
+        },
+        "marqueeAnim": "marquee 32s",
+        "overflowX": 0
+      },
+      "bar": {
+        "present": true,
+        "bars": 1,
+        "bar": {
+          "top": 783,
+          "height": 61
+        },
+        "overlap": []
+      },
+      "brokenImages": [],
+      "errors": []
+    },
+    {
+      "name": "wishlist-empty",
+      "width": 1440,
+      "path": "/favorites",
+      "heading": "Wishlist",
+      "design": {
+        "bodyBg": "rgb(255, 255, 255)",
+        "h1": {
+          "size": "30px",
+          "weight": "600",
+          "color": "rgb(255, 255, 255)",
+          "family": "Poppins"
+        },
+        "h2": {
+          "size": "32px",
+          "weight": "700",
+          "color": "rgb(14, 38, 71)"
+        },
+        "cta": {
+          "height": 48,
+          "radius": "8px",
+          "size": "14px"
+        },
+        "card": null,
+        "navTransition": "all",
+        "sectionPadding": {
+          "top": "64px",
+          "bottom": "64px"
+        },
+        "marqueeAnim": "marquee 32s",
+        "overflowX": 0
+      },
+      "bar": null,
+      "brokenImages": [],
+      "errors": []
+    },
+    {
+      "name": "wishlist-empty",
+      "width": 390,
+      "path": "/favorites",
+      "heading": "Wishlist",
+      "design": {
+        "bodyBg": "rgb(255, 255, 255)",
+        "h1": {
+          "size": "24px",
+          "weight": "600",
+          "color": "rgb(255, 255, 255)",
+          "family": "Poppins"
+        },
+        "h2": {
+          "size": "26px",
+          "weight": "700",
+          "color": "rgb(14, 38, 71)"
+        },
+        "cta": {
+          "height": 48,
+          "radius": "8px",
+          "size": "14px"
+        },
+        "card": null,
+        "navTransition": "all",
+        "sectionPadding": {
+          "top": "48px",
+          "bottom": "48px"
+        },
+        "marqueeAnim": "marquee 32s",
+        "overflowX": 0
+      },
+      "bar": {
+        "present": true,
+        "bars": 1,
+        "bar": {
+          "top": 783,
+          "height": 61
+        },
+        "overlap": []
+      },
+      "brokenImages": [],
+      "errors": []
+    }
+  ],
+  "flows": {
+    "seed": [
+      {
+        "added": true,
+        "faved": true
+      },
+      {
+        "added": true,
+        "faved": true
+      }
+    ],
+    "stored": {
+      "cart": [
+        {
+          "name": "LED Bulb 12W",
+          "price": 450,
+          "qty": 1
+        },
+        {
+          "name": "Ceiling Fan 56 inch",
+          "price": 9500,
+          "qty": 1
+        }
+      ],
+      "favorites": [
+        "LED Bulb 12W",
+        "Ceiling Fan 56 inch"
+      ]
+    },
+    "cart": {
+      "lines": [
+        "LED Bulb 12W",
+        "Ceiling Fan 56 inch"
+      ],
+      "summary": "Order SummarySubtotal (2 items)Rs. 9950ShippingCall to confirmTotalRs. 9950Order via WhatsAppShare your location after sending the messagePrefer to call?+92 342 9619908",
+      "storedTotal": 9950,
+      "buttons": [
+        48
+      ],
+      "overflowX": 0
+    },
+    "cartReload": {
+      "lines": [
+        "LED Bulb 12W",
+        "Ceiling Fan 56 inch"
+      ],
+      "summary": "Order SummarySubtotal (2 items)Rs. 9950ShippingCall to confirmTotalRs. 9950Order via WhatsAppShare your location after sending the messagePrefer to call?+92 342 9619908",
+      "storedTotal": 9950,
+      "buttons": [
+        48
+      ],
+      "overflowX": 0
+    },
+    "favorites": {
+      "cards": [
+        "LED Bulb 12W",
+        "Ceiling Fan 56 inch"
+      ],
+      "stored": 2,
+      "removeButtons": 2,
+      "overflowX": 0
+    },
+    "favoritesReload": {
+      "cards": [
+        "LED Bulb 12W",
+        "Ceiling Fan 56 inch"
+      ],
+      "stored": 2,
+      "removeButtons": 2,
+      "overflowX": 0
+    }
+  },
+  "console": {}
+}

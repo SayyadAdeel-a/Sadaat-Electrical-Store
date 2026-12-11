@@ -1,0 +1,1953 @@
+[
+  {
+    "route": "/",
+    "cta": [],
+    "shopPhotos": [
+      {
+        "src": "/shop-front.webp",
+        "w": 1400,
+        "h": 418,
+        "opacity": "1"
+      }
+    ],
+    "mapsLabels": 1,
+    "overflowX": 0,
+    "bodyBg": "rgb(255, 255, 255)",
+    "broken": [],
+    "marquee": {
+      "anim": "marquee",
+      "dur": "32s",
+      "moved": true,
+      "bg": "rgb(8, 24, 46)"
+    },
+    "darkBands": 2,
+    "darkBg": [
+      "rgb(8, 24, 46)"
+    ],
+    "sections": [
+      {
+        "bg": "rgb(238, 242, 248)",
+        "pt": 0,
+        "pb": 0,
+        "h": 46
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "pt": 40,
+        "pb": 40,
+        "h": 742
+      },
+      {
+        "bg": "rgb(247, 249, 252)",
+        "pt": 64,
+        "pb": 64,
+        "h": 476
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "pt": 64,
+        "pb": 64,
+        "h": 497
+      },
+      {
+        "bg": "rgb(247, 249, 252)",
+        "pt": 64,
+        "pb": 64,
+        "h": 1109
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "pt": 64,
+        "pb": 64,
+        "h": 359
+      },
+      {
+        "bg": "rgb(238, 242, 248)",
+        "pt": 64,
+        "pb": 64,
+        "h": 747
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "pt": 64,
+        "pb": 64,
+        "h": 670
+      },
+      {
+        "bg": "rgb(8, 24, 46)",
+        "pt": 64,
+        "pb": 64,
+        "h": 569
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "pt": 64,
+        "pb": 64,
+        "h": 421
+      },
+      {
+        "bg": "rgb(247, 249, 252)",
+        "pt": 64,
+        "pb": 64,
+        "h": 630
+      },
+      {
+        "bg": "rgb(14, 38, 71)",
+        "pt": 48,
+        "pb": 48,
+        "h": 175
+      },
+      {
+        "bg": "rgb(247, 249, 252)",
+        "pt": 64,
+        "pb": 64,
+        "h": 635
+      },
+      {
+        "bg": "rgb(8, 24, 46)",
+        "pt": 80,
+        "pb": 80,
+        "h": 506
+      }
+    ],
+    "headings": [
+      {
+        "tag": "H1",
+        "text": "Quality Electrical Products for Your Hom",
+        "size": 44,
+        "weight": "700",
+        "color": "rgb(14, 38, 71)"
+      },
+      {
+        "tag": "H2",
+        "text": "Shop by Category",
+        "size": 32,
+        "weight": "700",
+        "color": "rgb(14, 38, 71)"
+      },
+      {
+        "tag": "H2",
+        "text": "Featured Products",
+        "size": 32,
+        "weight": "700",
+        "color": "rgb(14, 38, 71)"
+      },
+      {
+        "tag": "H2",
+        "text": "Beat the Heat This Summer",
+        "size": 32,
+        "weight": "700",
+        "color": "rgb(14, 38, 71)"
+      },
+      {
+        "tag": "H2",
+        "text": "Explore Our Range",
+        "size": 32,
+        "weight": "700",
+        "color": "rgb(14, 38, 71)"
+      },
+      {
+        "tag": "H2",
+        "text": "Premium Switches and Sockets",
+        "size": 32,
+        "weight": "700",
+        "color": "rgb(255, 255, 255)"
+      },
+      {
+        "tag": "H2",
+        "text": "Why Choose Us",
+        "size": 32,
+        "weight": "700",
+        "color": "rgb(14, 38, 71)"
+      },
+      {
+        "tag": "H2",
+        "text": "Come Visit Our Store",
+        "size": 32,
+        "weight": "700",
+        "color": "rgb(14, 38, 71)"
+      }
+    ],
+    "buttonHeights": [
+      40,
+      44,
+      48,
+      252,
+      302,
+      557
+    ],
+    "buttonRadii": [
+      "0px",
+      "3.35544e+07px",
+      "8px",
+      "12px"
+    ],
+    "buttonBgs": [
+      "rgb(14, 38, 71)",
+      "rgb(238, 242, 248)",
+      "rgb(21, 128, 61)",
+      "rgb(255, 255, 255)",
+      "rgba(0, 0, 0, 0)",
+      "rgb(247, 249, 252)",
+      "rgb(245, 162, 24)",
+      "rgba(255, 255, 255, 0.08)"
+    ],
+    "cards": [
+      {
+        "r": "12px",
+        "border": "rgb(220, 227, 238)",
+        "shadow": "rgba(14, 38, 71, 0.08) 0px 4px 20px -2px"
+      },
+      {
+        "r": "12px",
+        "border": "rgb(220, 227, 238)",
+        "shadow": "rgba(14, 38, 71, 0.08) 0px 4px 20px -2px"
+      },
+      {
+        "r": "12px",
+        "border": "rgb(220, 227, 238)",
+        "shadow": "rgba(14, 38, 71, 0.08) 0px 4px 20px -2px"
+      },
+      {
+        "r": "12px",
+        "border": "rgb(220, 227, 238)",
+        "shadow": "rgba(14, 38, 71, 0.08) 0px 4px 20px -2px"
+      },
+      {
+        "r": "12px",
+        "border": "rgb(220, 227, 238)",
+        "shadow": "rgba(14, 38, 71, 0.08) 0px 4px 20px -2px"
+      },
+      {
+        "r": "12px",
+        "border": "rgb(220, 227, 238)",
+        "shadow": "rgba(14, 38, 71, 0.08) 0px 4px 20px -2px"
+      }
+    ],
+    "lowContrast": [
+      {
+        "text": "Call the store",
+        "color": "rgb(8, 24, 46)"
+      }
+    ],
+    "width": 1440,
+    "navHover": {
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "bg": "rgb(245, 162, 24)"
+    }
+  },
+  {
+    "route": "/about",
+    "cta": [
+      48,
+      48
+    ],
+    "shopPhotos": [
+      {
+        "src": "/shop-front.webp",
+        "w": 1400,
+        "h": 270,
+        "opacity": "1"
+      },
+      {
+        "src": "/shop-interior-2.webp",
+        "w": 1400,
+        "h": 350,
+        "opacity": "1"
+      },
+      {
+        "src": "/shop-fans.webp",
+        "w": 1400,
+        "h": 346,
+        "opacity": "1"
+      }
+    ],
+    "mapsLabels": 0,
+    "overflowX": 0,
+    "bodyBg": "rgb(255, 255, 255)",
+    "broken": [],
+    "marquee": {
+      "anim": "marquee",
+      "dur": "32s",
+      "moved": true,
+      "bg": "rgb(8, 24, 46)"
+    },
+    "darkBands": 4,
+    "darkBg": [
+      "rgba(0, 0, 0, 0)"
+    ],
+    "sections": [
+      {
+        "bg": "rgba(0, 0, 0, 0)",
+        "pt": 40,
+        "pb": 40,
+        "h": 270
+      },
+      {
+        "bg": "rgba(0, 0, 0, 0)",
+        "pt": 64,
+        "pb": 64,
+        "h": 575
+      },
+      {
+        "bg": "rgb(247, 249, 252)",
+        "pt": 64,
+        "pb": 64,
+        "h": 417
+      },
+      {
+        "bg": "rgba(0, 0, 0, 0)",
+        "pt": 64,
+        "pb": 64,
+        "h": 453
+      },
+      {
+        "bg": "rgb(247, 249, 252)",
+        "pt": 64,
+        "pb": 64,
+        "h": 466
+      },
+      {
+        "bg": "rgba(0, 0, 0, 0)",
+        "pt": 64,
+        "pb": 64,
+        "h": 474
+      }
+    ],
+    "headings": [
+      {
+        "tag": "H1",
+        "text": "Sadaat Electrical Store",
+        "size": 30,
+        "weight": "600",
+        "color": "rgb(255, 255, 255)"
+      },
+      {
+        "tag": "H2",
+        "text": "Meeting All Your Electrical Needs",
+        "size": 32,
+        "weight": "700",
+        "color": "rgb(14, 38, 71)"
+      },
+      {
+        "tag": "H2",
+        "text": "Everything Electrical, One Place",
+        "size": 32,
+        "weight": "700",
+        "color": "rgb(14, 38, 71)"
+      },
+      {
+        "tag": "H2",
+        "text": "What Our Customers Say",
+        "size": 32,
+        "weight": "700",
+        "color": "rgb(14, 38, 71)"
+      },
+      {
+        "tag": "H2",
+        "text": "The Sadaat Difference",
+        "size": 32,
+        "weight": "700",
+        "color": "rgb(14, 38, 71)"
+      },
+      {
+        "tag": "H2",
+        "text": "Visit Our Store Today",
+        "size": 32,
+        "weight": "700",
+        "color": "rgb(255, 255, 255)"
+      }
+    ],
+    "buttonHeights": [
+      40,
+      44,
+      48
+    ],
+    "buttonRadii": [
+      "0px",
+      "3.35544e+07px",
+      "8px"
+    ],
+    "buttonBgs": [
+      "rgb(14, 38, 71)",
+      "rgb(238, 242, 248)",
+      "rgb(21, 128, 61)",
+      "rgb(255, 255, 255)",
+      "rgba(255, 255, 255, 0.08)"
+    ],
+    "cards": [],
+    "lowContrast": [
+      {
+        "text": "What We Do",
+        "color": "rgb(14, 38, 71)"
+      },
+      {
+        "text": "Meeting All Your Electrical Ne",
+        "color": "rgb(14, 38, 71)"
+      },
+      {
+        "text": "We are here to meet all your e",
+        "color": "rgb(75, 85, 99)"
+      },
+      {
+        "text": "As a trusted local store in Sa",
+        "color": "rgb(75, 85, 99)"
+      },
+      {
+        "text": "Light Bulbs",
+        "color": "rgb(14, 38, 71)"
+      }
+    ],
+    "width": 1440,
+    "navHover": {
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "bg": "rgb(245, 162, 24)"
+    }
+  },
+  {
+    "route": "/products",
+    "cta": [],
+    "shopPhotos": [],
+    "mapsLabels": 0,
+    "overflowX": 0,
+    "bodyBg": "rgb(255, 255, 255)",
+    "broken": [],
+    "marquee": {
+      "anim": "marquee",
+      "dur": "32s",
+      "moved": true,
+      "bg": "rgb(8, 24, 46)"
+    },
+    "darkBands": 2,
+    "darkBg": [
+      "rgba(0, 0, 0, 0)"
+    ],
+    "sections": [
+      {
+        "bg": "rgba(0, 0, 0, 0)",
+        "pt": 40,
+        "pb": 40,
+        "h": 192
+      },
+      {
+        "bg": "rgb(247, 249, 252)",
+        "pt": 24,
+        "pb": 24,
+        "h": 94
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "pt": 16,
+        "pb": 16,
+        "h": 81
+      },
+      {
+        "bg": "rgba(0, 0, 0, 0)",
+        "pt": 64,
+        "pb": 64,
+        "h": 1624
+      }
+    ],
+    "headings": [
+      {
+        "tag": "H1",
+        "text": "All Products",
+        "size": 30,
+        "weight": "600",
+        "color": "rgb(255, 255, 255)"
+      }
+    ],
+    "buttonHeights": [
+      36,
+      40,
+      44
+    ],
+    "buttonRadii": [
+      "0px",
+      "3.35544e+07px",
+      "8px",
+      "4px"
+    ],
+    "buttonBgs": [
+      "rgb(14, 38, 71)",
+      "rgb(238, 242, 248)",
+      "rgb(21, 128, 61)",
+      "rgb(247, 249, 252)",
+      "oklab(0.999994 0.0000455678 0.0000200868 / 0.9)",
+      "rgba(0, 0, 0, 0)",
+      "rgba(255, 255, 255, 0.08)"
+    ],
+    "cards": [],
+    "lowContrast": [
+      {
+        "text": "Sale",
+        "color": "rgb(14, 38, 71)"
+      },
+      {
+        "text": "Sale",
+        "color": "rgb(8, 24, 46)"
+      },
+      {
+        "text": "LED Bulb 12W",
+        "color": "rgb(14, 38, 71)"
+      },
+      {
+        "text": "LED Bulb 12W",
+        "color": "rgb(14, 38, 71)"
+      },
+      {
+        "text": "Rs. 450",
+        "color": "rgb(75, 85, 99)"
+      }
+    ],
+    "width": 1440,
+    "navHover": {
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "bg": "rgb(245, 162, 24)"
+    }
+  },
+  {
+    "route": "/product/led-bulb-12w",
+    "cta": [],
+    "shopPhotos": [],
+    "mapsLabels": 0,
+    "overflowX": 0,
+    "bodyBg": "rgb(255, 255, 255)",
+    "broken": [],
+    "marquee": {
+      "anim": "marquee",
+      "dur": "32s",
+      "moved": true,
+      "bg": "rgb(8, 24, 46)"
+    },
+    "darkBands": 1,
+    "darkBg": [
+      "rgba(0, 0, 0, 0)"
+    ],
+    "sections": [
+      {
+        "bg": "rgba(0, 0, 0, 0)",
+        "pt": 48,
+        "pb": 0,
+        "h": 554
+      }
+    ],
+    "headings": [
+      {
+        "tag": "H1",
+        "text": "LED Bulb 12W",
+        "size": 30,
+        "weight": "600",
+        "color": "rgb(14, 38, 71)"
+      },
+      {
+        "tag": "H2",
+        "text": "You Might Also Like",
+        "size": 32,
+        "weight": "700",
+        "color": "rgb(14, 38, 71)"
+      }
+    ],
+    "buttonHeights": [
+      40,
+      44,
+      48,
+      112
+    ],
+    "buttonRadii": [
+      "0px",
+      "3.35544e+07px",
+      "8px",
+      "8px 0px 0px 8px",
+      "0px 8px 8px 0px",
+      "12px"
+    ],
+    "buttonBgs": [
+      "rgb(14, 38, 71)",
+      "rgb(238, 242, 248)",
+      "rgb(21, 128, 61)",
+      "rgba(0, 0, 0, 0)",
+      "rgba(255, 255, 255, 0.08)"
+    ],
+    "cards": [],
+    "lowContrast": [
+      {
+        "text": "You Might Also Like",
+        "color": "rgb(14, 38, 71)"
+      },
+      {
+        "text": "LED Panel Light 24W",
+        "color": "rgb(14, 38, 71)"
+      },
+      {
+        "text": "Rs. 1850",
+        "color": "rgb(14, 38, 71)"
+      },
+      {
+        "text": "Ceiling Fan 56 inch",
+        "color": "rgb(14, 38, 71)"
+      },
+      {
+        "text": "Rs. 9500",
+        "color": "rgb(14, 38, 71)"
+      }
+    ],
+    "width": 1440,
+    "navHover": {
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "bg": "rgb(245, 162, 24)"
+    }
+  },
+  {
+    "route": "/contact",
+    "cta": [
+      48,
+      48
+    ],
+    "shopPhotos": [
+      {
+        "src": "/shop-interior-1.webp",
+        "w": 1152,
+        "h": 400,
+        "opacity": "1"
+      }
+    ],
+    "mapsLabels": 1,
+    "overflowX": 0,
+    "bodyBg": "rgb(255, 255, 255)",
+    "broken": [],
+    "marquee": {
+      "anim": "marquee",
+      "dur": "32s",
+      "moved": true,
+      "bg": "rgb(8, 24, 46)"
+    },
+    "darkBands": 4,
+    "darkBg": [
+      "rgba(0, 0, 0, 0)"
+    ],
+    "sections": [
+      {
+        "bg": "rgba(0, 0, 0, 0)",
+        "pt": 40,
+        "pb": 40,
+        "h": 232
+      },
+      {
+        "bg": "rgba(0, 0, 0, 0)",
+        "pt": 64,
+        "pb": 64,
+        "h": 228
+      },
+      {
+        "bg": "rgba(0, 0, 0, 0)",
+        "pt": 64,
+        "pb": 64,
+        "h": 643
+      },
+      {
+        "bg": "rgb(247, 249, 252)",
+        "pt": 64,
+        "pb": 64,
+        "h": 617
+      },
+      {
+        "bg": "rgba(0, 0, 0, 0)",
+        "pt": 64,
+        "pb": 64,
+        "h": 302
+      }
+    ],
+    "headings": [
+      {
+        "tag": "H1",
+        "text": "Contact Us",
+        "size": 30,
+        "weight": "600",
+        "color": "rgb(255, 255, 255)"
+      },
+      {
+        "tag": "H2",
+        "text": "Visit Our Store",
+        "size": 32,
+        "weight": "700",
+        "color": "rgb(14, 38, 71)"
+      },
+      {
+        "tag": "H2",
+        "text": "Common Questions",
+        "size": 32,
+        "weight": "700",
+        "color": "rgb(14, 38, 71)"
+      },
+      {
+        "tag": "H2",
+        "text": "Our Location",
+        "size": 32,
+        "weight": "700",
+        "color": "rgb(14, 38, 71)"
+      },
+      {
+        "tag": "H2",
+        "text": "Ready to Visit?",
+        "size": 32,
+        "weight": "700",
+        "color": "rgb(14, 38, 71)"
+      }
+    ],
+    "buttonHeights": [
+      40,
+      44,
+      48,
+      164,
+      400
+    ],
+    "buttonRadii": [
+      "0px",
+      "3.35544e+07px",
+      "8px",
+      "12px"
+    ],
+    "buttonBgs": [
+      "rgb(14, 38, 71)",
+      "rgb(238, 242, 248)",
+      "rgb(21, 128, 61)",
+      "rgb(255, 255, 255)",
+      "rgba(0, 0, 0, 0)",
+      "rgba(255, 255, 255, 0.08)"
+    ],
+    "cards": [],
+    "lowContrast": [
+      {
+        "text": "Call Us+92 342 9619908",
+        "color": "rgb(14, 38, 71)"
+      },
+      {
+        "text": "Call Us",
+        "color": "rgb(14, 38, 71)"
+      },
+      {
+        "text": "+92 342 9619908",
+        "color": "rgb(75, 85, 99)"
+      },
+      {
+        "text": "WhatsAppChat with us instantly",
+        "color": "rgb(14, 38, 71)"
+      },
+      {
+        "text": "WhatsApp",
+        "color": "rgb(14, 38, 71)"
+      }
+    ],
+    "width": 1440,
+    "navHover": {
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "bg": "rgb(245, 162, 24)"
+    }
+  },
+  {
+    "route": "/favorites",
+    "cta": [
+      48
+    ],
+    "shopPhotos": [],
+    "mapsLabels": 0,
+    "overflowX": 0,
+    "bodyBg": "rgb(255, 255, 255)",
+    "broken": [],
+    "marquee": {
+      "anim": "marquee",
+      "dur": "32s",
+      "moved": true,
+      "bg": "rgb(8, 24, 46)"
+    },
+    "darkBands": 2,
+    "darkBg": [
+      "rgba(0, 0, 0, 0)"
+    ],
+    "sections": [
+      {
+        "bg": "rgba(0, 0, 0, 0)",
+        "pt": 40,
+        "pb": 40,
+        "h": 204
+      },
+      {
+        "bg": "rgba(0, 0, 0, 0)",
+        "pt": 64,
+        "pb": 64,
+        "h": 410
+      }
+    ],
+    "headings": [
+      {
+        "tag": "H1",
+        "text": "Wishlist",
+        "size": 30,
+        "weight": "600",
+        "color": "rgb(255, 255, 255)"
+      },
+      {
+        "tag": "H2",
+        "text": "Your wishlist is empty",
+        "size": 32,
+        "weight": "700",
+        "color": "rgb(14, 38, 71)"
+      }
+    ],
+    "buttonHeights": [
+      40,
+      44,
+      48
+    ],
+    "buttonRadii": [
+      "0px",
+      "3.35544e+07px",
+      "8px"
+    ],
+    "buttonBgs": [
+      "rgb(14, 38, 71)",
+      "rgb(238, 242, 248)",
+      "rgb(21, 128, 61)",
+      "rgba(255, 255, 255, 0.08)"
+    ],
+    "cards": [],
+    "lowContrast": [
+      {
+        "text": "Your wishlist is empty",
+        "color": "rgb(14, 38, 71)"
+      },
+      {
+        "text": "Browse our products and save y",
+        "color": "rgb(75, 85, 99)"
+      }
+    ],
+    "width": 1440,
+    "navHover": {
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "bg": "rgb(245, 162, 24)"
+    }
+  },
+  {
+    "route": "/cart",
+    "cta": [
+      48
+    ],
+    "shopPhotos": [],
+    "mapsLabels": 0,
+    "overflowX": 0,
+    "bodyBg": "rgb(255, 255, 255)",
+    "broken": [],
+    "marquee": {
+      "anim": "marquee",
+      "dur": "32s",
+      "moved": true,
+      "bg": "rgb(8, 24, 46)"
+    },
+    "darkBands": 2,
+    "darkBg": [
+      "rgba(0, 0, 0, 0)"
+    ],
+    "sections": [
+      {
+        "bg": "rgba(0, 0, 0, 0)",
+        "pt": 40,
+        "pb": 40,
+        "h": 204
+      },
+      {
+        "bg": "rgba(0, 0, 0, 0)",
+        "pt": 64,
+        "pb": 64,
+        "h": 390
+      }
+    ],
+    "headings": [
+      {
+        "tag": "H1",
+        "text": "Shopping Cart",
+        "size": 30,
+        "weight": "600",
+        "color": "rgb(255, 255, 255)"
+      },
+      {
+        "tag": "H2",
+        "text": "Your cart is empty",
+        "size": 32,
+        "weight": "700",
+        "color": "rgb(14, 38, 71)"
+      }
+    ],
+    "buttonHeights": [
+      40,
+      44,
+      48
+    ],
+    "buttonRadii": [
+      "0px",
+      "3.35544e+07px",
+      "8px"
+    ],
+    "buttonBgs": [
+      "rgb(14, 38, 71)",
+      "rgb(238, 242, 248)",
+      "rgb(21, 128, 61)",
+      "rgba(255, 255, 255, 0.08)"
+    ],
+    "cards": [],
+    "lowContrast": [
+      {
+        "text": "Your cart is empty",
+        "color": "rgb(14, 38, 71)"
+      },
+      {
+        "text": "Discover our curated collectio",
+        "color": "rgb(75, 85, 99)"
+      }
+    ],
+    "width": 1440,
+    "navHover": {
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "bg": "rgb(245, 162, 24)"
+    }
+  },
+  {
+    "route": "/admin/login",
+    "cta": [],
+    "shopPhotos": [],
+    "mapsLabels": 0,
+    "overflowX": 0,
+    "bodyBg": "rgb(255, 255, 255)",
+    "broken": [],
+    "marquee": {
+      "anim": "marquee",
+      "dur": "32s",
+      "moved": true,
+      "bg": "rgb(8, 24, 46)"
+    },
+    "darkBands": 0,
+    "darkBg": [],
+    "sections": [],
+    "headings": [
+      {
+        "tag": "H1",
+        "text": "Sadaat Electrical Store",
+        "size": 24,
+        "weight": "600",
+        "color": "rgb(255, 255, 255)"
+      },
+      {
+        "tag": "H1",
+        "text": "Admin Portal",
+        "size": 20,
+        "weight": "600",
+        "color": "rgb(14, 38, 71)"
+      },
+      {
+        "tag": "H1",
+        "text": "Welcome Back",
+        "size": 20,
+        "weight": "600",
+        "color": "rgb(14, 38, 71)"
+      }
+    ],
+    "buttonHeights": [
+      16,
+      40,
+      44
+    ],
+    "buttonRadii": [
+      "0px",
+      "3.35544e+07px",
+      "8px"
+    ],
+    "buttonBgs": [
+      "rgb(14, 38, 71)",
+      "rgb(238, 242, 248)",
+      "rgb(21, 128, 61)",
+      "rgba(0, 0, 0, 0)",
+      "rgba(255, 255, 255, 0.08)"
+    ],
+    "cards": [],
+    "lowContrast": [],
+    "width": 1440,
+    "navHover": {
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "bg": "rgb(245, 162, 24)"
+    }
+  },
+  {
+    "route": "/",
+    "cta": [],
+    "shopPhotos": [
+      {
+        "src": "/shop-front.webp",
+        "w": 1400,
+        "h": 358,
+        "opacity": "1"
+      }
+    ],
+    "mapsLabels": 1,
+    "overflowX": 0,
+    "bodyBg": "rgb(255, 255, 255)",
+    "broken": [],
+    "marquee": {
+      "anim": "marquee",
+      "dur": "32s",
+      "moved": true,
+      "bg": "rgb(8, 24, 46)"
+    },
+    "darkBands": 2,
+    "darkBg": [
+      "rgb(8, 24, 46)"
+    ],
+    "sections": [
+      {
+        "bg": "rgb(238, 242, 248)",
+        "pt": 0,
+        "pb": 0,
+        "h": 121
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "pt": 24,
+        "pb": 24,
+        "h": 1028
+      },
+      {
+        "bg": "rgb(247, 249, 252)",
+        "pt": 48,
+        "pb": 48,
+        "h": 960
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "pt": 48,
+        "pb": 48,
+        "h": 994
+      },
+      {
+        "bg": "rgb(247, 249, 252)",
+        "pt": 48,
+        "pb": 48,
+        "h": 1636
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "pt": 48,
+        "pb": 48,
+        "h": 628
+      },
+      {
+        "bg": "rgb(238, 242, 248)",
+        "pt": 48,
+        "pb": 48,
+        "h": 820
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "pt": 48,
+        "pb": 48,
+        "h": 1551
+      },
+      {
+        "bg": "rgb(8, 24, 46)",
+        "pt": 48,
+        "pb": 48,
+        "h": 699
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "pt": 48,
+        "pb": 48,
+        "h": 1024
+      },
+      {
+        "bg": "rgb(247, 249, 252)",
+        "pt": 48,
+        "pb": 48,
+        "h": 991
+      },
+      {
+        "bg": "rgb(14, 38, 71)",
+        "pt": 40,
+        "pb": 40,
+        "h": 267
+      },
+      {
+        "bg": "rgb(247, 249, 252)",
+        "pt": 48,
+        "pb": 48,
+        "h": 860
+      },
+      {
+        "bg": "rgb(8, 24, 46)",
+        "pt": 56,
+        "pb": 56,
+        "h": 579
+      }
+    ],
+    "headings": [
+      {
+        "tag": "H1",
+        "text": "Quality Electrical Products for Your Hom",
+        "size": 30,
+        "weight": "700",
+        "color": "rgb(14, 38, 71)"
+      },
+      {
+        "tag": "H2",
+        "text": "Shop by Category",
+        "size": 26,
+        "weight": "700",
+        "color": "rgb(14, 38, 71)"
+      },
+      {
+        "tag": "H2",
+        "text": "Featured Products",
+        "size": 26,
+        "weight": "700",
+        "color": "rgb(14, 38, 71)"
+      },
+      {
+        "tag": "H2",
+        "text": "Beat the Heat This Summer",
+        "size": 26,
+        "weight": "700",
+        "color": "rgb(14, 38, 71)"
+      },
+      {
+        "tag": "H2",
+        "text": "Explore Our Range",
+        "size": 26,
+        "weight": "700",
+        "color": "rgb(14, 38, 71)"
+      },
+      {
+        "tag": "H2",
+        "text": "Premium Switches and Sockets",
+        "size": 26,
+        "weight": "700",
+        "color": "rgb(255, 255, 255)"
+      },
+      {
+        "tag": "H2",
+        "text": "Why Choose Us",
+        "size": 26,
+        "weight": "700",
+        "color": "rgb(14, 38, 71)"
+      },
+      {
+        "tag": "H2",
+        "text": "Come Visit Our Store",
+        "size": 26,
+        "weight": "700",
+        "color": "rgb(14, 38, 71)"
+      }
+    ],
+    "buttonHeights": [
+      40,
+      44,
+      48,
+      137,
+      207,
+      220,
+      228
+    ],
+    "buttonRadii": [
+      "8px",
+      "0px",
+      "3.35544e+07px",
+      "12px"
+    ],
+    "buttonBgs": [
+      "rgb(238, 242, 248)",
+      "rgb(14, 38, 71)",
+      "rgb(255, 255, 255)",
+      "rgba(0, 0, 0, 0)",
+      "rgb(247, 249, 252)",
+      "rgb(245, 162, 24)",
+      "rgb(21, 128, 61)",
+      "rgba(255, 255, 255, 0.08)"
+    ],
+    "cards": [
+      {
+        "r": "12px",
+        "border": "rgb(220, 227, 238)",
+        "shadow": "rgba(14, 38, 71, 0.08) 0px 4px 20px -2px"
+      },
+      {
+        "r": "12px",
+        "border": "rgb(220, 227, 238)",
+        "shadow": "rgba(14, 38, 71, 0.08) 0px 4px 20px -2px"
+      },
+      {
+        "r": "12px",
+        "border": "rgb(220, 227, 238)",
+        "shadow": "rgba(14, 38, 71, 0.08) 0px 4px 20px -2px"
+      },
+      {
+        "r": "12px",
+        "border": "rgb(220, 227, 238)",
+        "shadow": "rgba(14, 38, 71, 0.08) 0px 4px 20px -2px"
+      },
+      {
+        "r": "12px",
+        "border": "rgb(220, 227, 238)",
+        "shadow": "rgba(14, 38, 71, 0.08) 0px 4px 20px -2px"
+      },
+      {
+        "r": "12px",
+        "border": "rgb(220, 227, 238)",
+        "shadow": "rgba(14, 38, 71, 0.08) 0px 4px 20px -2px"
+      }
+    ],
+    "lowContrast": [
+      {
+        "text": "Call the store",
+        "color": "rgb(8, 24, 46)"
+      }
+    ],
+    "width": 390,
+    "navHover": {
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "bg": "rgb(245, 162, 24)"
+    }
+  },
+  {
+    "route": "/about",
+    "cta": [
+      48,
+      48
+    ],
+    "shopPhotos": [
+      {
+        "src": "/shop-front.webp",
+        "w": 1400,
+        "h": 446,
+        "opacity": "1"
+      },
+      {
+        "src": "/shop-interior-2.webp",
+        "w": 1400,
+        "h": 300,
+        "opacity": "1"
+      },
+      {
+        "src": "/shop-fans.webp",
+        "w": 1400,
+        "h": 343,
+        "opacity": "1"
+      }
+    ],
+    "mapsLabels": 0,
+    "overflowX": 0,
+    "bodyBg": "rgb(255, 255, 255)",
+    "broken": [],
+    "marquee": {
+      "anim": "marquee",
+      "dur": "32s",
+      "moved": true,
+      "bg": "rgb(8, 24, 46)"
+    },
+    "darkBands": 4,
+    "darkBg": [
+      "rgba(0, 0, 0, 0)"
+    ],
+    "sections": [
+      {
+        "bg": "rgba(0, 0, 0, 0)",
+        "pt": 32,
+        "pb": 32,
+        "h": 446
+      },
+      {
+        "bg": "rgba(0, 0, 0, 0)",
+        "pt": 48,
+        "pb": 48,
+        "h": 1001
+      },
+      {
+        "bg": "rgb(247, 249, 252)",
+        "pt": 48,
+        "pb": 48,
+        "h": 762
+      },
+      {
+        "bg": "rgba(0, 0, 0, 0)",
+        "pt": 48,
+        "pb": 48,
+        "h": 454
+      },
+      {
+        "bg": "rgb(247, 249, 252)",
+        "pt": 48,
+        "pb": 48,
+        "h": 955
+      },
+      {
+        "bg": "rgba(0, 0, 0, 0)",
+        "pt": 48,
+        "pb": 48,
+        "h": 439
+      }
+    ],
+    "headings": [
+      {
+        "tag": "H1",
+        "text": "Sadaat Electrical Store",
+        "size": 24,
+        "weight": "600",
+        "color": "rgb(255, 255, 255)"
+      },
+      {
+        "tag": "H2",
+        "text": "Meeting All Your Electrical Needs",
+        "size": 26,
+        "weight": "700",
+        "color": "rgb(14, 38, 71)"
+      },
+      {
+        "tag": "H2",
+        "text": "Everything Electrical, One Place",
+        "size": 26,
+        "weight": "700",
+        "color": "rgb(14, 38, 71)"
+      },
+      {
+        "tag": "H2",
+        "text": "What Our Customers Say",
+        "size": 26,
+        "weight": "700",
+        "color": "rgb(14, 38, 71)"
+      },
+      {
+        "tag": "H2",
+        "text": "The Sadaat Difference",
+        "size": 26,
+        "weight": "700",
+        "color": "rgb(14, 38, 71)"
+      },
+      {
+        "tag": "H2",
+        "text": "Visit Our Store Today",
+        "size": 26,
+        "weight": "700",
+        "color": "rgb(255, 255, 255)"
+      }
+    ],
+    "buttonHeights": [
+      40,
+      44,
+      48
+    ],
+    "buttonRadii": [
+      "8px",
+      "0px",
+      "3.35544e+07px"
+    ],
+    "buttonBgs": [
+      "rgb(238, 242, 248)",
+      "rgb(14, 38, 71)",
+      "rgb(255, 255, 255)",
+      "rgb(21, 128, 61)",
+      "rgba(255, 255, 255, 0.08)"
+    ],
+    "cards": [],
+    "lowContrast": [
+      {
+        "text": "What We Do",
+        "color": "rgb(14, 38, 71)"
+      },
+      {
+        "text": "Meeting All Your Electrical Ne",
+        "color": "rgb(14, 38, 71)"
+      },
+      {
+        "text": "We are here to meet all your e",
+        "color": "rgb(75, 85, 99)"
+      },
+      {
+        "text": "As a trusted local store in Sa",
+        "color": "rgb(75, 85, 99)"
+      },
+      {
+        "text": "Light Bulbs",
+        "color": "rgb(14, 38, 71)"
+      }
+    ],
+    "width": 390,
+    "navHover": {
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "bg": "rgb(245, 162, 24)"
+    }
+  },
+  {
+    "route": "/products",
+    "cta": [],
+    "shopPhotos": [],
+    "mapsLabels": 0,
+    "overflowX": 0,
+    "bodyBg": "rgb(255, 255, 255)",
+    "broken": [],
+    "marquee": {
+      "anim": "marquee",
+      "dur": "32s",
+      "moved": true,
+      "bg": "rgb(8, 24, 46)"
+    },
+    "darkBands": 2,
+    "darkBg": [
+      "rgba(0, 0, 0, 0)"
+    ],
+    "sections": [
+      {
+        "bg": "rgba(0, 0, 0, 0)",
+        "pt": 32,
+        "pb": 32,
+        "h": 148
+      },
+      {
+        "bg": "rgb(247, 249, 252)",
+        "pt": 12,
+        "pb": 12,
+        "h": 117
+      },
+      {
+        "bg": "rgb(255, 255, 255)",
+        "pt": 10,
+        "pb": 10,
+        "h": 59
+      },
+      {
+        "bg": "rgba(0, 0, 0, 0)",
+        "pt": 48,
+        "pb": 48,
+        "h": 771
+      }
+    ],
+    "headings": [
+      {
+        "tag": "H1",
+        "text": "All Products",
+        "size": 24,
+        "weight": "600",
+        "color": "rgb(255, 255, 255)"
+      }
+    ],
+    "buttonHeights": [
+      32,
+      34,
+      40,
+      44
+    ],
+    "buttonRadii": [
+      "8px",
+      "0px",
+      "3.35544e+07px"
+    ],
+    "buttonBgs": [
+      "rgb(238, 242, 248)",
+      "rgb(14, 38, 71)",
+      "rgb(247, 249, 252)",
+      "oklab(0.999994 0.0000455678 0.0000200868 / 0.9)",
+      "rgba(0, 0, 0, 0)",
+      "rgba(255, 255, 255, 0.08)"
+    ],
+    "cards": [],
+    "lowContrast": [
+      {
+        "text": "Sale",
+        "color": "rgb(14, 38, 71)"
+      },
+      {
+        "text": "Sale",
+        "color": "rgb(8, 24, 46)"
+      },
+      {
+        "text": "LED Bulb 12W",
+        "color": "rgb(14, 38, 71)"
+      },
+      {
+        "text": "LED Bulb 12W",
+        "color": "rgb(14, 38, 71)"
+      },
+      {
+        "text": "Rs. 450",
+        "color": "rgb(75, 85, 99)"
+      }
+    ],
+    "width": 390,
+    "navHover": {
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "bg": "rgb(245, 162, 24)"
+    }
+  },
+  {
+    "route": "/product/led-bulb-12w",
+    "cta": [],
+    "shopPhotos": [],
+    "mapsLabels": 0,
+    "overflowX": 0,
+    "bodyBg": "rgb(255, 255, 255)",
+    "broken": [],
+    "marquee": {
+      "anim": "marquee",
+      "dur": "32s",
+      "moved": true,
+      "bg": "rgb(8, 24, 46)"
+    },
+    "darkBands": 1,
+    "darkBg": [
+      "rgba(0, 0, 0, 0)"
+    ],
+    "sections": [
+      {
+        "bg": "rgba(0, 0, 0, 0)",
+        "pt": 40,
+        "pb": 0,
+        "h": 672
+      }
+    ],
+    "headings": [
+      {
+        "tag": "H1",
+        "text": "LED Bulb 12W",
+        "size": 24,
+        "weight": "600",
+        "color": "rgb(14, 38, 71)"
+      },
+      {
+        "tag": "H2",
+        "text": "You Might Also Like",
+        "size": 26,
+        "weight": "700",
+        "color": "rgb(14, 38, 71)"
+      }
+    ],
+    "buttonHeights": [
+      40,
+      44,
+      48,
+      65
+    ],
+    "buttonRadii": [
+      "8px",
+      "0px",
+      "3.35544e+07px",
+      "8px 0px 0px 8px",
+      "0px 8px 8px 0px",
+      "12px"
+    ],
+    "buttonBgs": [
+      "rgb(238, 242, 248)",
+      "rgb(14, 38, 71)",
+      "rgba(0, 0, 0, 0)",
+      "rgb(21, 128, 61)",
+      "rgba(255, 255, 255, 0.08)"
+    ],
+    "cards": [],
+    "lowContrast": [
+      {
+        "text": "You Might Also Like",
+        "color": "rgb(14, 38, 71)"
+      },
+      {
+        "text": "LED Panel Light 24W",
+        "color": "rgb(14, 38, 71)"
+      },
+      {
+        "text": "Rs. 1850",
+        "color": "rgb(14, 38, 71)"
+      },
+      {
+        "text": "Ceiling Fan 56 inch",
+        "color": "rgb(14, 38, 71)"
+      },
+      {
+        "text": "Rs. 9500",
+        "color": "rgb(14, 38, 71)"
+      }
+    ],
+    "width": 390,
+    "navHover": {
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "bg": "rgb(245, 162, 24)"
+    }
+  },
+  {
+    "route": "/contact",
+    "cta": [
+      48,
+      48
+    ],
+    "shopPhotos": [
+      {
+        "src": "/shop-interior-1.webp",
+        "w": 1152,
+        "h": 250,
+        "opacity": "1"
+      }
+    ],
+    "mapsLabels": 1,
+    "overflowX": 0,
+    "bodyBg": "rgb(255, 255, 255)",
+    "broken": [],
+    "marquee": {
+      "anim": "marquee",
+      "dur": "32s",
+      "moved": true,
+      "bg": "rgb(8, 24, 46)"
+    },
+    "darkBands": 4,
+    "darkBg": [
+      "rgba(0, 0, 0, 0)"
+    ],
+    "sections": [
+      {
+        "bg": "rgba(0, 0, 0, 0)",
+        "pt": 32,
+        "pb": 32,
+        "h": 236
+      },
+      {
+        "bg": "rgba(0, 0, 0, 0)",
+        "pt": 48,
+        "pb": 48,
+        "h": 564
+      },
+      {
+        "bg": "rgba(0, 0, 0, 0)",
+        "pt": 48,
+        "pb": 48,
+        "h": 1110
+      },
+      {
+        "bg": "rgb(247, 249, 252)",
+        "pt": 48,
+        "pb": 48,
+        "h": 428
+      },
+      {
+        "bg": "rgba(0, 0, 0, 0)",
+        "pt": 48,
+        "pb": 48,
+        "h": 287
+      }
+    ],
+    "headings": [
+      {
+        "tag": "H1",
+        "text": "Contact Us",
+        "size": 24,
+        "weight": "600",
+        "color": "rgb(255, 255, 255)"
+      },
+      {
+        "tag": "H2",
+        "text": "Visit Our Store",
+        "size": 26,
+        "weight": "700",
+        "color": "rgb(14, 38, 71)"
+      },
+      {
+        "tag": "H2",
+        "text": "Common Questions",
+        "size": 26,
+        "weight": "700",
+        "color": "rgb(14, 38, 71)"
+      },
+      {
+        "tag": "H2",
+        "text": "Our Location",
+        "size": 26,
+        "weight": "700",
+        "color": "rgb(14, 38, 71)"
+      },
+      {
+        "tag": "H2",
+        "text": "Ready to Visit?",
+        "size": 26,
+        "weight": "700",
+        "color": "rgb(14, 38, 71)"
+      }
+    ],
+    "buttonHeights": [
+      40,
+      44,
+      48,
+      164,
+      250
+    ],
+    "buttonRadii": [
+      "8px",
+      "0px",
+      "3.35544e+07px",
+      "12px"
+    ],
+    "buttonBgs": [
+      "rgb(238, 242, 248)",
+      "rgb(14, 38, 71)",
+      "rgb(255, 255, 255)",
+      "rgba(0, 0, 0, 0)",
+      "rgb(21, 128, 61)",
+      "rgba(255, 255, 255, 0.08)"
+    ],
+    "cards": [],
+    "lowContrast": [
+      {
+        "text": "Call Us+92 342 9619908",
+        "color": "rgb(14, 38, 71)"
+      },
+      {
+        "text": "Call Us",
+        "color": "rgb(14, 38, 71)"
+      },
+      {
+        "text": "+92 342 9619908",
+        "color": "rgb(75, 85, 99)"
+      },
+      {
+        "text": "WhatsAppChat with us instantly",
+        "color": "rgb(14, 38, 71)"
+      },
+      {
+        "text": "WhatsApp",
+        "color": "rgb(14, 38, 71)"
+      }
+    ],
+    "width": 390,
+    "navHover": {
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "bg": "rgb(245, 162, 24)"
+    }
+  },
+  {
+    "route": "/favorites",
+    "cta": [
+      48
+    ],
+    "shopPhotos": [],
+    "mapsLabels": 0,
+    "overflowX": 0,
+    "bodyBg": "rgb(255, 255, 255)",
+    "broken": [],
+    "marquee": {
+      "anim": "marquee",
+      "dur": "32s",
+      "moved": true,
+      "bg": "rgb(8, 24, 46)"
+    },
+    "darkBands": 2,
+    "darkBg": [
+      "rgba(0, 0, 0, 0)"
+    ],
+    "sections": [
+      {
+        "bg": "rgba(0, 0, 0, 0)",
+        "pt": 32,
+        "pb": 32,
+        "h": 184
+      },
+      {
+        "bg": "rgba(0, 0, 0, 0)",
+        "pt": 48,
+        "pb": 48,
+        "h": 371
+      }
+    ],
+    "headings": [
+      {
+        "tag": "H1",
+        "text": "Wishlist",
+        "size": 24,
+        "weight": "600",
+        "color": "rgb(255, 255, 255)"
+      },
+      {
+        "tag": "H2",
+        "text": "Your wishlist is empty",
+        "size": 26,
+        "weight": "700",
+        "color": "rgb(14, 38, 71)"
+      }
+    ],
+    "buttonHeights": [
+      40,
+      44,
+      48
+    ],
+    "buttonRadii": [
+      "8px",
+      "0px",
+      "3.35544e+07px"
+    ],
+    "buttonBgs": [
+      "rgb(238, 242, 248)",
+      "rgb(14, 38, 71)",
+      "rgba(255, 255, 255, 0.08)"
+    ],
+    "cards": [],
+    "lowContrast": [
+      {
+        "text": "Your wishlist is empty",
+        "color": "rgb(14, 38, 71)"
+      },
+      {
+        "text": "Browse our products and save y",
+        "color": "rgb(75, 85, 99)"
+      }
+    ],
+    "width": 390,
+    "navHover": {
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "bg": "rgb(245, 162, 24)"
+    }
+  },
+  {
+    "route": "/cart",
+    "cta": [
+      48
+    ],
+    "shopPhotos": [],
+    "mapsLabels": 0,
+    "overflowX": 0,
+    "bodyBg": "rgb(255, 255, 255)",
+    "broken": [],
+    "marquee": {
+      "anim": "marquee",
+      "dur": "32s",
+      "moved": true,
+      "bg": "rgb(8, 24, 46)"
+    },
+    "darkBands": 2,
+    "darkBg": [
+      "rgba(0, 0, 0, 0)"
+    ],
+    "sections": [
+      {
+        "bg": "rgba(0, 0, 0, 0)",
+        "pt": 32,
+        "pb": 32,
+        "h": 184
+      },
+      {
+        "bg": "rgba(0, 0, 0, 0)",
+        "pt": 48,
+        "pb": 48,
+        "h": 371
+      }
+    ],
+    "headings": [
+      {
+        "tag": "H1",
+        "text": "Shopping Cart",
+        "size": 24,
+        "weight": "600",
+        "color": "rgb(255, 255, 255)"
+      },
+      {
+        "tag": "H2",
+        "text": "Your cart is empty",
+        "size": 26,
+        "weight": "700",
+        "color": "rgb(14, 38, 71)"
+      }
+    ],
+    "buttonHeights": [
+      40,
+      44,
+      48
+    ],
+    "buttonRadii": [
+      "8px",
+      "0px",
+      "3.35544e+07px"
+    ],
+    "buttonBgs": [
+      "rgb(238, 242, 248)",
+      "rgb(14, 38, 71)",
+      "rgba(255, 255, 255, 0.08)"
+    ],
+    "cards": [],
+    "lowContrast": [
+      {
+        "text": "Your cart is empty",
+        "color": "rgb(14, 38, 71)"
+      },
+      {
+        "text": "Discover our curated collectio",
+        "color": "rgb(75, 85, 99)"
+      }
+    ],
+    "width": 390,
+    "navHover": {
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "bg": "rgb(245, 162, 24)"
+    }
+  },
+  {
+    "route": "/admin/login",
+    "cta": [],
+    "shopPhotos": [],
+    "mapsLabels": 0,
+    "overflowX": 0,
+    "bodyBg": "rgb(255, 255, 255)",
+    "broken": [],
+    "marquee": {
+      "anim": "marquee",
+      "dur": "32s",
+      "moved": true,
+      "bg": "rgb(8, 24, 46)"
+    },
+    "darkBands": 0,
+    "darkBg": [],
+    "sections": [],
+    "headings": [
+      {
+        "tag": "H1",
+        "text": "Sadaat Electrical Store",
+        "size": 24,
+        "weight": "600",
+        "color": "rgb(255, 255, 255)"
+      },
+      {
+        "tag": "H1",
+        "text": "Admin Portal",
+        "size": 20,
+        "weight": "600",
+        "color": "rgb(14, 38, 71)"
+      },
+      {
+        "tag": "H1",
+        "text": "Welcome Back",
+        "size": 20,
+        "weight": "600",
+        "color": "rgb(14, 38, 71)"
+      }
+    ],
+    "buttonHeights": [
+      16,
+      40,
+      44
+    ],
+    "buttonRadii": [
+      "8px",
+      "0px",
+      "3.35544e+07px"
+    ],
+    "buttonBgs": [
+      "rgb(238, 242, 248)",
+      "rgb(14, 38, 71)",
+      "rgba(0, 0, 0, 0)",
+      "rgba(255, 255, 255, 0.08)"
+    ],
+    "cards": [],
+    "lowContrast": [],
+    "width": 390,
+    "navHover": {
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "bg": "rgb(245, 162, 24)"
+    }
+  }
+]

@@ -15,26 +15,59 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     
     <!-- SEO Meta Tags -->
-    <meta name="description" content="Sadaat Electrical Store - Your trusted source for quality electrical products and accessories." />
+    <meta name="description" content="Sadaat Electrical Store, Faizabad Road, Saidu Sharif. Genuine lighting, switches, wiring, fans and home appliances at the best prices. Open 8 AM to 7 PM, Friday closed." />
     <meta name="keywords" content="electrical store, electrical products, appliances, wiring, lighting, Pakistan" />
     <meta name="author" content="Sadaat Electrical Store" />
     <meta name="robots" content="index, follow" />
-    <meta name="theme-color" content="#C9A84C" />
+    <meta name="theme-color" content="#0E2647" />
     
     <!-- Open Graph / Social Media -->
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Sadaat Electrical Store" />
     <meta property="og:title" content="Sadaat Electrical Store" />
-    <meta property="og:description" content="Your trusted source for quality electrical products and accessories." />
-    <meta property="og:image" content="/SADAAT.png" />
+    <meta property="og:description" content="Genuine lighting, switches, wiring, fans and home appliances in Saidu Sharif, Swat. Open 8 AM to 7 PM, Friday closed." />
+    <meta property="og:image" content="/shop-front.webp" />
+    <meta property="og:image:alt" content="The Sadaat Electrical Store shop front in Saidu Sharif" />
+    <meta property="og:locale" content="en_PK" />
     <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Local business data for search engines -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ElectronicsStore",
+        "name": "Sadaat Electrical Store",
+        "image": "/shop-front.webp",
+        "telephone": "+923429619908",
+        "email": "sayyadzada@hotmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Faizabad Rd",
+          "addressLocality": "Saidu Sharif",
+          "addressRegion": "Khyber Pakhtunkhwa",
+          "postalCode": "19130",
+          "addressCountry": "PK"
+        },
+        "geo": { "@type": "GeoCoordinates", "latitude": 34.758801, "longitude": 72.3527794 },
+        "openingHoursSpecification": [
+          { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday"], "opens": "08:00", "closes": "19:00" },
+          { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday", "Sunday"], "opens": "08:00", "closes": "19:00" }
+        ],
+        "priceRange": "Rs"
+      }
+    </script>
 
     <!-- Performance: Preconnect to external domains -->
     <link rel="preconnect" href="https://www.googletagmanager.com" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="preconnect" href="https://res.cloudinary.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet" />
 
-    <title>Sadaat Electrical Store</title>
+    <!-- LCP: preload the first hero image -->
+    <link rel="preload" as="image" href="/images/split_screen_hero.webp" />
+
+    <title>Sadaat Electrical Store | Electrical products in Saidu Sharif, Swat</title>
   </head>
   <body>
     <div id="root"></div>

@@ -6,6 +6,7 @@ import Footer from "./components/Footer";
 import ScrollToTop from "./components/ScrollToTop";
 import BackToTop from "./components/BackToTop";
 import AdPopup from "./components/AdPopup";
+import MobileActionBar from "./components/MobileActionBar";
 
 const Home = lazy(() => import("./pages/Home"));
 const AllProducts = lazy(() => import("./pages/AllProducts"));
@@ -16,17 +17,49 @@ const Favorites = lazy(() => import("./pages/Favorites"));
 const Cart = lazy(() => import("./pages/Cart"));
 const AdminLogin = lazy(() => import("./pages/AdminLogin"));
 const AdminDashboard = lazy(() => import("./pages/AdminDashboard"));
+const NotFound = lazy(() => import("./pages/NotFound"));
+const Privacy = lazy(() => import("./pages/Privacy"));
+const Terms = lazy(() => import("./pages/Terms"));
+
+// Cart and favorites survive a closed tab now. Old session copies still load once.
+function readStoredList(key) {
+  const saved = localStorage.getItem(key) ?? sessionStorage.getItem(key);
+  if (!saved) return [];
+  try {
+    const value = JSON.parse(saved);
+    if (!Array.isArray(value)) return [];
+    if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify(value));
+    sessionStorage.removeItem(key);
+    return value;
+  } catch {
+    return [];
+  }
+}
+
+function PageSkeleton() {
+  return (
+    <div className="max-w-7xl mx-auto px-4 lg:px-6 py-12" aria-busy="true" aria-label="Loading page">
+      <div className="skeleton h-3 w-28 rounded mb-5" />
+      <div className="skeleton h-7 w-64 max-w-full rounded mb-3" />
+      <div className="skeleton h-4 w-80 max-w-full rounded mb-10" />
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        {[0, 1, 2, 3].map((i) => (
+          <div key={i} className="rounded-xl p-3 bg-white" style={{ border: "1px solid #DCE3EE" }}>
+            <div className="skeleton rounded-lg mb-3" style={{ aspectRatio: "1 / 1" }} />
+            <div className="skeleton h-3 w-16 rounded mb-2" />
+            <div className="skeleton h-4 w-full rounded mb-2" />
+            <div className="skeleton h-4 w-20 rounded" />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 function App() {
   const [products, setProducts] = useState([]);
-  const [cart, setCart] = useState(() => {
-    const saved = sessionStorage.getItem("cart");
-    return saved ? JSON.parse(saved) : [];
-  });
-  const [favorites, setFavorites] = useState(() => {
-    const saved = sessionStorage.getItem("favorites");
-    return saved ? JSON.parse(saved) : [];
-  });
+  const [cart, setCart] = useState(() => readStoredList("cart"));
+  const [favorites, setFavorites] = useState(() => readStoredList("favorites"));
 
   // Load products from API (cached in localStorage for 5 minutes)
   useEffect(() => {
@@ -78,11 +111,11 @@ function App() {
   }, []);
 
   useEffect(() => {
-    sessionStorage.setItem("cart", JSON.stringify(cart));
+    localStorage.setItem("cart", JSON.stringify(cart));
   }, [cart]);
 
   useEffect(() => {
-    sessionStorage.setItem("favorites", JSON.stringify(favorites));
+    localStorage.setItem("favorites", JSON.stringify(favorites));
   }, [favorites]);
 
   const handleAddToCart = (product, quantity = 1) => {
@@ -136,14 +169,14 @@ function App() {
   return (
     <>
       <ScrollToTop />
-      <div className="min-h-screen bg-brand-cream">
+      <div className="min-h-screen bg-[#F4F6FA]">
         <Navigation
           cartCount={cart.length}
           favCount={favorites.length}
         />
 
-        <main>
-          <Suspense fallback={<div className="flex justify-center items-center min-h-[60vh]"><div className="w-8 h-8 border-3 rounded-full animate-spin" style={{borderColor: '#e5e7eb', borderTopColor: '#0066B3'}} /></div>}>
+        <main id="main">
+          <Suspense fallback={<PageSkeleton />}>
           <Routes>
             <Route
               path="/"
@@ -179,6 +212,8 @@ function App() {
             />
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contact />} />
+            <Route path="/privacy" element={<Privacy />} />
+            <Route path="/terms" element={<Terms />} />
             <Route
               path="/favorites"
               element={
@@ -204,11 +239,13 @@ function App() {
             />
             <Route path="/admin/login" element={<AdminLogin />} />
             <Route path="/admin/dashboard" element={<AdminDashboard />} />
+            <Route path="*" element={<NotFound />} />
           </Routes>
           </Suspense>
         </main>
 
         <Footer />
+        <MobileActionBar />
         <BackToTop />
         <AdPopup />
       </div>
