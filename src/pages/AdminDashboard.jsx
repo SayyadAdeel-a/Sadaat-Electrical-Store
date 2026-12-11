@@ -184,7 +184,7 @@ export default function AdminDashboard() {
       <main className="max-w-7xl mx-auto px-4 lg:px-6 section-y">
         {/* Stats Cards */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-          <div className="p-4 sm:p-5 rounded-xl" style={{backgroundColor: '#ffffff', border: '1px solid #DCE3EE'}}>
+          <div className="lift p-4 sm:p-5 rounded-xl" style={{backgroundColor: '#ffffff', border: '1px solid #DCE3EE'}}>
             <div className="flex items-center gap-3">
               <div className="w-8 h-8 sm:w-10 sm:h-10 shrink-0 rounded-lg flex items-center justify-center" style={{backgroundColor: 'rgba(14,38,71,0.1)'}}>
                 <svg className="w-5 h-5" style={{color: '#0E2647'}} fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -197,7 +197,7 @@ export default function AdminDashboard() {
               </div>
             </div>
           </div>
-          <div className="p-4 sm:p-5 rounded-xl" style={{backgroundColor: '#ffffff', border: '1px solid #DCE3EE'}}>
+          <div className="lift p-4 sm:p-5 rounded-xl" style={{backgroundColor: '#ffffff', border: '1px solid #DCE3EE'}}>
             <div className="flex items-center gap-3">
               <div className="w-8 h-8 sm:w-10 sm:h-10 shrink-0 rounded-lg flex items-center justify-center" style={{backgroundColor: 'rgba(5,150,105,0.1)'}}>
                 <svg className="w-5 h-5" style={{color: '#059669'}} fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -210,7 +210,7 @@ export default function AdminDashboard() {
               </div>
             </div>
           </div>
-          <div className="p-4 sm:p-5 rounded-xl" style={{backgroundColor: '#ffffff', border: '1px solid #DCE3EE'}}>
+          <div className="lift p-4 sm:p-5 rounded-xl" style={{backgroundColor: '#ffffff', border: '1px solid #DCE3EE'}}>
             <div className="flex items-center gap-3">
               <div className="w-8 h-8 sm:w-10 sm:h-10 shrink-0 rounded-lg flex items-center justify-center" style={{backgroundColor: 'rgba(245,162,24,0.12)'}}>
                 <svg className="w-5 h-5" style={{color: '#B26A00'}} fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -223,7 +223,7 @@ export default function AdminDashboard() {
               </div>
             </div>
           </div>
-          <div className="p-4 sm:p-5 rounded-xl" style={{backgroundColor: '#ffffff', border: '1px solid #DCE3EE'}}>
+          <div className="lift p-4 sm:p-5 rounded-xl" style={{backgroundColor: '#ffffff', border: '1px solid #DCE3EE'}}>
             <div className="flex items-center gap-3">
               <div className="w-8 h-8 sm:w-10 sm:h-10 shrink-0 rounded-lg flex items-center justify-center" style={{backgroundColor: 'rgba(14,38,71,0.1)'}}>
                 <svg className="w-5 h-5" style={{color: '#0E2647'}} fill="none" stroke="currentColor" viewBox="0 0 24 24">

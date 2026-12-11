@@ -27,7 +27,7 @@ export default function AdminLogin() {
   };
 
   return (
-    <div className="min-h-screen flex" style={{backgroundColor: '#F7F9FC'}}>
+    <div className="min-h-screen flex" style={{backgroundColor: '#F4F6FA'}}>
       {/* Left Side - Branding */}
       <div className="hidden lg:flex lg:w-1/2 relative overflow-hidden" style={{background: 'linear-gradient(135deg, #0E2647 0%, #08182E 100%)'}}>
         <div className="absolute inset-0 opacity-20">
@@ -123,8 +123,8 @@ export default function AdminLogin() {
             <button
               type="submit"
               disabled={loading}
-              className="btn-cta w-full gap-2"
-              style={{backgroundColor: '#0E2647', color: '#ffffff'}}
+              className="btn-cta w-full gap-2 bg-[#0E2647] text-white hover:brightness-110"
+              style={{color: '#ffffff'}}
             >
               {loading ? (
                 <>

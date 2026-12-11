@@ -268,10 +268,10 @@ export default function Home({ products, handleAddToCart, toggleFavorite, favori
       <section className="bg-white py-5 lg:py-6">
         <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div
-            className="rounded-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 gap-0 max-lg:[&>*:nth-child(3)]:hidden"
+            className="rounded-2xl overflow-hidden grid grid-cols-2 lg:grid-cols-12 gap-0"
             style={{ border: `1px solid ${LINE}`, backgroundColor: LIGHT, boxShadow: SOFT }}
           >
-            <div className="lg:col-span-5 p-5 sm:p-8 lg:p-8 flex flex-col justify-center items-start gap-3 sm:gap-4">
+            <div className="col-span-2 lg:col-span-5 p-5 sm:p-8 lg:p-8 flex flex-col justify-center items-start gap-3 sm:gap-4">
               <span
                 className="enter inline-flex items-center px-3.5 py-1.5 rounded-full text-[12px] font-semibold tracking-wide"
                 style={{ backgroundColor: "#ffffff", border: `1px solid ${LINE}`, color: INK }}
@@ -328,7 +328,7 @@ export default function Home({ products, handleAddToCart, toggleFavorite, favori
 
             <button
               onClick={() => navigate("/products?category=lighting")}
-              className="lg:col-span-3 relative min-h-[150px] sm:min-h-[220px] lg:min-h-[400px] overflow-hidden group"
+              className="lg:col-span-3 relative min-h-[120px] sm:min-h-[220px] lg:min-h-[400px] overflow-hidden group"
               style={{ borderTop: `1px solid ${LINE}`, backgroundColor: "#ffffff" }}
             >
               <img
@@ -352,7 +352,7 @@ export default function Home({ products, handleAddToCart, toggleFavorite, favori
 
             <button
               onClick={() => navigate("/products?category=switches")}
-              className="lg:col-span-4 relative min-h-[150px] sm:min-h-[220px] lg:min-h-[400px] overflow-hidden group"
+              className="lg:col-span-4 relative min-h-[120px] sm:min-h-[220px] lg:min-h-[400px] overflow-hidden group"
               style={{ borderTop: `1px solid ${LINE}`, backgroundColor: "#ffffff" }}
             >
               <img
@@ -432,10 +432,10 @@ export default function Home({ products, handleAddToCart, toggleFavorite, favori
             {features.map((f, fi) => (
               <article
                 key={f.title}
-                className={`lift bg-white rounded-xl overflow-hidden flex flex-col ${fi === 2 ? "max-lg:hidden" : ""}`}
+                className={`lift bg-white rounded-xl overflow-hidden flex flex-col ${fi === 2 ? "col-span-2 lg:col-span-1" : ""}`}
                 style={{ border: `1px solid ${LINE}`, boxShadow: SOFT }}
               >
-                <div className="zoom relative max-lg:hidden lg:block lg:h-32 overflow-hidden" style={{ backgroundColor: LIGHT }}>
+                <div className="zoom relative h-16 sm:h-28 lg:h-32 overflow-hidden" style={{ backgroundColor: LIGHT }}>
                   <img
                     src={f.image}
                     alt=""
@@ -460,10 +460,10 @@ export default function Home({ products, handleAddToCart, toggleFavorite, favori
                   <h3 className="font-display text-[18px]" style={{ color: INK, fontWeight: 600 }}>
                     {f.title}
                   </h3>
-                  <p className="text-[14px] leading-[22px] line-clamp-2 lg:line-clamp-none" style={{ color: MUTED }}>
+                  <p className="text-[14px] leading-[22px]" style={{ color: MUTED }}>
                     {f.desc}
                   </p>
-                  <p dir="rtl" lang="ur" className="font-urdu text-[12px] lg:text-[14px] text-right max-lg:hidden lg:block" style={{ color: BLUE }}>
+                  <p dir="rtl" lang="ur" className="font-urdu text-[12px] lg:text-[14px] text-right" style={{ color: BLUE }}>
                     {f.urdu}
                   </p>
                   <button

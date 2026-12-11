@@ -1,6 +1,8 @@
 import { useState, useEffect, lazy, Suspense } from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import { fetchProducts } from "./lib/api";
+import { useLocation } from "react-router-dom";
+import { isAdminRoute } from "./lib/admin";
 import Navigation from "./components/Navigation";
 import Footer from "./components/Footer";
 import ScrollToTop from "./components/ScrollToTop";
@@ -57,6 +59,8 @@ function PageSkeleton() {
 }
 
 function App() {
+  const location = useLocation();
+  const adminPage = isAdminRoute(location.pathname);
   const [products, setProducts] = useState([]);
   const [cart, setCart] = useState(() => readStoredList("cart"));
   const [favorites, setFavorites] = useState(() => readStoredList("favorites"));
@@ -169,85 +173,51 @@ function App() {
   return (
     <>
       <ScrollToTop />
-      <div className="min-h-screen bg-[#F4F6FA]">
-        <Navigation
-          cartCount={cart.length}
-          favCount={favorites.length}
-        />
+      <div className={`min-h-screen ${adminPage ? "" : "bg-[#F4F6FA]"}`}>
+        {!adminPage && (
+          <>
+            <Navigation cartCount={cart.length} favCount={favorites.length} />
 
-        <main id="main">
-          <Suspense fallback={<PageSkeleton />}>
-          <Routes>
-            <Route
-              path="/"
-              element={
-                <Home
-                  products={products}
-                  handleAddToCart={handleAddToCart}
-                  toggleFavorite={toggleFavorite}
-                  favorites={favorites}
-                />
-              }
-            />
-            <Route
-              path="/product/:slug"
-              element={
-                <ProductDetail
-                  products={products}
-                  handleAddToCart={handleAddToCart}
-                  toggleFavorite={toggleFavorite}
-                  favorites={favorites}
-                />
-              }
-            />
-            <Route
-              path="/products"
-              element={
-                <AllProducts
-                  handleAddToCart={handleAddToCart}
-                  toggleFavorite={toggleFavorite}
-                  favorites={favorites}
-                />
-              }
-            />
-            <Route path="/about" element={<About />} />
-            <Route path="/contact" element={<Contact />} />
-            <Route path="/privacy" element={<Privacy />} />
-            <Route path="/terms" element={<Terms />} />
-            <Route
-              path="/favorites"
-              element={
-                <Favorites
-                  favorites={favorites}
-                  addToCart={handleAddToCart}
-                  removeFromFavorites={(id) =>
-                    setFavorites(favorites.filter((f) => f.id !== id))
-                  }
-                />
-              }
-            />
-            <Route
-              path="/cart"
-              element={
-                <Cart
-                  cart={cart}
-                  products={products}
-                  removeFromCart={removeFromCart}
-                  updateQuantity={updateCartQuantity}
-                />
-              }
-            />
-            <Route path="/admin/login" element={<AdminLogin />} />
-            <Route path="/admin/dashboard" element={<AdminDashboard />} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-          </Suspense>
-        </main>
+            <main id="main">
+              <Suspense fallback={<PageSkeleton />}>
+                <Routes>
+                  <Route path="/" element={<Home products={products} handleAddToCart={handleAddToCart} toggleFavorite={toggleFavorite} favorites={favorites} />} />
+                  <Route path="/product/:slug" element={<ProductDetail products={products} handleAddToCart={handleAddToCart} toggleFavorite={toggleFavorite} favorites={favorites} />} />
+                  <Route path="/products" element={<AllProducts handleAddToCart={handleAddToCart} toggleFavorite={toggleFavorite} favorites={favorites} />} />
+                  <Route path="/about" element={<About />} />
+                  <Route path="/contact" element={<Contact />} />
+                  <Route path="/privacy" element={<Privacy />} />
+                  <Route path="/terms" element={<Terms />} />
+                  <Route path="/favorites" element={<Favorites favorites={favorites} addToCart={handleAddToCart} removeFromFavorites={(id) => setFavorites(favorites.filter((f) => f.id !== id))} />} />
+                  <Route path="/cart" element={<Cart cart={cart} products={products} removeFromCart={removeFromCart} updateQuantity={updateCartQuantity} />} />
+                  <Route path="/admin/login" element={<AdminLogin />} />
+                  <Route path="/admin/dashboard" element={<AdminDashboard />} />
+                  <Route path="/admin" element={<AdminDashboard />} />
+                  <Route path="*" element={<NotFound />} />
+                </Routes>
+              </Suspense>
+            </main>
 
-        <Footer />
-        <MobileActionBar />
-        <BackToTop />
-        <AdPopup />
+            <Footer />
+            <MobileActionBar />
+            <BackToTop />
+            <AdPopup />
+          </>
+        )}
+
+        {adminPage && (
+          <main id="main">
+            <Suspense fallback={<PageSkeleton />}>
+              <Routes>
+                <Route path="/admin/login" element={<AdminLogin />} />
+                <Route path="/admin/dashboard" element={<AdminDashboard />} />
+                <Route path="/admin" element={<AdminDashboard />} />
+                <Route path="*" element={<NotFound />} />
+                <Route path="/" element={<Home products={products} handleAddToCart={handleAddToCart} toggleFavorite={toggleFavorite} favorites={favorites} />} />
+              </Routes>
+            </Suspense>
+          </main>
+        )}
       </div>
     </>
   );
