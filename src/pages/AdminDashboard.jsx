@@ -209,147 +209,178 @@ export default function AdminDashboard() {
 
   if (!user) return null;
 
+  const BLUE = "#0E2647";
+  const INK = "#0E2647";
+  const MUTED = "#4B5563";
+  const WASH = "#F7F9FC";
+  const LINE = "#DCE3EE";
+  const LIGHT = "#EEF2F8";
+  const GOLD = "#F5A218";
+  const GOLD_DEEP = "#B26A00";
+  const NAVY = "#08182E";
+  const SOFT = "0 4px 20px -2px rgba(14, 38, 71, 0.08)";
+
+  const inputClass =
+    "w-full px-4 py-2.5 rounded-lg text-[14px] focus:outline-none focus:ring-2 focus:ring-[#F5A218] focus:border-transparent";
+  const inputStyle = { border: `1px solid ${LINE}`, backgroundColor: WASH, color: INK };
+  const selectStyle = { border: `1px solid ${LINE}`, backgroundColor: "#ffffff", color: INK };
+  const fileClass =
+    "w-full px-4 py-3 rounded-lg text-[14px] focus:outline-none focus:ring-2 focus:ring-[#F5A218] focus:border-transparent file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-[14px] file:font-semibold";
+
+  const stats = [
+    {
+      label: "Total Products",
+      value: products.length,
+      icon: "M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4",
+      iconColor: BLUE,
+    },
+    {
+      label: "Categories",
+      value: categories.length,
+      icon: "M4 6h16M4 10h16M4 14h16M4 18h16",
+      iconColor: BLUE,
+    },
+    {
+      label: "Total Value",
+      value: `Rs. ${filteredProducts.reduce((sum, p) => sum + p.price, 0).toLocaleString()}`,
+      icon: "M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z",
+      iconColor: GOLD_DEEP,
+    },
+    {
+      label: "Showing",
+      value: filteredProducts.length,
+      icon: "M15 12a3 3 0 11-6 0 3 3 0 016 0zM2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z",
+      iconColor: BLUE,
+    },
+  ];
+
   return (
-    <div className="min-h-screen" style={{backgroundColor: '#F4F6FA'}}>
+    <div className="min-h-screen" style={{ backgroundColor: "#F4F6FA" }}>
       <AdminHeader userEmail={user.email} />
 
-      <main className="max-w-7xl mx-auto px-4 lg:px-6 section-y">
-        {/* Stats Cards */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-          <div className="lift p-4 sm:p-5 rounded-xl" style={{backgroundColor: '#ffffff', border: '1px solid #DCE3EE'}}>
-            <div className="flex items-center gap-3">
-              <div className="w-8 h-8 sm:w-10 sm:h-10 shrink-0 rounded-lg flex items-center justify-center" style={{backgroundColor: 'rgba(14,38,71,0.1)'}}>
-                <svg className="w-5 h-5" style={{color: '#0E2647'}} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
-                </svg>
-              </div>
-              <div>
-                <p className="text-base sm:text-xl font-semibold leading-tight" style={{color: '#0E2647'}}>{products.length}</p>
-                <p className="text-xs" style={{color: '#4B5563'}}>Total Products</p>
-              </div>
-            </div>
+      <main className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-10">
+        {/* Page head */}
+        <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
+          <div className="flex flex-col items-start gap-2">
+            <span
+              className="inline-flex items-center px-3.5 py-1.5 rounded-full text-[12px] font-semibold tracking-wide"
+              style={{ backgroundColor: "#ffffff", border: `1px solid ${LINE}`, color: INK }}
+            >
+              ADMIN DASHBOARD
+            </span>
+            <h1 className="section-title" style={{ color: INK }}>Products</h1>
+            <p className="text-[14px]" style={{ color: MUTED }}>{products.length} total products</p>
           </div>
-          <div className="lift p-4 sm:p-5 rounded-xl" style={{backgroundColor: '#ffffff', border: '1px solid #DCE3EE'}}>
-            <div className="flex items-center gap-3">
-              <div className="w-8 h-8 sm:w-10 sm:h-10 shrink-0 rounded-lg flex items-center justify-center" style={{backgroundColor: 'rgba(5,150,105,0.1)'}}>
-                <svg className="w-5 h-5" style={{color: '#059669'}} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 10h16M4 14h16M4 18h16" />
-                </svg>
-              </div>
-              <div>
-                <p className="text-base sm:text-xl font-semibold leading-tight" style={{color: '#0E2647'}}>{categories.length}</p>
-                <p className="text-xs" style={{color: '#4B5563'}}>Categories</p>
-              </div>
-            </div>
-          </div>
-          <div className="lift p-4 sm:p-5 rounded-xl" style={{backgroundColor: '#ffffff', border: '1px solid #DCE3EE'}}>
-            <div className="flex items-center gap-3">
-              <div className="w-8 h-8 sm:w-10 sm:h-10 shrink-0 rounded-lg flex items-center justify-center" style={{backgroundColor: 'rgba(245,162,24,0.12)'}}>
-                <svg className="w-5 h-5" style={{color: '#B26A00'}} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-              </div>
-              <div>
-                <p className="text-base sm:text-xl font-semibold leading-tight" style={{color: '#0E2647'}}>Rs. {filteredProducts.reduce((sum, p) => sum + p.price, 0).toLocaleString()}</p>
-                <p className="text-xs" style={{color: '#4B5563'}}>Total Value</p>
-              </div>
-            </div>
-          </div>
-          <div className="lift p-4 sm:p-5 rounded-xl" style={{backgroundColor: '#ffffff', border: '1px solid #DCE3EE'}}>
-            <div className="flex items-center gap-3">
-              <div className="w-8 h-8 sm:w-10 sm:h-10 shrink-0 rounded-lg flex items-center justify-center" style={{backgroundColor: 'rgba(14,38,71,0.1)'}}>
-                <svg className="w-5 h-5" style={{color: '#0E2647'}} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                </svg>
-              </div>
-              <div>
-                <p className="text-base sm:text-xl font-semibold leading-tight" style={{color: '#0E2647'}}>{filteredProducts.length}</p>
-                <p className="text-xs" style={{color: '#4B5563'}}>Showing</p>
-              </div>
-            </div>
-          </div>
-        </div>
 
-        {/* Actions bar */}
-        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
-          <div>
-            <h2 className="section-title" style={{color: '#0E2647'}}>Products</h2>
-            <p className="text-sm mt-1" style={{color: '#4B5563'}}>{products.length} total products</p>
-          </div>
-          <button onClick={() => {
-            setShowForm(!showForm); setEditingProduct(null);
-            setFormData({ name: "", price: "", stock: "", category: "lighting", description: "", mainImage: "", thumbnails: [] });
-            setExistingThumbnails([]);
-            setMainImageFile(null); setThumbnailFiles([]); setShowNewCategory(false);
-          }}
-            className={`btn-cta w-full sm:w-auto justify-center flex items-center gap-2 ${showForm ? "bg-brand-blue-light text-muted" : "text-white"}`}
-            style={!showForm ? {backgroundColor: '#0E2647'} : {}}>
-            {showForm ? (
-              <>
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                </svg>
-                Cancel
-              </>
-            ) : (
-              <>
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
-                </svg>
-                Add Product
-              </>
-            )}
-          </button>
+          <div className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
+            <button
+              onClick={() => {
+                setShowForm(!showForm); setEditingProduct(null);
+                setFormData({ name: "", price: "", stock: "", category: "lighting", description: "", mainImage: "", thumbnails: [] });
+                setExistingThumbnails([]);
+                setMainImageFile(null); setThumbnailFiles([]); setShowNewCategory(false);
+              }}
+              className="press w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 min-h-12 rounded-lg text-[14px] font-semibold hover:brightness-110"
+              style={showForm
+                ? { backgroundColor: "#ffffff", border: `1px solid ${LINE}`, color: INK }
+                : { backgroundColor: BLUE, color: "#ffffff" }}
+            >
+              {showForm ? (
+                <>
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                  Cancel
+                </>
+              ) : (
+                <>
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
+                  </svg>
+                  Add Product
+                </>
+              )}
+            </button>
 
-          <label className={`btn-cta w-full sm:w-auto justify-center flex items-center gap-2 cursor-pointer ${csvBusy ? "opacity-50 pointer-events-none" : ""}`}
-            style={{backgroundColor: '#F5A218', color: '#08182E'}}>
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
-            </svg>
-            {csvBusy ? "Uploading..." : "Upload CSV"}
-            <input type="file" accept=".csv" className="sr-only" onChange={handleCsvUpload} disabled={csvBusy} />
-          </label>
+            <label
+              className={`press w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 min-h-12 rounded-lg text-[14px] font-semibold cursor-pointer hover:brightness-110 ${csvBusy ? "opacity-50 pointer-events-none" : ""}`}
+              style={{ backgroundColor: GOLD, color: NAVY }}
+            >
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+              </svg>
+              {csvBusy ? "Uploading..." : "Upload CSV"}
+              <input type="file" accept=".csv" className="sr-only" onChange={handleCsvUpload} disabled={csvBusy} />
+            </label>
+          </div>
         </div>
 
         {csvStatus && (
-          <p className="text-sm rounded-lg px-4 py-3 mb-6"
-            style={{backgroundColor: csvStatus.ok ? '#D1FAE5' : '#FEF2F2', color: csvStatus.ok ? '#059669' : '#DC2626'}}>
+          <p
+            className="text-[14px] font-semibold rounded-xl px-4 py-3 mb-6"
+            style={{
+              backgroundColor: csvStatus.ok ? "#D1FAE5" : "#FEF2F2",
+              border: `1px solid ${csvStatus.ok ? "#A7E8C8" : "#EFC4C4"}`,
+              color: csvStatus.ok ? "#059669" : "#DC2626",
+            }}
+          >
             {csvStatus.message}
           </p>
         )}
 
+        {/* Stats Cards */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6">
+          {stats.map((stat) => (
+            <div
+              key={stat.label}
+              className="lift bg-white rounded-xl p-4 flex flex-col items-start gap-2"
+              style={{ border: `1px solid ${LINE}`, boxShadow: SOFT }}
+            >
+              <span
+                className="w-10 h-10 rounded-full flex items-center justify-center"
+                style={{ backgroundColor: LIGHT, color: stat.iconColor }}
+              >
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">
+                  <path strokeLinecap="round" strokeLinejoin="round" d={stat.icon} />
+                </svg>
+              </span>
+              <p className="font-display text-[18px] sm:text-[20px] tabular-nums leading-tight" style={{ color: INK, fontWeight: 600 }}>
+                {stat.value}
+              </p>
+              <p className="text-[14px]" style={{ color: MUTED }}>{stat.label}</p>
+            </div>
+          ))}
+        </div>
+
         {/* Form */}
         {showForm && (
-          <div className="p-4 sm:p-6 rounded-xl mb-6" style={{backgroundColor: '#ffffff', border: '1px solid #DCE3EE'}}>
-            <h3 className="text-lg font-semibold mb-5" style={{color: '#0E2647'}}>{editingProduct ? "Edit Product" : "New Product"}</h3>
+          <div className="bg-white rounded-xl p-4 sm:p-5 lg:p-6 mb-6" style={{ border: `1px solid ${LINE}`, boxShadow: SOFT }}>
+            <h2 className="font-display text-[18px] mb-5" style={{ color: INK, fontWeight: 600 }}>
+              {editingProduct ? "Edit Product" : "New Product"}
+            </h2>
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold tracking-wider uppercase mb-2" style={{color: '#4B5563'}}>Product Name</label>
+                  <label className="block text-[12px] font-semibold mb-2" style={{ color: MUTED }}>Product Name</label>
                   <input type="text" name="name" value={formData.name} onChange={handleInputChange}
-                    className="w-full px-4 py-3 border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-ink focus:border-transparent"
-                    style={{borderColor: '#DCE3EE'}} required />
+                    className={inputClass} style={inputStyle} required />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold tracking-wider uppercase mb-2" style={{color: '#4B5563'}}>Price (Rs.)</label>
+                  <label className="block text-[12px] font-semibold mb-2" style={{ color: MUTED }}>Price (Rs.)</label>
                   <input type="number" name="price" value={formData.price} onChange={handleInputChange}
-                    className="w-full px-4 py-3 border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-ink focus:border-transparent"
-                    style={{borderColor: '#DCE3EE'}} required />
+                    className={inputClass} style={inputStyle} required />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold tracking-wider uppercase mb-2" style={{color: '#4B5563'}}>Stock</label>
+                  <label className="block text-[12px] font-semibold mb-2" style={{ color: MUTED }}>Stock</label>
                   <input type="number" name="stock" value={formData.stock} onChange={handleInputChange} min="0"
-                    className="w-full px-4 py-3 border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-ink focus:border-transparent"
-                    style={{borderColor: '#DCE3EE'}} placeholder="0" />
+                    className={inputClass} style={inputStyle} placeholder="0" />
                 </div>
                 <div className="md:col-span-3">
-                  <label className="block text-xs font-semibold tracking-wider uppercase mb-2" style={{color: '#4B5563'}}>Category</label>
+                  <label className="block text-[12px] font-semibold mb-2" style={{ color: MUTED }}>Category</label>
                   {!showNewCategory ? (
                     <div className="flex gap-2">
                       <select name="category" value={formData.category} onChange={handleInputChange}
-                        className="flex-1 px-4 py-3 border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-ink focus:border-transparent"
-                        style={{borderColor: '#DCE3EE', backgroundColor: '#ffffff'}}>
+                        className={`${inputClass} flex-1`} style={selectStyle}>
                         {apiCategories.map(c => (
                           <option key={c.slug || c.name} value={c.slug || c.name}>
                             {c.name.charAt(0).toUpperCase() + c.name.slice(1)}
@@ -357,8 +388,8 @@ export default function AdminDashboard() {
                         ))}
                       </select>
                       <button type="button" onClick={() => { setShowNewCategory(true); setFormData({ ...formData, category: '' }); }}
-                        className="px-3 py-3 text-xs font-semibold rounded-lg border transition-colors hover:bg-wash whitespace-nowrap"
-                        style={{borderColor: '#DCE3EE', color: '#0E2647'}}>
+                        className="press inline-flex items-center px-4 min-h-11 rounded-lg text-[14px] font-semibold whitespace-nowrap hover:bg-brand-gold-soft"
+                        style={{ backgroundColor: "#ffffff", border: `1px solid ${LINE}`, color: INK }}>
                         + New
                       </button>
                     </div>
@@ -366,36 +397,36 @@ export default function AdminDashboard() {
                     <div className="flex gap-2">
                       <input type="text" name="category" value={formData.category} onChange={handleInputChange}
                         placeholder="Enter new category name"
-                        className="flex-1 px-4 py-3 border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-ink focus:border-transparent"
-                        style={{borderColor: '#DCE3EE'}} required />
+                        className={`${inputClass} flex-1`} style={inputStyle} required />
                       <button type="button" onClick={() => { setShowNewCategory(false); setFormData({ ...formData, category: apiCategories[0]?.slug || 'lighting' }); }}
-                        className="px-3 py-3 text-xs font-semibold rounded-lg border transition-colors hover:bg-wash whitespace-nowrap"
-                        style={{borderColor: '#DCE3EE', color: '#4B5563'}}>
+                        className="press inline-flex items-center px-4 min-h-11 rounded-lg text-[14px] font-semibold whitespace-nowrap hover:bg-[#EEF2F8]"
+                        style={{ backgroundColor: "#ffffff", border: `1px solid ${LINE}`, color: MUTED }}>
                         Cancel
                       </button>
                     </div>
                   )}
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold tracking-wider uppercase mb-2" style={{color: '#4B5563'}}>Main Image</label>
+                  <label className="block text-[12px] font-semibold mb-2" style={{ color: MUTED }}>Main Image</label>
                   <input type="file" accept="image/*" onChange={handleMainImageChange}
-                    className="w-full px-4 py-3 border rounded-lg text-sm focus:outline-none file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-brand-blue-light file:text-ink hover:file:bg-[#DCE3EE]"
-                    style={{borderColor: '#DCE3EE'}} />
-                  {formData.mainImage && <img src={formData.mainImage} alt="Preview" className="mt-3 w-20 h-20 object-cover rounded-lg" />}
+                    className={`${fileClass} file:bg-[#EEF2F8] file:text-[#0E2647] hover:file:bg-[#DCE3EE]`}
+                    style={inputStyle} />
+                  {formData.mainImage && <img src={formData.mainImage} alt="Preview" className="mt-3 w-20 h-20 object-cover rounded-lg" style={{ border: `1px solid ${LINE}` }} />}
                 </div>
               </div>
               <div>
-                <label className="block text-xs font-semibold tracking-wider uppercase mb-2" style={{color: '#4B5563'}}>Additional Images (max 5)</label>
+                <label className="block text-[12px] font-semibold mb-2" style={{ color: MUTED }}>Additional Images (max 5)</label>
                 <input type="file" accept="image/*" multiple onChange={handleThumbnailChange}
-                  className="w-full px-4 py-3 border rounded-lg text-sm focus:outline-none file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-brand-blue-light file:text-ink hover:file:bg-[#DCE3EE]"
-                  style={{borderColor: '#DCE3EE'}} />
+                  className={`${fileClass} file:bg-[#EEF2F8] file:text-[#0E2647] hover:file:bg-[#DCE3EE]`}
+                  style={inputStyle} />
                 {existingThumbnails.length > 0 && (
                   <div className="flex gap-2 mt-3 flex-wrap">
                     {existingThumbnails.map((url, idx) => (
                       <div key={url} className="relative group">
-                        <img src={url} alt="" className="w-16 h-16 object-cover rounded-lg" />
-                        <button type="button" onClick={() => setExistingThumbnails(prev => prev.filter((_, i) => i !== idx))}
-                          className="absolute -top-2 -right-2 w-6 h-6 bg-error text-white rounded-full flex items-center justify-center text-sm opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity">×</button>
+                        <img src={url} alt="" className="w-16 h-16 object-cover rounded-lg" style={{ border: `1px solid ${LINE}` }} />
+                        <button type="button" onClick={() => setExistingThumbnails(prev => prev.filter((_, i) => i !== idx))} aria-label="Remove image"
+                          className="absolute -top-2 -right-2 w-7 h-7 text-white rounded-full flex items-center justify-center text-sm opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity"
+                          style={{ backgroundColor: "#DC2626", border: "2px solid #ffffff" }}>×</button>
                       </div>
                     ))}
                   </div>
@@ -404,23 +435,23 @@ export default function AdminDashboard() {
                   <div className="flex gap-2 mt-3 flex-wrap">
                     {thumbnailFiles.map((thumb, idx) => (
                       <div key={thumb.preview} className="relative group">
-                        <img src={thumb.preview} alt="" className="w-16 h-16 object-cover rounded-lg" />
-                        <button type="button" onClick={() => removeThumbnail(idx)}
-                          className="absolute -top-2 -right-2 w-6 h-6 bg-error text-white rounded-full flex items-center justify-center text-sm opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity">×</button>
+                        <img src={thumb.preview} alt="" className="w-16 h-16 object-cover rounded-lg" style={{ border: `1px solid ${LINE}` }} />
+                        <button type="button" onClick={() => removeThumbnail(idx)} aria-label="Remove image"
+                          className="absolute -top-2 -right-2 w-7 h-7 text-white rounded-full flex items-center justify-center text-sm opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity"
+                          style={{ backgroundColor: "#DC2626", border: "2px solid #ffffff" }}>×</button>
                       </div>
                     ))}
                   </div>
                 )}
               </div>
               <div>
-                <label className="block text-xs font-semibold tracking-wider uppercase mb-2" style={{color: '#4B5563'}}>Description</label>
+                <label className="block text-[12px] font-semibold mb-2" style={{ color: MUTED }}>Description</label>
                 <textarea name="description" value={formData.description} onChange={handleInputChange} rows="3"
-                  className="w-full px-4 py-3 border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-ink focus:border-transparent"
-                  style={{borderColor: '#DCE3EE'}} />
+                  className={inputClass} style={inputStyle} />
               </div>
               <button type="submit" disabled={loading || uploading}
-                className="btn-cta w-full sm:w-auto text-white"
-                style={{backgroundColor: '#0E2647'}}>
+                className="press w-full sm:w-auto inline-flex items-center justify-center px-6 min-h-12 rounded-lg text-[14px] font-semibold text-white hover:brightness-110"
+                style={{ backgroundColor: BLUE }}>
                 {loading ? "Saving..." : uploading ? "Uploading..." : editingProduct ? "Update Product" : "Create Product"}
               </button>
             </form>
@@ -431,15 +462,15 @@ export default function AdminDashboard() {
         <div className="flex flex-col sm:flex-row gap-3 mb-6">
           <div className="relative flex-1 max-w-sm">
             <input type="text" placeholder="Search products..." value={searchQuery} onChange={e => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-3 border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-ink focus:border-transparent"
-              style={{borderColor: '#DCE3EE', backgroundColor: '#ffffff'}} />
-            <svg className="absolute left-3 top-3.5 w-4 h-4" style={{color: '#8695A5'}} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              className="w-full pl-11 pr-4 py-2.5 rounded-lg text-[14px] focus:outline-none focus:ring-2 focus:ring-[#F5A218] focus:border-transparent"
+              style={inputStyle} />
+            <svg className="absolute left-4 top-3.5 w-5 h-5 pointer-events-none" style={{ color: MUTED }} fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
             </svg>
           </div>
           <select value={categoryFilter} onChange={e => setCategoryFilter(e.target.value)}
-            className="px-4 py-3 border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-ink focus:border-transparent"
-            style={{borderColor: '#DCE3EE', backgroundColor: '#ffffff'}}>
+            className="px-4 py-2.5 rounded-lg text-[14px] focus:outline-none focus:ring-2 focus:ring-[#F5A218] focus:border-transparent"
+            style={selectStyle}>
             <option value="all">All Categories</option>
             {categories.map(c => <option key={c} value={c}>{c.charAt(0).toUpperCase() + c.slice(1)}</option>)}
           </select>
@@ -448,20 +479,20 @@ export default function AdminDashboard() {
         {/* Products table */}
         {loading ? (
           <div className="text-center py-8">
-            <div className="w-8 h-8 border-3 rounded-full animate-spin mx-auto" style={{borderColor: '#DCE3EE', borderTopColor: '#0E2647'}} />
-            <p className="text-sm mt-4" style={{color: '#4B5563'}}>Loading products...</p>
+            <div className="w-8 h-8 border-2 rounded-full animate-spin mx-auto" style={{ borderColor: LINE, borderTopColor: BLUE }} />
+            <p className="text-[14px] mt-4" style={{ color: MUTED }}>Loading products...</p>
           </div>
         ) : (
-          <div className="rounded-xl overflow-hidden" style={{backgroundColor: '#ffffff', border: '1px solid #DCE3EE'}}>
+          <div className="bg-white rounded-xl overflow-hidden" style={{ border: `1px solid ${LINE}`, boxShadow: SOFT }}>
             <div className="overflow-x-auto">
-              <table className="w-full text-sm">
+              <table className="w-full text-[14px]">
                 <thead>
-                  <tr style={{backgroundColor: '#F7F9FC', borderBottom: '1px solid #DCE3EE'}}>
-                    <th className="text-left p-2 sm:p-4 text-xs font-semibold tracking-wider uppercase" style={{color: '#4B5563'}}>Product</th>
-                    <th className="text-left p-2 sm:p-4 text-xs font-semibold tracking-wider uppercase hidden sm:table-cell" style={{color: '#4B5563'}}>Category</th>
-                    <th className="text-left p-2 sm:p-4 text-xs font-semibold tracking-wider uppercase hidden md:table-cell" style={{color: '#4B5563'}}>Stock</th>
-                    <th className="text-left p-2 sm:p-4 text-xs font-semibold tracking-wider uppercase" style={{color: '#4B5563'}}>Price</th>
-                    <th className="text-right p-2 sm:p-4 text-xs font-semibold tracking-wider uppercase" style={{color: '#4B5563'}}>Actions</th>
+                  <tr style={{ backgroundColor: LIGHT, borderBottom: `1px solid ${LINE}` }}>
+                    <th className="text-left p-2 sm:p-4 text-[12px] font-semibold" style={{ color: MUTED }}>Product</th>
+                    <th className="text-left p-2 sm:p-4 text-[12px] font-semibold hidden sm:table-cell" style={{ color: MUTED }}>Category</th>
+                    <th className="text-left p-2 sm:p-4 text-[12px] font-semibold hidden md:table-cell" style={{ color: MUTED }}>Stock</th>
+                    <th className="text-left p-2 sm:p-4 text-[12px] font-semibold" style={{ color: MUTED }}>Price</th>
+                    <th className="text-right p-2 sm:p-4 text-[12px] font-semibold" style={{ color: MUTED }}>Actions</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -470,59 +501,65 @@ export default function AdminDashboard() {
                     const isOutOfStock = stock === 0;
                     const isLowStock = stock > 0 && stock <= 5;
                     return (
-                      <tr key={product.id} className="transition-colors hover:bg-wash" style={{borderBottom: '1px solid #EEF2F8'}}>
-                      <td className="p-2 sm:p-4">
-                        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-                          {product.mainImage && <img src={product.mainImage} alt="" className="w-9 h-9 sm:w-12 sm:h-12 shrink-0 object-cover rounded-lg" />}
-                          <span className="font-medium truncate max-w-[96px] sm:max-w-[200px] min-w-0" style={{color: '#0E2647'}}>{product.name}</span>
-                        </div>
-                      </td>
-                      <td className="p-2 sm:p-4 hidden sm:table-cell">
-                        <span className="px-3 py-1 text-xs font-medium rounded-full capitalize" style={{backgroundColor: 'rgba(14,38,71,0.1)', color: '#0E2647'}}>{product.category}</span>
-                      </td>
-                      <td className="p-2 sm:p-4 hidden md:table-cell">
-                        {isOutOfStock ? (
-                          <span className="px-2 py-1 text-xs font-semibold rounded-full" style={{backgroundColor: '#fef2f2', color: '#DC2626'}}><svg className="w-3 h-3 inline mr-1" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clipRule="evenodd"/></svg>Out of Stock</span>
-                        ) : isLowStock ? (
-                          <span className="px-2 py-1 text-xs font-semibold rounded-full" style={{backgroundColor: '#FDF1DE', color: '#B26A00'}}><svg className="w-3 h-3 inline mr-1" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clipRule="evenodd"/></svg>Low ({stock})</span>
-                        ) : (
-                          <span className="px-2 py-1 text-xs font-medium rounded-full" style={{backgroundColor: '#D1FAE5', color: '#059669'}}>In Stock ({stock})</span>
-                        )}
-                      </td>
-                      <td className="p-2 sm:p-4 font-semibold whitespace-nowrap" style={{color: '#0E2647'}}>Rs. {product.price.toLocaleString()}</td>
-                      <td className="p-2 sm:p-4 text-right">
-                        <div className="flex items-center justify-end gap-1 sm:gap-2">
-                          <a href={`/product/${product.slug}`} target="_blank" rel="noopener noreferrer"
-                            className="hidden sm:block p-2 rounded-lg transition-colors hover:bg-brand-blue-light" style={{color: '#0E2647'}} title="View">
-                            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                            </svg>
-                          </a>
-                          <button onClick={() => handleEdit(product)} className="p-1.5 sm:p-2 rounded-lg transition-colors hover:bg-brand-gold-soft" style={{color: '#B26A00'}} title="Edit">
-                            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-                            </svg>
-                          </button>
-                          <button onClick={() => handleDelete(product.id)} className="p-1.5 sm:p-2 rounded-lg transition-colors hover:bg-error-light" style={{color: '#DC2626'}} title="Delete">
-                            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                            </svg>
-                          </button>
-                        </div>
-                      </td>
-                    </tr>
-                    )
+                      <tr key={product.id} className="transition-colors hover:bg-[#F7F9FC]" style={{ borderBottom: `1px solid ${LIGHT}` }}>
+                        <td className="p-2 sm:p-4">
+                          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+                            {product.mainImage && (
+                              <span className="w-9 h-9 sm:w-12 sm:h-12 shrink-0 rounded-lg overflow-hidden p-1" style={{ backgroundColor: WASH, border: `1px solid ${LINE}` }}>
+                                <img src={product.mainImage} alt="" className="w-full h-full object-contain" />
+                              </span>
+                            )}
+                            <span className="font-display font-semibold truncate max-w-[96px] sm:max-w-[200px] min-w-0" style={{ color: INK }}>{product.name}</span>
+                          </div>
+                        </td>
+                        <td className="p-2 sm:p-4 hidden sm:table-cell">
+                          <span className="inline-flex items-center px-3 py-1 text-[12px] font-semibold rounded-full capitalize" style={{ backgroundColor: LIGHT, color: INK }}>{product.category}</span>
+                        </td>
+                        <td className="p-2 sm:p-4 hidden md:table-cell">
+                          {isOutOfStock ? (
+                            <span className="inline-flex items-center px-2.5 py-1 text-[12px] font-semibold rounded-full" style={{ backgroundColor: "#DC2626", color: "#ffffff" }}>Out of stock</span>
+                          ) : isLowStock ? (
+                            <span className="inline-flex items-center px-2.5 py-1 text-[12px] font-semibold rounded-full" style={{ backgroundColor: "#FDF1DE", color: GOLD_DEEP }}>Low ({stock})</span>
+                          ) : (
+                            <span className="inline-flex items-center px-2.5 py-1 text-[12px] font-semibold rounded-full" style={{ backgroundColor: "#D1FAE5", color: "#059669" }}>In stock ({stock})</span>
+                          )}
+                        </td>
+                        <td className="p-2 sm:p-4 font-display font-semibold tabular-nums whitespace-nowrap" style={{ color: INK }}>Rs. {product.price.toLocaleString()}</td>
+                        <td className="p-2 sm:p-4 text-right">
+                          <div className="flex items-center justify-end gap-1 sm:gap-2">
+                            <a href={`/product/${product.slug}`} target="_blank" rel="noopener noreferrer"
+                              className="hidden sm:flex w-11 h-11 rounded-full items-center justify-center hover:bg-[#FDF1DE] transition-colors" style={{ color: INK }} title="View">
+                              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">
+                                <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                <path strokeLinecap="round" strokeLinejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                              </svg>
+                            </a>
+                            <button onClick={() => handleEdit(product)} aria-label="Edit product"
+                              className="w-11 h-11 rounded-full flex items-center justify-center hover:bg-[#FDF1DE] transition-colors" style={{ color: GOLD_DEEP }} title="Edit">
+                              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">
+                                <path strokeLinecap="round" strokeLinejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                              </svg>
+                            </button>
+                            <button onClick={() => handleDelete(product.id)} aria-label="Delete product"
+                              className="w-11 h-11 rounded-full flex items-center justify-center hover:bg-[#FEF2F2] transition-colors" style={{ color: "#DC2626" }} title="Delete">
+                              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">
+                                <path strokeLinecap="round" strokeLinejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                              </svg>
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    );
                   })}
                 </tbody>
               </table>
             </div>
             {filteredProducts.length === 0 && (
               <div className="text-center py-8">
-                <svg className="w-12 h-12 mx-auto mb-4" style={{color: '#DCE3EE'}} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                <svg className="w-12 h-12 mx-auto mb-4" style={{ color: "#C9D4E3" }} fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
                 </svg>
-                <p className="text-sm" style={{color: '#4B5563'}}>
+                <p className="text-[14px]" style={{ color: MUTED }}>
                   {searchQuery || categoryFilter !== "all" ? "No products match your filters." : "No products yet."}
                 </p>
               </div>
