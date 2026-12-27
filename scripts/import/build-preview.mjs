@@ -29,6 +29,8 @@ const manifest = manifestRaw.images && typeof manifestRaw.images === "object"
   ? manifestRaw.images
   : manifestRaw;
 
+const descriptions = readJson(join(IMPORT_DIR, "descriptions.json"));
+
 const groups = readJson(join(IMPORT_DIR, "variant-groups.json"));
 const { parents } = planMerge(groups.families, bySku);
 const parentBySku = new Map(parents.map((p) => [p.parentSku, p]));
@@ -56,6 +58,7 @@ rows.forEach((row, index) => {
     sku,
     mainImage: image || undefined,
     thumbnails: [],
+    description: descriptions[sku] || "",
     createdAt: stamp(index),
   };
 

@@ -230,7 +230,15 @@ Please confirm the price and delivery.`;
             )}
 
             {product.description && (
-              <p className="text-sm leading-relaxed my-4 sm:my-6" style={{color: '#4B5563'}}>{product.description}</p>
+              <div className="my-4 sm:my-6">
+                <h2 className="text-sm font-semibold mb-2" style={{color: '#0E2647'}}>Product details</h2>
+                <div
+                  className="text-sm leading-relaxed whitespace-pre-line"
+                  style={{color: '#4B5563'}}
+                >
+                  {product.description}
+                </div>
+              </div>
             )}
 
             {/* Quantity */}
