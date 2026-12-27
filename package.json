@@ -9,7 +9,11 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "db:setup": "node --env-file=.env scripts/setup-db.mjs",
-    "db:admin": "node --env-file=.env scripts/create-admin.mjs"
+    "db:admin": "node --env-file=.env scripts/create-admin.mjs",
+    "variants:detect": "node scripts/import/detect-variant-groups.mjs --write",
+    "variants:merge": "node --env-file=.env scripts/import/merge-variants.mjs",
+    "variants:unmerge": "node --env-file=.env scripts/import/merge-variants.mjs --unmerge --apply",
+    "variants:preview": "node scripts/import/build-preview.mjs"
   },
   "dependencies": {
     "@libsql/client": "^0.18.0",

@@ -10,6 +10,7 @@ import BackToTop from "./components/BackToTop";
 import AdPopup from "./components/AdPopup";
 import MobileActionBar from "./components/MobileActionBar";
 import { initScrollReveal } from "./lib/scrollReveal";
+import { lineKey, itemStock } from "./lib/cartLines";
 
 const Home = lazy(() => import("./pages/Home"));
 const AllProducts = lazy(() => import("./pages/AllProducts"));
@@ -80,11 +81,11 @@ function App() {
       try {
         // Clear any stale/error cache from localStorage
         try {
-          const oldProdCache = JSON.parse(localStorage.getItem('sadaat_products_cache'));
-          if (oldProdCache && !Array.isArray(oldProdCache.data)) localStorage.removeItem('sadaat_products_cache');
+          const oldProdCache = JSON.parse(localStorage.getItem('sadaat_products_cache_v2'));
+          if (oldProdCache && !Array.isArray(oldProdCache.data)) localStorage.removeItem('sadaat_products_cache_v2');
         } catch { /* ignore parse errors */ }
 
-        const cachedProducts = localStorage.getItem('sadaat_products_cache');
+        const cachedProducts = localStorage.getItem('sadaat_products_cache_v2');
 
         if (cachedProducts) {
           const prodCache = JSON.parse(cachedProducts);
@@ -107,11 +108,13 @@ function App() {
           mainImage: p.mainImage,
           thumbnails: Array.isArray(p.thumbnails) ? p.thumbnails : [],
           description: p.description,
+          sku: p.sku,
+          variants: Array.isArray(p.variants) ? p.variants : [],
           createdAt: p.createdAt,
         }));
         setProducts(mappedProducts);
 
-        localStorage.setItem('sadaat_products_cache', JSON.stringify({
+        localStorage.setItem('sadaat_products_cache_v2', JSON.stringify({
           data: mappedProducts,
           timestamp: Date.now()
         }));
@@ -141,26 +144,37 @@ function App() {
     localStorage.setItem("favorites", JSON.stringify(favorites));
   }, [favorites]);
 
-  const handleAddToCart = (product, quantity = 1) => {
-    const stock = Number(product.stock || 0);
+  const handleAddToCart = (product, quantity = 1, variant = null) => {
+    const unitPrice = variant ? Number(variant.price) : Number(product.price);
+    const stock = Number(variant ? variant.stock : product.stock || 0);
     if (stock === 0) return;
 
-    const existingItem = cart.find((item) => item.id === product.id);
+    const variantSku = variant?.sku ? String(variant.sku) : "";
+    const key = `${product.id}:${variantSku}`;
+    const existingItem = cart.find((item) => lineKey(item) === key);
     const currentQty = existingItem ? (existingItem.quantity || 1) : 0;
     const newQty = currentQty + quantity;
 
     if (newQty > stock) return;
 
+    const line = {
+      ...product,
+      price: unitPrice,
+      stock,
+      variantSku: variantSku || undefined,
+      variantLabel: variant?.label || undefined,
+    };
+
     if (existingItem) {
       setCart(
         cart.map((item) =>
-          item.id === product.id
+          lineKey(item) === key
             ? { ...item, quantity: newQty }
             : item
         ),
       );
     } else {
-      setCart([...cart, { ...product, quantity }]);
+      setCart([...cart, { ...line, quantity }]);
     }
   };
 
@@ -173,18 +187,19 @@ function App() {
     }
   };
 
-  const removeFromCart = (productId) => {
-    setCart(cart.filter((item) => item.id !== productId));
+  const removeFromCart = (key) => {
+    setCart(cart.filter((item) => lineKey(item) !== key));
   };
 
-  const updateCartQuantity = (productId, newQuantity) => {
+  const updateCartQuantity = (key, newQuantity) => {
     if (newQuantity < 1) return;
-    const product = products.find(p => p.id === productId);
-    const stock = Number(product?.stock || 0);
+    const item = cart.find((line) => lineKey(line) === key);
+    if (!item) return;
+    const stock = itemStock(item, products);
     if (stock > 0 && newQuantity > stock) return;
     setCart(
-      cart.map((item) =>
-        item.id === productId ? { ...item, quantity: newQuantity } : item,
+      cart.map((line) =>
+        lineKey(line) === key ? { ...line, quantity: newQuantity } : line,
       ),
     );
   };

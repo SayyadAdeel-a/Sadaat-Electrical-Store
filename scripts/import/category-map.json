@@ -1,0 +1,822 @@
+{
+  "generatedAt": "2026-12-27T03:11:23.587880+00:00",
+  "categories": {
+    "Appliances": {
+      "count": 24,
+      "examples": [
+        "Barqi Madhani",
+        "Fridge Light Bulb",
+        "Fridge Light LED",
+        "Gas Golden Fuji geyser 10L",
+        "Gas Golden Fuji geyser 8L"
+      ],
+      "proposedSlug": "appliances",
+      "confidence": "medium",
+      "review": false,
+      "note": "Appliance spares & small appliances (geyser/fridge/gas)."
+    },
+    "Battery": {
+      "count": 20,
+      "examples": [
+        "AC Outdoor Stand",
+        "Battary thimble extra large",
+        "Battery 100Ah 9P",
+        "Battery Acid",
+        "Battery Clip Extra small"
+      ],
+      "proposedSlug": "appliances",
+      "confidence": "low",
+      "review": true,
+      "note": "Batteries + stands/acid/terminals. No power/UPS aisle; confirm Appliances vs Accessories."
+    },
+    "Bell": {
+      "count": 9,
+      "examples": [
+        "Bell Ceiling",
+        "Bell ding dung",
+        "Bell Excel Telephone",
+        "Bell KTC",
+        "Bell Push Major"
+      ],
+      "proposedSlug": "switches",
+      "confidence": "high",
+      "review": false,
+      "note": "Doorbells / buzzers (wiring fittings)."
+    },
+    "Blender": {
+      "count": 21,
+      "examples": [
+        "110 Phool 5/8",
+        "110 Phool 6/8",
+        "Blender Jug bosh",
+        "Blender Panasonic 2in1",
+        "Blender Switch Round"
+      ],
+      "proposedSlug": "appliances",
+      "confidence": "high",
+      "review": false,
+      "note": "Blenders, jugs & parts."
+    },
+    "Board": {
+      "count": 9,
+      "examples": [
+        "Board 7x4 Hole 5",
+        "Board 8x10",
+        "Galaxy 4x4 Hole 1",
+        "Galaxy 4x4 Hole 2",
+        "Galaxy 4x4 Hole 3"
+      ],
+      "proposedSlug": "switches",
+      "confidence": "medium",
+      "review": false,
+      "note": "Electrical switch/mounting & distribution boards."
+    },
+    "Cable TV": {
+      "count": 12,
+      "examples": [
+        "Cable TV DP 2",
+        "Cable TV DP 3",
+        "Cable TV DP 4",
+        "Cable TV Jointer",
+        "Cable TV Pin"
+      ],
+      "proposedSlug": "wiring",
+      "confidence": "medium",
+      "review": false,
+      "note": "CATV splitters, jointers & connectors."
+    },
+    "Cable tie": {
+      "count": 6,
+      "examples": [
+        "cable tie 100",
+        "cable tie 150",
+        "cable tie 200",
+        "cable tie 250",
+        "cable tie 300"
+      ],
+      "proposedSlug": "accessories",
+      "confidence": "high",
+      "review": false,
+      "note": "Cable ties (consumable fasteners)."
+    },
+    "Capacitor": {
+      "count": 22,
+      "examples": [
+        "Capacitor 1.6 Fuji",
+        "Capacitor 10uf",
+        "Capacitor 10uf Fuji",
+        "Capacitor 12uf",
+        "Capacitor 138-182"
+      ],
+      "proposedSlug": "accessories",
+      "confidence": "medium",
+      "review": false,
+      "note": "Fan/motor capacitors & small components."
+    },
+    "Century Brown": {
+      "count": 2,
+      "examples": [
+        "Dimmer Century Brown",
+        "Pride 5\" Disc"
+      ],
+      "proposedSlug": "switches",
+      "confidence": "high",
+      "review": false,
+      "note": "Switch/dimmer finish series (brand)."
+    },
+    "Clip": {
+      "count": 15,
+      "examples": [
+        "Channel Clip",
+        "Clip 10mm Taiwan",
+        "Clip 12mm Taiwan",
+        "Clip 14mm Taiwan",
+        "Clip 16mm Taiwan"
+      ],
+      "proposedSlug": "accessories",
+      "confidence": "high",
+      "review": false,
+      "note": "Cable/conduit clips."
+    },
+    "Cooler": {
+      "count": 14,
+      "examples": [
+        "Ac Cooler Blade",
+        "AC Cooler Swing",
+        "AC/DC adopter Relay",
+        "Baleno Motor",
+        "Cooler Ac"
+      ],
+      "proposedSlug": "appliances",
+      "confidence": "medium",
+      "review": true,
+      "note": "Air-cooler parts (blade, swing, relay, motor). Mapped to Appliances; could sit in Fans."
+    },
+    "Curtain": {
+      "count": 12,
+      "examples": [
+        "Curtain Bracket",
+        "Curtain Bracket Angle",
+        "Curtain Bracket Chrome",
+        "Curtain Bracket Chrome Double",
+        "Curtain Bracket Round"
+      ],
+      "proposedSlug": "accessories",
+      "confidence": "medium",
+      "review": false,
+      "note": "Curtain brackets & hardware."
+    },
+    "DC": {
+      "count": 25,
+      "examples": [
+        "Charge Controller 30A",
+        "DC Breaker 32 Amps",
+        "DC Breaker 63 Amps",
+        "DC Car Light",
+        "DC Come back"
+      ],
+      "proposedSlug": "accessories",
+      "confidence": "low",
+      "review": true,
+      "note": "Mixed DC/solar: charge controllers, DC breakers, car lights. Confirm aisle (switchgear vs power/accessories)."
+    },
+    "DC Fan": {
+      "count": 13,
+      "examples": [
+        "Baleno Stand",
+        "Cooler blade",
+        "Cycle Screw 1.25\"",
+        "Cycle Screw 2\"",
+        "DC Fan blade small"
+      ],
+      "proposedSlug": "fans",
+      "confidence": "low",
+      "review": true,
+      "note": "Label says DC Fan but rows are cooler/fan parts & screws. Mapped to Fans; review."
+    },
+    "Decore Light": {
+      "count": 36,
+      "examples": [
+        "Chain 2mm",
+        "Chain 3mm",
+        "Decore Light Strip 17m",
+        "Decore Light Strip 5m",
+        "Decore Light Strip ac/dc"
+      ],
+      "proposedSlug": "lighting",
+      "confidence": "high",
+      "review": false,
+      "note": "Decorative light strips, chains & fittings."
+    },
+    "Dimmer": {
+      "count": 7,
+      "examples": [
+        "Dimmer Futina",
+        "Dimmer Major",
+        "Dimmer Olympic nice",
+        "Dimmer Olympic star",
+        "Dimmer Opal Copper"
+      ],
+      "proposedSlug": "switches",
+      "confidence": "high",
+      "review": false,
+      "note": "Dimmers (Futina/Major/Olympic)."
+    },
+    "ECM": {
+      "count": 16,
+      "examples": [
+        "Dimmer ECM",
+        "ECM 1+1",
+        "ECM 2+1",
+        "ECM 2+2",
+        "ECM 4+2"
+      ],
+      "proposedSlug": "switches",
+      "confidence": "high",
+      "review": false,
+      "note": "Switch/socket/dimmer series (ECM)."
+    },
+    "ECM White": {
+      "count": 13,
+      "examples": [
+        "Dimmer ECM W",
+        "ECM W 1+1",
+        "ECM W 2+1",
+        "ECM W 2+2",
+        "ECM W 4+2"
+      ],
+      "proposedSlug": "switches",
+      "confidence": "high",
+      "review": false,
+      "note": "ECM white finish switch/dimmer series."
+    },
+    "Electronic": {
+      "count": 45,
+      "examples": [
+        "Camera Charger",
+        "Carbon drill 30",
+        "Carbon drill 40",
+        "Carbon drill 50",
+        "Carbon drill 52"
+      ],
+      "proposedSlug": "accessories",
+      "confidence": "medium",
+      "review": false,
+      "note": "Mixed electronics/tool parts: carbon brushes, chargers, circuits."
+    },
+    "Emergency Lights": {
+      "count": 20,
+      "examples": [
+        "CHZM LED 20w",
+        "DP supply lead",
+        "Emergency Light JY978",
+        "Eye Power LED 20w",
+        "Fanalkee LED 20w"
+      ],
+      "proposedSlug": "lighting",
+      "confidence": "high",
+      "review": false,
+      "note": "Emergency lights & supply leads."
+    },
+    "Extension": {
+      "count": 26,
+      "examples": [
+        "Extension 075",
+        "Extension 808",
+        "Extension 808 cc",
+        "Extension Apple",
+        "Extension box 2 hole"
+      ],
+      "proposedSlug": "wiring",
+      "confidence": "high",
+      "review": false,
+      "note": "Extension leads / reels."
+    },
+    "F20 Zalmi": {
+      "count": 1,
+      "examples": [
+        "F20 Zalmi BP Double"
+      ],
+      "proposedSlug": "switches",
+      "confidence": "medium",
+      "review": false,
+      "note": "Switch/socket series (1 row: 'BP Double')."
+    },
+    "Fan": {
+      "count": 79,
+      "examples": [
+        "AR Ceiling Fan Ac/Dc",
+        "Ball Bearing 6201",
+        "Ball Bearing 6202",
+        "Ball Bearing 6203",
+        "Bracket Fan 18\" GFC"
+      ],
+      "proposedSlug": "fans",
+      "confidence": "high",
+      "review": false,
+      "note": "Ceiling/AC-DC fans + fan bearings/parts."
+    },
+    "Flood Light": {
+      "count": 6,
+      "examples": [
+        "Flash Light Liteon 50w",
+        "Flood Light 100w",
+        "Flood Light china AC",
+        "Flood Light green light 100 watt",
+        "Flood Light Green Light 50 watt"
+      ],
+      "proposedSlug": "lighting",
+      "confidence": "high",
+      "review": false,
+      "note": "Flood / flash lights."
+    },
+    "Gas": {
+      "count": 16,
+      "examples": [
+        "Gas clip",
+        "Gas Clip Adjustable",
+        "Gas Compressor",
+        "Gas Compressor KADA",
+        "Gas Cross T"
+      ],
+      "proposedSlug": "appliances",
+      "confidence": "low",
+      "review": true,
+      "note": "Gas appliance spares: clips, compressor/geyser parts. Confirm aisle."
+    },
+    "Geyser": {
+      "count": 4,
+      "examples": [
+        "Geyser Warshell",
+        "Geysur Thermostate Coaster",
+        "Geysur Thermostate Italy",
+        "Geysur Thermostate Reko"
+      ],
+      "proposedSlug": "appliances",
+      "confidence": "high",
+      "review": false,
+      "note": "Geyser parts (thermostat, element, housing)."
+    },
+    "Hardware": {
+      "count": 99,
+      "examples": [
+        "Building Wire Cutter",
+        "Cuttor 6\"",
+        "Cuttor 6\" Pride",
+        "Daraz Locker",
+        "Disc 4\" SJL"
+      ],
+      "proposedSlug": "accessories",
+      "confidence": "medium",
+      "review": false,
+      "note": "Tools & general hardware: cutters, locks, fasteners."
+    },
+    "Heater": {
+      "count": 39,
+      "examples": [
+        "Ancher Plus 2200",
+        "Ancher Plus Stand",
+        "Electric Stove RAF",
+        "Heater 1000 kitchen 7\"",
+        "Heater 1000 Vertical"
+      ],
+      "proposedSlug": "appliances",
+      "confidence": "high",
+      "review": false,
+      "note": "Room heaters, electric stoves, stands & parts."
+    },
+    "Holder": {
+      "count": 46,
+      "examples": [
+        "Gate ball",
+        "Gate ball holder",
+        "Gate ball pipe holder",
+        "Holder adopter B22",
+        "Holder adopter B22 to B22"
+      ],
+      "proposedSlug": "switches",
+      "confidence": "medium",
+      "review": true,
+      "note": "Mostly lamp/bulb holders & B22 adapters; some gate/pipe holders mixed in. Review."
+    },
+    "Iron": {
+      "count": 27,
+      "examples": [
+        "Iron adjusment",
+        "Iron Adjustment cover",
+        "Iron Adjustment Handle",
+        "Iron automatic",
+        "Iron automatic Al Badr"
+      ],
+      "proposedSlug": "appliances",
+      "confidence": "high",
+      "review": false,
+      "note": "Electric iron spares (adjustment, handle, thermostat)."
+    },
+    "King Sw & SO": {
+      "count": 2,
+      "examples": [
+        "King Socket",
+        "King Switch"
+      ],
+      "proposedSlug": "switches",
+      "confidence": "high",
+      "review": false,
+      "note": "King switches & sockets."
+    },
+    "LED Light": {
+      "count": 35,
+      "examples": [
+        "Chip DL",
+        "Chip WL",
+        "Circuit 15uf",
+        "DOB Chip 12w",
+        "DOB Chip 18w"
+      ],
+      "proposedSlug": "lighting",
+      "confidence": "high",
+      "review": false,
+      "note": "LED chips, DOB, drivers, circuits & lights."
+    },
+    "Lintel": {
+      "count": 43,
+      "examples": [
+        "Back Box 3×3 King",
+        "Back Box 3×3 Turkplast",
+        "Back Box 6×3 King",
+        "Back Box 6×3 Turkplast",
+        "Back Box cover 3×3"
+      ],
+      "proposedSlug": "wiring",
+      "confidence": "medium",
+      "review": false,
+      "note": "Flush/back boxes for wiring devices (King/Turkplast). Supplier label 'Lintel'."
+    },
+    "Main Switch": {
+      "count": 5,
+      "examples": [
+        "Main Switch 30A KM",
+        "Main Switch 4x4 Major",
+        "Main Switch Major pocilein",
+        "Main Switch Open",
+        "Main Swith 6x4 Major"
+      ],
+      "proposedSlug": "switches",
+      "confidence": "high",
+      "review": false,
+      "note": "Main switches / changeover / breakers."
+    },
+    "Nail": {
+      "count": 14,
+      "examples": [
+        "Nail 4\" inches",
+        "Nail 5\" inches",
+        "Steel Nail 1.5\" 3mm",
+        "Steel Nail 1.5\" Taiwan",
+        "Steel Nail 1\" 2mm"
+      ],
+      "proposedSlug": "accessories",
+      "confidence": "high",
+      "review": false,
+      "note": "Steel nails."
+    },
+    "Olympic": {
+      "count": 14,
+      "examples": [
+        "Major Socket",
+        "Major Switch",
+        "Olympic Bell push Star",
+        "Olympic Board 10",
+        "Olympic Board 12"
+      ],
+      "proposedSlug": "switches",
+      "confidence": "high",
+      "review": false,
+      "note": "Olympic/Major switch, socket, bell & board series."
+    },
+    "Opal Copper": {
+      "count": 18,
+      "examples": [
+        "Opal Copper 1+1",
+        "Opal Copper 10in1",
+        "Opal Copper 2+1",
+        "Opal Copper 2+2",
+        "Opal Copper 32A Switch"
+      ],
+      "proposedSlug": "switches",
+      "confidence": "high",
+      "review": false,
+      "note": "Opal Copper switch/socket series."
+    },
+    "Opal Pearl White": {
+      "count": 17,
+      "examples": [
+        "Opal P 1+1",
+        "Opal P 10in1",
+        "Opal P 2+1",
+        "Opal P 2+2",
+        "Opal P 32A Switch"
+      ],
+      "proposedSlug": "switches",
+      "confidence": "high",
+      "review": false,
+      "note": "Opal Pearl White switch/socket series."
+    },
+    "Opal Rose white": {
+      "count": 1,
+      "examples": [
+        "Dimmer Opal RW"
+      ],
+      "proposedSlug": "switches",
+      "confidence": "high",
+      "review": false,
+      "note": "Opal Rose dimmer/switch finish (1 row)."
+    },
+    "Pak fitting": {
+      "count": 20,
+      "examples": [
+        "Ceiling Hole Cover",
+        "Ceiling Rose",
+        "Channel  1\" KSA",
+        "Channel 1\" zalmi",
+        "Channel ¾\" KSA"
+      ],
+      "proposedSlug": "lighting",
+      "confidence": "medium",
+      "review": false,
+      "note": "Installation fittings: ceiling rose, hole cover, channel."
+    },
+    "Panel box": {
+      "count": 98,
+      "examples": [
+        "Amps meter",
+        "Brass connector 8 hole",
+        "Breaker 100 3 phase",
+        "breaker comb",
+        "Breaker ELCB 63 amps"
+      ],
+      "proposedSlug": "switches",
+      "confidence": "medium",
+      "review": true,
+      "note": "Distribution/switchgear: breakers, kWh meters, bus connectors, panel boxes. Closest nav is Switches & Sockets; owner may want a dedicated Distribution category."
+    },
+    "Power Plug": {
+      "count": 11,
+      "examples": [
+        "Light Plug Protector",
+        "Lite plug Major 9in1",
+        "Main Switch Protector",
+        "Power plug 10in1 rc",
+        "Power Plug 3in1 SK"
+      ],
+      "proposedSlug": "switches",
+      "confidence": "medium",
+      "review": false,
+      "note": "Plugs, multi-plugs & protectors."
+    },
+    "Power supply": {
+      "count": 13,
+      "examples": [
+        "Adopter Ac to Dc 3 amps HQ",
+        "Adopter Ac to Dc 6 amps",
+        "Adopter Ac to Dc Baleno",
+        "Adopter Ac/Dc 6 Amps",
+        "Adopter Ac/Dc 6 Amps LQ"
+      ],
+      "proposedSlug": "accessories",
+      "confidence": "medium",
+      "review": false,
+      "note": "AC/DC adapters & power supplies."
+    },
+    "Pride G": {
+      "count": 13,
+      "examples": [
+        "Pride G 1+1",
+        "Pride G 10in1",
+        "Pride G 2+1",
+        "Pride G 2+2",
+        "Pride G 32A Switch"
+      ],
+      "proposedSlug": "switches",
+      "confidence": "high",
+      "review": false,
+      "note": "Pride G switch/socket series."
+    },
+    "Rawal plug": {
+      "count": 3,
+      "examples": [
+        "Rawal plug #12 Opal",
+        "Rawal plug #20",
+        "Rawal plug #24"
+      ],
+      "proposedSlug": "accessories",
+      "confidence": "high",
+      "review": false,
+      "note": "Wall plugs (rawl plugs) for screws."
+    },
+    "SMD": {
+      "count": 21,
+      "examples": [
+        "COB 1w",
+        "COB 2w",
+        "SMD 12+12",
+        "SMD 12w I-tec",
+        "SMD 18w I-tec adjustable"
+      ],
+      "proposedSlug": "lighting",
+      "confidence": "high",
+      "review": false,
+      "note": "SMD/COB/LED components & bulbs."
+    },
+    "Scale": {
+      "count": 1,
+      "examples": [
+        "Scale wire"
+      ],
+      "proposedSlug": "accessories",
+      "confidence": "low",
+      "review": true,
+      "note": "Single unclear row ('Scale wire'); confirm product/aisle."
+    },
+    "Screws": {
+      "count": 15,
+      "examples": [
+        "Geyser Screw #20",
+        "Geyser Screw #24",
+        "Rawal plug #12 Local",
+        "Rawal Plug KPI",
+        "Rawal Plug Opal"
+      ],
+      "proposedSlug": "accessories",
+      "confidence": "high",
+      "review": false,
+      "note": "Screws & wall plugs."
+    },
+    "Sewing machine": {
+      "count": 5,
+      "examples": [
+        "Sewing machine belt",
+        "Sewing machine Connection",
+        "Sewing machine lead felco",
+        "Sewing machine motor",
+        "Sewing machine starter"
+      ],
+      "proposedSlug": "appliances",
+      "confidence": "medium",
+      "review": false,
+      "note": "Sewing machine spares (belt, motor, lead)."
+    },
+    "Shoe": {
+      "count": 31,
+      "examples": [
+        "Computer shoe barq",
+        "Computer shoe german",
+        "Computer shoe Marken",
+        "Computer shoe Porcelain",
+        "Female Opal"
+      ],
+      "proposedSlug": "accessories",
+      "confidence": "low",
+      "review": true,
+      "note": "'Computer shoe' (porcelain/terminal parts?) — unclear product; owner to confirm fittings vs wiring."
+    },
+    "Smart Orbit": {
+      "count": 17,
+      "examples": [
+        "Dimmer Smart Orbit",
+        "Smart Orbit 1+1",
+        "Smart Orbit 10in1",
+        "Smart Orbit 2+1",
+        "Smart Orbit 2+2"
+      ],
+      "proposedSlug": "switches",
+      "confidence": "high",
+      "review": false,
+      "note": "Smart Orbit switch/dimmer series."
+    },
+    "Smart S1": {
+      "count": 16,
+      "examples": [
+        "Dimmer Smart S1",
+        "Smart S1 1+1",
+        "Smart S1 10in1",
+        "Smart S1 2+1",
+        "Smart S1 2+2"
+      ],
+      "proposedSlug": "switches",
+      "confidence": "high",
+      "review": false,
+      "note": "Smart S1 switch/dimmer series."
+    },
+    "Solar": {
+      "count": 4,
+      "examples": [
+        "Hot Plate Circuit",
+        "Hot Plate Element 2.2k",
+        "Hot Plate Fan",
+        "Hot Plate Sensor"
+      ],
+      "proposedSlug": "appliances",
+      "confidence": "medium",
+      "review": false,
+      "note": "Supplier label 'Solar' but rows are hot-plate/stove parts (element, circuit, sensor)."
+    },
+    "Switch Socket": {
+      "count": 14,
+      "examples": [
+        "Bed Switch Karry",
+        "Bed Switch SK",
+        "China Fitting Socket",
+        "China Fitting Switch",
+        "Fuse porceline large"
+      ],
+      "proposedSlug": "switches",
+      "confidence": "high",
+      "review": false,
+      "note": "Switches & sockets (bed switches, fittings)."
+    },
+    "Telephone": {
+      "count": 4,
+      "examples": [
+        "Telephone DP",
+        "Telephone DP2",
+        "Telephone wire 10m",
+        "Telephone wire 2m"
+      ],
+      "proposedSlug": "wiring",
+      "confidence": "medium",
+      "review": false,
+      "note": "Telephone wire & distribution points."
+    },
+    "Tools": {
+      "count": 11,
+      "examples": [
+        "Goti 10",
+        "Goti 12",
+        "Goti 13",
+        "Goti 15",
+        "Goti 16"
+      ],
+      "proposedSlug": "accessories",
+      "confidence": "medium",
+      "review": false,
+      "note": "Tools/hardware (goti/sizes)."
+    },
+    "Trust Magnum": {
+      "count": 16,
+      "examples": [
+        "Dimmer Trust Megnum",
+        "Trust Megnum 1+1",
+        "Trust Megnum 2+1",
+        "Trust Megnum 2+2",
+        "Trust Megnum 32A Switch"
+      ],
+      "proposedSlug": "switches",
+      "confidence": "high",
+      "review": false,
+      "note": "Trust Magnum switch/dimmer series."
+    },
+    "Tube": {
+      "count": 8,
+      "examples": [
+        "Basin Light 10w",
+        "Basin Light 20w",
+        "Tube 18w Dai-Ichi",
+        "Tube 18w Maxlight",
+        "Tube Light 40w Maxlite"
+      ],
+      "proposedSlug": "lighting",
+      "confidence": "high",
+      "review": false,
+      "note": "Tube & basin lights."
+    },
+    "Washing Machine": {
+      "count": 67,
+      "examples": [
+        "Baby machine pipe",
+        "Dryer cc",
+        "Dryer Motor CC",
+        "Dryer SM Metal",
+        "Dryer SM Plastic"
+      ],
+      "proposedSlug": "appliances",
+      "confidence": "high",
+      "review": false,
+      "note": "Washer/dryer spares: motors, pipes, timers, metal parts."
+    },
+    "Wire": {
+      "count": 73,
+      "examples": [
+        "English 7/29 Black",
+        "English 7/29 Red",
+        "Opal 3/29 Black",
+        "Opal 3/29 Color",
+        "Opal 3/29 Red"
+      ],
+      "proposedSlug": "wiring",
+      "confidence": "high",
+      "review": false,
+      "note": "Electrical wire/cable (7/29, 3/29; English/Opal)."
+    }
+  }
+}

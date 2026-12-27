@@ -74,6 +74,7 @@ export const fetchProducts = async (params = {}) => {
   if (params.category && params.category !== 'all') query.set('category', params.category);
   if (params.search) query.set('search', params.search);
   if (params.sort) query.set('sort', params.sort);
+  if (params.admin) query.set('admin', 'true');
   const qs = query.toString();
   const res = await request(`/products${qs ? '?' + qs : ''}`);
   return safeJson(res);

@@ -24,3 +24,13 @@ dist-ssr
 *.sw?
 
 .env
+
+# Local data, media and scratch (not part of the app source)
+images/
+*.xlsx
+__pycache__/
+failed.csv
+review.html
+*.tmp
+mktoken.tmp.mjs
+.superpowers/

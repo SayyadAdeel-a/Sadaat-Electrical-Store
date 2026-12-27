@@ -3,22 +3,21 @@ import { track } from "../lib/track";
 import { priceLabel } from "../lib/format";
 import { STORE } from "../lib/store";
 import { ASSETS } from "../lib/assets";
+import { lineKey, itemStock, itemUnitPrice } from "../lib/cartLines";
 
 export default function Cart({ cart, products, removeFromCart, updateQuantity }) {
   const navigate = useNavigate();
-  const total = cart.reduce((sum, item) => sum + item.price * (item.quantity || 1), 0);
-
-  const getProductStock = (productId) => {
-    const product = products.find(p => p.id === productId);
-    return Number(product?.stock || 0);
-  };
+  const total = cart.reduce((sum, item) => sum + itemUnitPrice(item) * (item.quantity || 1), 0);
 
   const handleCheckout = () => {
     const siteUrl = window.location.origin;
     const itemsList = cart
       .map((item, i) => {
         const link = item.slug ? `${siteUrl}/product/${item.slug}` : '';
-        return `${i + 1}. ${item.name} (Qty: ${item.quantity || 1}) - Rs. ${item.price * item.quantity}${link ? '\n   Link: ' + link : ''}`;
+        const variation = item.variantLabel ? ` (${item.variantLabel})` : '';
+        const sku = item.variantSku ? ` [SKU ${item.variantSku}]` : '';
+        const lineTotal = itemUnitPrice(item) * (item.quantity || 1);
+        return `${i + 1}. ${item.name}${variation} (Qty: ${item.quantity || 1}) - Rs. ${lineTotal}${sku}${link ? '\n   Link: ' + link : ''}`;
       })
       .join("\n\n");
     const message = `Hello Sadaat Electrical Store. I want to order these items.
@@ -103,24 +102,30 @@ Please confirm the price and delivery.`;
             <div className="lg:col-span-2">
               <div data-reveal className="space-y-4">
                 {cart.map((item) => {
-                  const stock = getProductStock(item.id);
+                  const key = lineKey(item);
+                  const stock = itemStock(item, products);
                   const isOutOfStock = stock === 0;
                   const isLowStock = stock > 0 && stock <= 5;
                   const currentQty = item.quantity || 1;
                   const atMaxStock = currentQty >= stock && stock > 0;
 
                   return (
-                  <div key={item.id} className="lift zoom flex gap-3 sm:gap-4 p-3 sm:p-4 rounded-xl border transition-[box-shadow,border-color] hover:shadow-md" style={{borderColor: '#DCE3EE', backgroundColor: '#ffffff'}}>
+                  <div key={key} className="lift zoom flex gap-3 sm:gap-4 p-3 sm:p-4 rounded-xl border transition-[box-shadow,border-color] hover:shadow-md" style={{borderColor: '#DCE3EE', backgroundColor: '#ffffff'}}>
                     <div className="w-20 h-20 sm:w-24 sm:h-24 lg:w-28 lg:h-28 rounded-lg overflow-hidden shrink-0" style={{backgroundColor: '#EEF2F8'}}>
                       <img src={item.mainImage} alt={item.name} width={120} height={120} loading="lazy" decoding="async" className="w-full h-full object-cover" />
                     </div>
                     <div className="flex-1 min-w-0 flex flex-col justify-between">
                       <div>
                         <div className="flex justify-between gap-2">
-                          <h3 className="text-sm font-semibold truncate" style={{color: '#0E2647'}}>{item.name}</h3>
+                          <h3 className="text-sm font-semibold truncate" style={{color: '#0E2647'}}>
+                            {item.name}
+                            {item.variantLabel && (
+                              <span className="font-normal" style={{color: '#4B5563'}}> — {item.variantLabel}</span>
+                            )}
+                          </h3>
                            <button type="button"
                             aria-label={`Remove ${item.name} from cart`}
-                            onClick={() => removeFromCart(item.id)}
+                            onClick={() => removeFromCart(key)}
                             className="step press w-9 h-9 sm:w-11 sm:h-11 rounded-lg flex items-center justify-center shrink-0"
                             style={{backgroundColor: '#fef2f2'}}
                             title="Remove"
@@ -144,7 +149,7 @@ Please confirm the price and delivery.`;
                         <div className="flex items-center rounded-lg" style={{border: '1px solid #DCE3EE'}}>
                           <button type="button"
                             aria-label={`Decrease quantity of ${item.name}`}
-                            onClick={() => updateQuantity(item.id, Math.max(1, (item.quantity || 1) - 1))}
+                            onClick={() => updateQuantity(key, Math.max(1, (item.quantity || 1) - 1))}
                             className="step press w-9 h-9 sm:w-11 sm:h-11 flex items-center justify-center text-sm font-medium hover:bg-wash rounded-l-lg"
                             style={{color: '#4B5563'}}
                           >
@@ -155,7 +160,7 @@ Please confirm the price and delivery.`;
                           </span>
                           <button type="button"
                             aria-label={`Increase quantity of ${item.name}`}
-                            onClick={() => !atMaxStock && updateQuantity(item.id, (item.quantity || 1) + 1)}
+                            onClick={() => !atMaxStock && updateQuantity(key, (item.quantity || 1) + 1)}
                             disabled={atMaxStock || isOutOfStock}
                             className={`step press w-9 h-9 sm:w-11 sm:h-11 flex items-center justify-center text-sm font-medium rounded-r-lg ${atMaxStock || isOutOfStock ? 'opacity-50 cursor-not-allowed' : 'hover:bg-wash'}`}
                             style={{color: '#4B5563'}}
@@ -163,7 +168,7 @@ Please confirm the price and delivery.`;
                             +
                           </button>
                         </div>
-                        <span className="text-base font-semibold" style={{color: '#0E2647'}}>{priceLabel(item.price * currentQty)}</span>
+                        <span className="text-base font-semibold" style={{color: '#0E2647'}}>{priceLabel(itemUnitPrice(item) * currentQty)}</span>
                       </div>
                     </div>
                   </div>

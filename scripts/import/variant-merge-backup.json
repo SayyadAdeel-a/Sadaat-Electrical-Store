@@ -1,0 +1,3208 @@
+{
+  "generatedAt": "2026-12-27T08:17:30.707Z",
+  "entries": [
+    {
+      "parentSku": "52",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "cable tie 100",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798344622/sadaat-electrical-store/products/cable_tie_100.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "53"
+        },
+        {
+          "sku": "54"
+        },
+        {
+          "sku": "55"
+        },
+        {
+          "sku": "56"
+        },
+        {
+          "sku": "966"
+        }
+      ]
+    },
+    {
+      "parentSku": "68",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Capacitor 10uf",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798344640/sadaat-electrical-store/products/capacitor_10uf.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "70"
+        },
+        {
+          "sku": "71"
+        },
+        {
+          "sku": "72"
+        },
+        {
+          "sku": "970"
+        },
+        {
+          "sku": "74"
+        },
+        {
+          "sku": "75"
+        },
+        {
+          "sku": "77"
+        },
+        {
+          "sku": "78"
+        },
+        {
+          "sku": "968"
+        },
+        {
+          "sku": "1217"
+        },
+        {
+          "sku": "80"
+        },
+        {
+          "sku": "758"
+        },
+        {
+          "sku": "969"
+        },
+        {
+          "sku": "1281"
+        }
+      ]
+    },
+    {
+      "parentSku": "76",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Capacitor 3.5uf Ambar",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798344651/sadaat-electrical-store/products/capacitor_3_5uf_ambar.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "79"
+        }
+      ]
+    },
+    {
+      "parentSku": "67",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Capacitor 1.6 Fuji",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798344645/sadaat-electrical-store/products/capacitor_1_6_fuji.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "69"
+        }
+      ]
+    },
+    {
+      "parentSku": "1064",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Capacitor 35uf No1",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798344649/sadaat-electrical-store/products/capacitor_35uf_no1.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "1065"
+        },
+        {
+          "sku": "1066"
+        }
+      ]
+    },
+    {
+      "parentSku": "188",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Carbon drill 30",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798344667/sadaat-electrical-store/products/carbon_drill_30.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "1218"
+        },
+        {
+          "sku": "1067"
+        },
+        {
+          "sku": "189"
+        }
+      ]
+    },
+    {
+      "parentSku": "805",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Charger 8 amps Ezee",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798344724/sadaat-electrical-store/products/charger_8_amps_ezee.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "938"
+        },
+        {
+          "sku": "643"
+        },
+        {
+          "sku": "644"
+        },
+        {
+          "sku": "84"
+        }
+      ]
+    },
+    {
+      "parentSku": "1269",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Clip 18mm",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798344741/sadaat-electrical-store/products/clip_18mm.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "1270"
+        }
+      ]
+    },
+    {
+      "parentSku": "116",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Clip 4mm Taiwan",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798344743/sadaat-electrical-store/products/clip_4mm_taiwan.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "110"
+        },
+        {
+          "sku": "112"
+        },
+        {
+          "sku": "114"
+        },
+        {
+          "sku": "1116"
+        },
+        {
+          "sku": "117"
+        },
+        {
+          "sku": "119"
+        },
+        {
+          "sku": "121"
+        },
+        {
+          "sku": "123"
+        },
+        {
+          "sku": "125"
+        }
+      ]
+    },
+    {
+      "parentSku": "944",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Curtain Pipe 12'",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798344791/sadaat-electrical-store/products/curtain_pipe_12.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "945"
+        }
+      ]
+    },
+    {
+      "parentSku": "1101",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "DC Breaker 63 Amps",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798344823/sadaat-electrical-store/products/dc_breaker_63_amps.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "1102"
+        }
+      ]
+    },
+    {
+      "parentSku": "651",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Geyser Screw #20",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345036/sadaat-electrical-store/products/geyser_screw_20.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "652"
+        }
+      ]
+    },
+    {
+      "parentSku": "788",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Goti 10",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345048/sadaat-electrical-store/products/goti_10.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "847"
+        },
+        {
+          "sku": "837"
+        },
+        {
+          "sku": "836"
+        },
+        {
+          "sku": "835"
+        },
+        {
+          "sku": "824"
+        },
+        {
+          "sku": "823"
+        }
+      ]
+    },
+    {
+      "parentSku": "1079",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Goti Rod 8\"",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345058/sadaat-electrical-store/products/goti_rod_8.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "819"
+        },
+        {
+          "sku": "1163"
+        }
+      ]
+    },
+    {
+      "parentSku": "303",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Hilti bit 6mm 3\"",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345099/sadaat-electrical-store/products/hilti_bit_6mm_3.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "1221"
+        },
+        {
+          "sku": "919"
+        },
+        {
+          "sku": "304"
+        },
+        {
+          "sku": "1236"
+        },
+        {
+          "sku": "1017"
+        },
+        {
+          "sku": "1039"
+        }
+      ]
+    },
+    {
+      "parentSku": "1219",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Hilti bit 14mm 6\" Xerox",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345097/sadaat-electrical-store/products/hilti_bit_14mm_6_xerox.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "1220"
+        }
+      ]
+    },
+    {
+      "parentSku": "1171",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Inverter 30 watt",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345148/sadaat-electrical-store/products/inverter_30_watt.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "645"
+        }
+      ]
+    },
+    {
+      "parentSku": "483",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Nail 4\" inches",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345265/sadaat-electrical-store/products/nail_4_inches.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "1181"
+        }
+      ]
+    },
+    {
+      "parentSku": "126",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Pipe Clip 1\"",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345355/sadaat-electrical-store/products/pipe_clip_1.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "127"
+        }
+      ]
+    },
+    {
+      "parentSku": "1296",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Rawal bolt 3/8",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345400/sadaat-electrical-store/products/rawal_bolt_3_8.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "586"
+        }
+      ]
+    },
+    {
+      "parentSku": "646",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Rawal plug #20",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345403/sadaat-electrical-store/products/rawal_plug_20.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "647"
+        }
+      ]
+    },
+    {
+      "parentSku": "429",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Ring key 9",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345425/sadaat-electrical-store/products/ring_key_9.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "1080"
+        },
+        {
+          "sku": "1081"
+        },
+        {
+          "sku": "406"
+        },
+        {
+          "sku": "301"
+        },
+        {
+          "sku": "1253"
+        },
+        {
+          "sku": "443"
+        },
+        {
+          "sku": "425"
+        },
+        {
+          "sku": "1293"
+        },
+        {
+          "sku": "1294"
+        },
+        {
+          "sku": "1292"
+        }
+      ]
+    },
+    {
+      "parentSku": "656",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Screw 1\"",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345439/sadaat-electrical-store/products/screw_1.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "654"
+        },
+        {
+          "sku": "655"
+        },
+        {
+          "sku": "657"
+        },
+        {
+          "sku": "658"
+        },
+        {
+          "sku": "659"
+        },
+        {
+          "sku": "1295"
+        }
+      ]
+    },
+    {
+      "parentSku": "1132",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Screw Wrench 6\"",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345449/sadaat-electrical-store/products/screw_wrench_6.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "1134"
+        },
+        {
+          "sku": "1135"
+        },
+        {
+          "sku": "1133"
+        }
+      ]
+    },
+    {
+      "parentSku": "485",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Steel Nail 1\" 2mm",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345530/sadaat-electrical-store/products/steel_nail_1_2mm.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "484"
+        },
+        {
+          "sku": "486"
+        },
+        {
+          "sku": "487"
+        },
+        {
+          "sku": "488"
+        },
+        {
+          "sku": "489"
+        },
+        {
+          "sku": "490"
+        }
+      ]
+    },
+    {
+      "parentSku": "791",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Steel Nail 2\" Taiwan",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345537/sadaat-electrical-store/products/steel_nail_2_taiwan.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "333"
+        },
+        {
+          "sku": "1285"
+        },
+        {
+          "sku": "330"
+        },
+        {
+          "sku": "868"
+        }
+      ]
+    },
+    {
+      "parentSku": "1290",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "submerseble box 1.1",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345547/sadaat-electrical-store/products/submerseble_box_1_1.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "204"
+        }
+      ]
+    },
+    {
+      "parentSku": "20",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Battery Terminal 50 amps",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798344564/sadaat-electrical-store/products/battery_terminal_50_amps.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "19"
+        }
+      ]
+    },
+    {
+      "parentSku": "500",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Heater Element 750 watt",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345082/sadaat-electrical-store/products/heater_element_750_watt.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "341"
+        },
+        {
+          "sku": "344"
+        },
+        {
+          "sku": "1240"
+        },
+        {
+          "sku": "345"
+        }
+      ]
+    },
+    {
+      "parentSku": "1155",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Heater element 600w dish",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345082/sadaat-electrical-store/products/heater_element_600w_dish.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "1243"
+        }
+      ]
+    },
+    {
+      "parentSku": "336",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Heater 1000 kitchen 7\"",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345064/sadaat-electrical-store/products/heater_1000_kitchen_7.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "338"
+        },
+        {
+          "sku": "339"
+        }
+      ]
+    },
+    {
+      "parentSku": "1010",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Heater 2000w Kitchen NTN",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345069/sadaat-electrical-store/products/heater_2000w_kitchen_ntn.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "1233"
+        }
+      ]
+    },
+    {
+      "parentSku": "1244",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Heater 1000 Vertical",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345066/sadaat-electrical-store/products/heater_1000_vertical.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "1141"
+        }
+      ]
+    },
+    {
+      "parentSku": "1300",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "110 Phool 5/8",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798344526/sadaat-electrical-store/products/110_phool_5_8.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "1301"
+        }
+      ]
+    },
+    {
+      "parentSku": "1123",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Thimble 25mm",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345558/sadaat-electrical-store/products/thimble_25mm.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "1124"
+        }
+      ]
+    },
+    {
+      "parentSku": "13",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Water Heater 500",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345613/sadaat-electrical-store/products/water_heater_500.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "9"
+        },
+        {
+          "sku": "10"
+        },
+        {
+          "sku": "11"
+        }
+      ]
+    },
+    {
+      "parentSku": "766",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "WM Belt 25",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345683/sadaat-electrical-store/products/wm_belt_25.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "767"
+        },
+        {
+          "sku": "768"
+        },
+        {
+          "sku": "769"
+        },
+        {
+          "sku": "770"
+        },
+        {
+          "sku": "771"
+        },
+        {
+          "sku": "772"
+        },
+        {
+          "sku": "773"
+        },
+        {
+          "sku": "774"
+        },
+        {
+          "sku": "775"
+        },
+        {
+          "sku": "776"
+        },
+        {
+          "sku": "777"
+        },
+        {
+          "sku": "778"
+        },
+        {
+          "sku": "779"
+        }
+      ]
+    },
+    {
+      "parentSku": "795",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "WM kit pulley 7\" BH",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345707/sadaat-electrical-store/products/wm_kit_pulley_7_bh.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "793"
+        },
+        {
+          "sku": "796"
+        }
+      ]
+    },
+    {
+      "parentSku": "794",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "WM kit pulley 9\" SH",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345710/sadaat-electrical-store/products/wm_kit_pulley_9_sh.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "1278"
+        },
+        {
+          "sku": "797"
+        }
+      ]
+    },
+    {
+      "parentSku": "799",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "WM kit screw 1",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345712/sadaat-electrical-store/products/wm_kit_screw_1.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "800"
+        }
+      ]
+    },
+    {
+      "parentSku": "801",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "WM Knob Blue",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345714/sadaat-electrical-store/products/wm_knob_blue.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "802"
+        }
+      ]
+    },
+    {
+      "parentSku": "115",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Ball Bearing 6203",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798344547/sadaat-electrical-store/products/ball_bearing_6203.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "120"
+        },
+        {
+          "sku": "118"
+        }
+      ]
+    },
+    {
+      "parentSku": "660",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Cycle Screw 2\"",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798344798/sadaat-electrical-store/products/cycle_screw_2.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "1274"
+        }
+      ]
+    },
+    {
+      "parentSku": "243",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Exhaust metal 12\" Copper",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798344919/sadaat-electrical-store/products/exhaust_metal_12_copper.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "1093"
+        },
+        {
+          "sku": "1195"
+        }
+      ]
+    },
+    {
+      "parentSku": "375",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Exhaust metal 8\" Italian",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798344924/sadaat-electrical-store/products/exhaust_metal_8_italian.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "1103"
+        },
+        {
+          "sku": "244"
+        },
+        {
+          "sku": "389"
+        }
+      ]
+    },
+    {
+      "parentSku": "248",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Exhaust PVC 8\" Al-Ahmad",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798344929/sadaat-electrical-store/products/exhaust_pvc_8_al_ahmad.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "245"
+        },
+        {
+          "sku": "246"
+        }
+      ]
+    },
+    {
+      "parentSku": "1074",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Exhaust PVC 8\" I-Tec",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798344930/sadaat-electrical-store/products/exhaust_pvc_8_i_tec.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "1072"
+        },
+        {
+          "sku": "1055"
+        }
+      ]
+    },
+    {
+      "parentSku": "241",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Exhaust 8\" Round",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798344917/sadaat-electrical-store/products/exhaust_8_round.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "247"
+        }
+      ]
+    },
+    {
+      "parentSku": "259",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Fan Rod 2",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798344973/sadaat-electrical-store/products/fan_rod_2.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "257"
+        },
+        {
+          "sku": "261"
+        },
+        {
+          "sku": "263"
+        },
+        {
+          "sku": "264"
+        }
+      ]
+    },
+    {
+      "parentSku": "260",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Fan Rod 2 HQ",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798344974/sadaat-electrical-store/products/fan_rod_2_hq.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "258"
+        },
+        {
+          "sku": "262"
+        },
+        {
+          "sku": "1200"
+        }
+      ]
+    },
+    {
+      "parentSku": "752",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Basin Light 10w",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798344549/sadaat-electrical-store/products/basin_light_10w.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "753"
+        }
+      ]
+    },
+    {
+      "parentSku": "207",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Chain 3mm",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798344693/sadaat-electrical-store/products/chain_3mm.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "1041"
+        }
+      ]
+    },
+    {
+      "parentSku": "562",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Channel ¾\" KSA",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798344715/sadaat-electrical-store/products/channel_ksa.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "558"
+        }
+      ]
+    },
+    {
+      "parentSku": "561",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Channel 1\" zalmi",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798344711/sadaat-electrical-store/products/channel_1_zalmi.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "563"
+        }
+      ]
+    },
+    {
+      "parentSku": "1125",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "COB 2w",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798344750/sadaat-electrical-store/products/cob_2w.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "1194"
+        }
+      ]
+    },
+    {
+      "parentSku": "148",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Decore Light Strip 5m",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798344855/sadaat-electrical-store/products/decore_light_strip_5m.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "1272"
+        }
+      ]
+    },
+    {
+      "parentSku": "939",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "DOB Chip 12w",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798344869/sadaat-electrical-store/products/dob_chip_12w.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "940"
+        }
+      ]
+    },
+    {
+      "parentSku": "568",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Flexible Pipe 1\" Chinaflex",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798344992/sadaat-electrical-store/products/flexible_pipe_1_chinaflex.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "569"
+        }
+      ]
+    },
+    {
+      "parentSku": "281",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Flood Light Green Light 50 watt",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798344996/sadaat-electrical-store/products/flood_light_light_50_watt_green.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "280"
+        }
+      ]
+    },
+    {
+      "parentSku": "911",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Head Light 108",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345061/sadaat-electrical-store/products/head_light_108.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "912"
+        }
+      ]
+    },
+    {
+      "parentSku": "434",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "LED 13w Handsome E27",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345198/sadaat-electrical-store/products/led_13w_handsome_e27.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "898"
+        }
+      ]
+    },
+    {
+      "parentSku": "424",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "LED 51w Osaka",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345216/sadaat-electrical-store/products/led_51w_osaka.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "884"
+        },
+        {
+          "sku": "1241"
+        }
+      ]
+    },
+    {
+      "parentSku": "705",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Orient Channel 1\"",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345331/sadaat-electrical-store/products/orient_channel_1.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "426"
+        }
+      ]
+    },
+    {
+      "parentSku": "435",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Osaka 18w B22",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345334/sadaat-electrical-store/products/osaka_18w_b22.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "1177"
+        }
+      ]
+    },
+    {
+      "parentSku": "436",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Osaka 18w E27",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345335/sadaat-electrical-store/products/osaka_18w_e27.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "1178"
+        }
+      ]
+    },
+    {
+      "parentSku": "167",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Rope Light Blue 4mm",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345427/sadaat-electrical-store/products/rope_light_4mm_blue.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "168"
+        },
+        {
+          "sku": "175"
+        },
+        {
+          "sku": "177"
+        }
+      ]
+    },
+    {
+      "parentSku": "169",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Rope Light Connector 4mm",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345430/sadaat-electrical-store/products/rope_light_connector_4mm.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "170"
+        }
+      ]
+    },
+    {
+      "parentSku": "571",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Shelter 4×4 KPI",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345456/sadaat-electrical-store/products/shelter_4_4_kpi.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "574"
+        }
+      ]
+    },
+    {
+      "parentSku": "708",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "SMD 3+3",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345501/sadaat-electrical-store/products/smd_3_3.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "999"
+        }
+      ]
+    },
+    {
+      "parentSku": "709",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "SMD COB 5w",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345502/sadaat-electrical-store/products/smd_cob_5w.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "918"
+        }
+      ]
+    },
+    {
+      "parentSku": "713",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "SMD Future 24w",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345507/sadaat-electrical-store/products/smd_future_24w.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "954"
+        }
+      ]
+    },
+    {
+      "parentSku": "991",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "SMD 24w I-tec",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345499/sadaat-electrical-store/products/smd_24w_i_tec.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "996"
+        }
+      ]
+    },
+    {
+      "parentSku": "957",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "SMD 20w Open",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345498/sadaat-electrical-store/products/smd_20w_open.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "1254"
+        }
+      ]
+    },
+    {
+      "parentSku": "427",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Torch Small 323",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345566/sadaat-electrical-store/products/torch_small_323.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "873"
+        }
+      ]
+    },
+    {
+      "parentSku": "584",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Breaker I-tec 6 Amps",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798344610/sadaat-electrical-store/products/breaker_i_tec_6_amps.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "580"
+        },
+        {
+          "sku": "581"
+        },
+        {
+          "sku": "582"
+        },
+        {
+          "sku": "583"
+        },
+        {
+          "sku": "585"
+        }
+      ]
+    },
+    {
+      "parentSku": "587",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Breaker I-tec 63 Amps Single",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798344609/sadaat-electrical-store/products/breaker_i_tec_63_amps_single.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "1185"
+        }
+      ]
+    },
+    {
+      "parentSku": "593",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Change Over 63A CC",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798344701/sadaat-electrical-store/products/change_over_63a_cc.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "588"
+        }
+      ]
+    },
+    {
+      "parentSku": "166",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Change Over Rotary 63A",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798344707/sadaat-electrical-store/products/change_over_rotary_63a.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "594"
+        },
+        {
+          "sku": "1113"
+        }
+      ]
+    },
+    {
+      "parentSku": "599",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Connector Porceline 60 Amps",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798344761/sadaat-electrical-store/products/connector_porceline_60_amps.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "598"
+        }
+      ]
+    },
+    {
+      "parentSku": "600",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Connector PVC 10 Amps",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798344764/sadaat-electrical-store/products/connector_pvc_10_amps.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "601"
+        },
+        {
+          "sku": "602"
+        },
+        {
+          "sku": "603"
+        }
+      ]
+    },
+    {
+      "parentSku": "610",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "DB box 8×10 Nasir",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798344811/sadaat-electrical-store/products/db_box_8_10_nasir.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "606"
+        }
+      ]
+    },
+    {
+      "parentSku": "614",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "DB box Open 2",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798344814/sadaat-electrical-store/products/db_box_open_2.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "615"
+        }
+      ]
+    },
+    {
+      "parentSku": "616",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "DB box Open 6 Even",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798344817/sadaat-electrical-store/products/db_box_open_6_even.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "617"
+        }
+      ]
+    },
+    {
+      "parentSku": "1077",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "DB box Open 2 KPI",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798344815/sadaat-electrical-store/products/db_box_open_2_kpi.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "1092"
+        }
+      ]
+    },
+    {
+      "parentSku": "1224",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "DB box 8×10 Prince",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798344812/sadaat-electrical-store/products/db_box_8_10_prince.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "604"
+        }
+      ]
+    },
+    {
+      "parentSku": "1197",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "DB box 10 way",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798344804/sadaat-electrical-store/products/db_box_10_way.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "1198"
+        },
+        {
+          "sku": "1199"
+        }
+      ]
+    },
+    {
+      "parentSku": "622",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Evoo Circuit Breaker 6 Amps",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798344916/sadaat-electrical-store/products/evoo_circuit_breaker_6_amps.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "618"
+        },
+        {
+          "sku": "619"
+        },
+        {
+          "sku": "620"
+        },
+        {
+          "sku": "621"
+        },
+        {
+          "sku": "623"
+        }
+      ]
+    },
+    {
+      "parentSku": "1000",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Evoo Circuit Breaker 3 Pole",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798344913/sadaat-electrical-store/products/evoo_circuit_breaker_3_pole.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "1001"
+        }
+      ]
+    },
+    {
+      "parentSku": "967",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Evoo Circuit Breaker 32 Amps single",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798344912/sadaat-electrical-store/products/evoo_circuit_breaker_32_amps_single.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "1130"
+        }
+      ]
+    },
+    {
+      "parentSku": "45",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Galaxy 4x4 Hole 1",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345003/sadaat-electrical-store/products/galaxy_4x4_hole_1.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "46"
+        },
+        {
+          "sku": "47"
+        }
+      ]
+    },
+    {
+      "parentSku": "48",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Galaxy 7x4 Hole 4",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345007/sadaat-electrical-store/products/galaxy_7x4_hole_4.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "49"
+        },
+        {
+          "sku": "50"
+        }
+      ]
+    },
+    {
+      "parentSku": "371",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Holder DownLight 4''",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345114/sadaat-electrical-store/products/holder_downlight_4.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "370"
+        }
+      ]
+    },
+    {
+      "parentSku": "494",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Olympic Board 2",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345280/sadaat-electrical-store/products/olympic_board_2.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "492"
+        },
+        {
+          "sku": "493"
+        },
+        {
+          "sku": "495"
+        },
+        {
+          "sku": "496"
+        },
+        {
+          "sku": "497"
+        }
+      ]
+    },
+    {
+      "parentSku": "95",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Smart S1 1+1",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345484/sadaat-electrical-store/products/smart_s1_1_1.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "96"
+        },
+        {
+          "sku": "97"
+        },
+        {
+          "sku": "98"
+        },
+        {
+          "sku": "99"
+        },
+        {
+          "sku": "100"
+        }
+      ]
+    },
+    {
+      "parentSku": "444",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Back Box 3×3 King",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798344538/sadaat-electrical-store/products/back_box_3_3_king.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "446"
+        }
+      ]
+    },
+    {
+      "parentSku": "445",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Back Box 3×3 Turkplast",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798344539/sadaat-electrical-store/products/back_box_3_3_turkplast.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "447"
+        }
+      ]
+    },
+    {
+      "parentSku": "448",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Bend 1\"",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798344579/sadaat-electrical-store/products/bend_1.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "450"
+        }
+      ]
+    },
+    {
+      "parentSku": "449",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Bend 1\" Turkplast",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798344580/sadaat-electrical-store/products/bend_1_turkplast.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "451"
+        }
+      ]
+    },
+    {
+      "parentSku": "57",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Cable TV DP 2",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798344629/sadaat-electrical-store/products/cable_tv_dp_2.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "58"
+        },
+        {
+          "sku": "905"
+        }
+      ]
+    },
+    {
+      "parentSku": "63",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Cable TV Wall Stand 17-26",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798344636/sadaat-electrical-store/products/cable_tv_wall_stand_17_26.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "64"
+        }
+      ]
+    },
+    {
+      "parentSku": "452",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Elbow 1\"",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798344902/sadaat-electrical-store/products/elbow_1.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "453"
+        }
+      ]
+    },
+    {
+      "parentSku": "1031",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "English 7/29 Red",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798344908/sadaat-electrical-store/products/english_7_29_red.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "1032"
+        }
+      ]
+    },
+    {
+      "parentSku": "219",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Extension 075",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798344931/sadaat-electrical-store/products/extension_075.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "751"
+        },
+        {
+          "sku": "986"
+        }
+      ]
+    },
+    {
+      "parentSku": "221",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Extension box 2 hole",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798344935/sadaat-electrical-store/products/extension_box_2_hole.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "222"
+        },
+        {
+          "sku": "223"
+        }
+      ]
+    },
+    {
+      "parentSku": "224",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Extension OPK 940",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798344950/sadaat-electrical-store/products/extension_opk_940.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "1298"
+        },
+        {
+          "sku": "1297"
+        },
+        {
+          "sku": "917"
+        }
+      ]
+    },
+    {
+      "parentSku": "465",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Jointbox 7s 1\"",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345182/sadaat-electrical-store/products/jointbox_7s_1.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "466"
+        }
+      ]
+    },
+    {
+      "parentSku": "461",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Jointbox 1\" KPI Color",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345179/sadaat-electrical-store/products/jointbox_1_kpi_color.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "463"
+        }
+      ]
+    },
+    {
+      "parentSku": "460",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Jointbox  ¾ Turkplast",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345184/sadaat-electrical-store/products/jointbox_turkplast.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "459"
+        }
+      ]
+    },
+    {
+      "parentSku": "462",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Jointbox 1\" wall",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345180/sadaat-electrical-store/products/jointbox_1_wall.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "464"
+        }
+      ]
+    },
+    {
+      "parentSku": "475",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Pipe White 1\"",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345353/sadaat-electrical-store/products/pipe_1_white.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "476"
+        }
+      ]
+    },
+    {
+      "parentSku": "469",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Pipe Color 1\"",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345357/sadaat-electrical-store/products/pipe_color_1.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "470"
+        }
+      ]
+    },
+    {
+      "parentSku": "1138",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Pipe Halka 1\"",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345358/sadaat-electrical-store/products/pipe_halka_1.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "1137"
+        }
+      ]
+    },
+    {
+      "parentSku": "471",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Pipe Natural 1\"",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345360/sadaat-electrical-store/products/pipe_natural_1.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "472"
+        }
+      ]
+    },
+    {
+      "parentSku": "473",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Pipe T 1\"",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345361/sadaat-electrical-store/products/pipe_t_1.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "474"
+        }
+      ]
+    },
+    {
+      "parentSku": "570",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Pipe Turkplast ¾",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345363/sadaat-electrical-store/products/pipe_turkplast.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "567"
+        }
+      ]
+    },
+    {
+      "parentSku": "478",
+      "savedAt": "2026-12-27T08:17:30.708Z",
+      "parent": {
+        "name": "Socket 1\"",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345512/sadaat-electrical-store/products/socket_1.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "479"
+        }
+      ]
+    },
+    {
+      "parentSku": "306",
+      "savedAt": "2026-12-27T08:32:08.055Z",
+      "parent": {
+        "name": "Hole saw",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345135/sadaat-electrical-store/products/hole_saw.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "913"
+        },
+        {
+          "sku": "1006"
+        }
+      ]
+    },
+    {
+      "parentSku": "831",
+      "savedAt": "2026-12-27T08:32:08.055Z",
+      "parent": {
+        "name": "Lock Small",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345243/sadaat-electrical-store/products/lock_small.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "1114"
+        }
+      ]
+    },
+    {
+      "parentSku": "1049",
+      "savedAt": "2026-12-27T08:32:08.055Z",
+      "parent": {
+        "name": "Rawal Plug Opal",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345406/sadaat-electrical-store/products/rawal_plug_opal.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "648"
+        }
+      ]
+    },
+    {
+      "parentSku": "326",
+      "savedAt": "2026-12-27T08:32:08.055Z",
+      "parent": {
+        "name": "Steel Wire 6m",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345544/sadaat-electrical-store/products/steel_wire_6m.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "324"
+        },
+        {
+          "sku": "325"
+        }
+      ]
+    },
+    {
+      "parentSku": "328",
+      "savedAt": "2026-12-27T08:32:08.055Z",
+      "parent": {
+        "name": "Steel Wire plastic 5m",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345546/sadaat-electrical-store/products/steel_wire_plastic_5m.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "327"
+        }
+      ]
+    },
+    {
+      "parentSku": "1040",
+      "savedAt": "2026-12-27T08:32:08.055Z",
+      "parent": {
+        "name": "Trimmer cell",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345568/sadaat-electrical-store/products/trimmer_cell.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "534"
+        }
+      ]
+    },
+    {
+      "parentSku": "332",
+      "savedAt": "2026-12-27T08:32:08.055Z",
+      "parent": {
+        "name": "Zerox 4\"",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345729/sadaat-electrical-store/products/zerox_4.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "334"
+        },
+        {
+          "sku": "335"
+        }
+      ]
+    },
+    {
+      "parentSku": "34",
+      "savedAt": "2026-12-27T08:32:08.055Z",
+      "parent": {
+        "name": "Nowakee Jug Pully",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345272/sadaat-electrical-store/products/nowakee_jug_pully.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "958"
+        }
+      ]
+    },
+    {
+      "parentSku": "35",
+      "savedAt": "2026-12-27T08:32:08.055Z",
+      "parent": {
+        "name": "Nowakee Pully",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345274/sadaat-electrical-store/products/nowakee_pully.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "36"
+        }
+      ]
+    },
+    {
+      "parentSku": "237",
+      "savedAt": "2026-12-27T08:32:08.055Z",
+      "parent": {
+        "name": "Ceiling Fan MK",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798344675/sadaat-electrical-store/products/ceiling_fan_mk.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "236"
+        }
+      ]
+    },
+    {
+      "parentSku": "527",
+      "savedAt": "2026-12-27T08:32:08.055Z",
+      "parent": {
+        "name": "Breaker Opal 2 amps",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798344614/sadaat-electrical-store/products/breaker_opal_2_amps.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "1140"
+        },
+        {
+          "sku": "1160"
+        },
+        {
+          "sku": "1170"
+        },
+        {
+          "sku": "1186"
+        },
+        {
+          "sku": "528"
+        },
+        {
+          "sku": "1187"
+        },
+        {
+          "sku": "1139"
+        }
+      ]
+    },
+    {
+      "parentSku": "1188",
+      "savedAt": "2026-12-27T08:32:08.055Z",
+      "parent": {
+        "name": "Breaker Opal 63 amps single",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798344618/sadaat-electrical-store/products/breaker_opal_63_amps_single.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "1189"
+        }
+      ]
+    },
+    {
+      "parentSku": "1061",
+      "savedAt": "2026-12-27T08:32:08.055Z",
+      "parent": {
+        "name": "Change Over 63A Opal",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798344702/sadaat-electrical-store/products/change_over_63a_opal.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "589"
+        }
+      ]
+    },
+    {
+      "parentSku": "595",
+      "savedAt": "2026-12-27T08:32:08.055Z",
+      "parent": {
+        "name": "Change Over Rotary box",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798344708/sadaat-electrical-store/products/change_over_rotary_box.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "1119"
+        }
+      ]
+    },
+    {
+      "parentSku": "879",
+      "savedAt": "2026-12-27T08:32:08.055Z",
+      "parent": {
+        "name": "ECM 8+2",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798344884/sadaat-electrical-store/products/ecm_8_2.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "885"
+        },
+        {
+          "sku": "883"
+        },
+        {
+          "sku": "882"
+        },
+        {
+          "sku": "881"
+        },
+        {
+          "sku": "880"
+        }
+      ]
+    },
+    {
+      "parentSku": "974",
+      "savedAt": "2026-12-27T08:32:08.055Z",
+      "parent": {
+        "name": "ECM W 8+2",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798344897/sadaat-electrical-store/products/ecm_w_8_2.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "979"
+        },
+        {
+          "sku": "978"
+        },
+        {
+          "sku": "977"
+        },
+        {
+          "sku": "976"
+        },
+        {
+          "sku": "975"
+        }
+      ]
+    },
+    {
+      "parentSku": "508",
+      "savedAt": "2026-12-27T08:32:08.055Z",
+      "parent": {
+        "name": "Opal Copper 1+1",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345295/sadaat-electrical-store/products/opal_copper_1_1.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "510"
+        },
+        {
+          "sku": "511"
+        },
+        {
+          "sku": "513"
+        },
+        {
+          "sku": "515"
+        },
+        {
+          "sku": "516"
+        }
+      ]
+    },
+    {
+      "parentSku": "521",
+      "savedAt": "2026-12-27T08:32:08.055Z",
+      "parent": {
+        "name": "Opal Copper Switch",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345308/sadaat-electrical-store/products/opal_copper_switch.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "512"
+        }
+      ]
+    },
+    {
+      "parentSku": "543",
+      "savedAt": "2026-12-27T08:32:08.055Z",
+      "parent": {
+        "name": "Opal P 1+1",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345316/sadaat-electrical-store/products/opal_p_1_1.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "545"
+        },
+        {
+          "sku": "546"
+        },
+        {
+          "sku": "548"
+        },
+        {
+          "sku": "550"
+        },
+        {
+          "sku": "551"
+        }
+      ]
+    },
+    {
+      "parentSku": "555",
+      "savedAt": "2026-12-27T08:32:08.055Z",
+      "parent": {
+        "name": "Opal P Switch",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345327/sadaat-electrical-store/products/opal_p_switch.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "547"
+        }
+      ]
+    },
+    {
+      "parentSku": "1257",
+      "savedAt": "2026-12-27T08:32:08.055Z",
+      "parent": {
+        "name": "Pride G 1+1",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345386/sadaat-electrical-store/products/pride_g_1_1.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "1258"
+        },
+        {
+          "sku": "1259"
+        },
+        {
+          "sku": "1260"
+        },
+        {
+          "sku": "1261"
+        },
+        {
+          "sku": "1262"
+        }
+      ]
+    },
+    {
+      "parentSku": "688",
+      "savedAt": "2026-12-27T08:32:08.055Z",
+      "parent": {
+        "name": "Smart Orbit 1+1",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345469/sadaat-electrical-store/products/smart_orbit_1_1.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "689"
+        },
+        {
+          "sku": "690"
+        },
+        {
+          "sku": "692"
+        },
+        {
+          "sku": "694"
+        },
+        {
+          "sku": "695"
+        }
+      ]
+    },
+    {
+      "parentSku": "736",
+      "savedAt": "2026-12-27T08:32:08.055Z",
+      "parent": {
+        "name": "Trust Megnum 1+1",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345571/sadaat-electrical-store/products/trust_megnum_1_1.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "737"
+        },
+        {
+          "sku": "738"
+        },
+        {
+          "sku": "740"
+        },
+        {
+          "sku": "742"
+        },
+        {
+          "sku": "743"
+        }
+      ]
+    },
+    {
+      "parentSku": "747",
+      "savedAt": "2026-12-27T08:32:08.055Z",
+      "parent": {
+        "name": "Trust Megnum Switch",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345580/sadaat-electrical-store/products/trust_megnum_switch.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "739"
+        }
+      ]
+    },
+    {
+      "parentSku": "997",
+      "savedAt": "2026-12-27T08:32:08.055Z",
+      "parent": {
+        "name": "Opal 7/29 Red",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345293/sadaat-electrical-store/products/opal_7_29_red.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "1009"
+        },
+        {
+          "sku": "1008"
+        },
+        {
+          "sku": "998"
+        }
+      ]
+    },
+    {
+      "parentSku": "735",
+      "savedAt": "2026-12-27T08:32:08.055Z",
+      "parent": {
+        "name": "Telephone wire 2m",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345553/sadaat-electrical-store/products/telephone_wire_2m.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "1154"
+        }
+      ]
+    },
+    {
+      "parentSku": "825",
+      "savedAt": "2026-12-27T08:32:08.055Z",
+      "parent": {
+        "name": "Wire 2mm",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345633/sadaat-electrical-store/products/wire_2mm.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "963"
+        },
+        {
+          "sku": "820"
+        },
+        {
+          "sku": "826"
+        },
+        {
+          "sku": "827"
+        },
+        {
+          "sku": "828"
+        },
+        {
+          "sku": "1212"
+        },
+        {
+          "sku": "250"
+        },
+        {
+          "sku": "822"
+        },
+        {
+          "sku": "843"
+        },
+        {
+          "sku": "1238"
+        },
+        {
+          "sku": "848"
+        },
+        {
+          "sku": "857"
+        },
+        {
+          "sku": "860"
+        },
+        {
+          "sku": "965"
+        }
+      ]
+    },
+    {
+      "parentSku": "867",
+      "savedAt": "2026-12-27T08:32:08.055Z",
+      "parent": {
+        "name": "wire 7/52 Ac Pak",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345666/sadaat-electrical-store/products/wire_7_52_ac_pak.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "849"
+        },
+        {
+          "sku": "850"
+        },
+        {
+          "sku": "995"
+        },
+        {
+          "sku": "994"
+        }
+      ]
+    },
+    {
+      "parentSku": "844",
+      "savedAt": "2026-12-27T08:32:08.055Z",
+      "parent": {
+        "name": "Wire 40/76 cc",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345642/sadaat-electrical-store/products/wire_40_76_cc.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "821"
+        },
+        {
+          "sku": "830"
+        }
+      ]
+    },
+    {
+      "parentSku": "859",
+      "savedAt": "2026-12-27T08:32:08.055Z",
+      "parent": {
+        "name": "Wire 7/36 Dawn Red",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345663/sadaat-electrical-store/products/wire_7_36_dawn_red.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "858"
+        },
+        {
+          "sku": "861"
+        },
+        {
+          "sku": "862"
+        }
+      ]
+    },
+    {
+      "parentSku": "863",
+      "savedAt": "2026-12-27T08:32:08.055Z",
+      "parent": {
+        "name": "Wire 7/64 English",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345668/sadaat-electrical-store/products/wire_7_64_english.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "833"
+        },
+        {
+          "sku": "834"
+        }
+      ]
+    },
+    {
+      "parentSku": "866",
+      "savedAt": "2026-12-27T08:32:08.055Z",
+      "parent": {
+        "name": "wire 7/64 I-tec",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345669/sadaat-electrical-store/products/wire_7_64_i_tec.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "1095"
+        },
+        {
+          "sku": "1096"
+        }
+      ]
+    },
+    {
+      "parentSku": "877",
+      "savedAt": "2026-12-27T08:32:08.055Z",
+      "parent": {
+        "name": "Wire 3/29 Lifetime Red",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345636/sadaat-electrical-store/products/wire_3_29_lifetime_red.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "876"
+        },
+        {
+          "sku": "874"
+        },
+        {
+          "sku": "1196"
+        }
+      ]
+    },
+    {
+      "parentSku": "839",
+      "savedAt": "2026-12-27T08:32:08.055Z",
+      "parent": {
+        "name": "Wire 3/29 Pakistan Red",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345637/sadaat-electrical-store/products/wire_3_29_pakistan_red.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "838"
+        },
+        {
+          "sku": "853"
+        },
+        {
+          "sku": "854"
+        }
+      ]
+    },
+    {
+      "parentSku": "842",
+      "savedAt": "2026-12-27T08:32:08.055Z",
+      "parent": {
+        "name": "Wire 3/29 sc pak Red",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345640/sadaat-electrical-store/products/wire_3_29_sc_pak_red.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "840"
+        },
+        {
+          "sku": "855"
+        },
+        {
+          "sku": "856"
+        }
+      ]
+    },
+    {
+      "parentSku": "841",
+      "savedAt": "2026-12-27T08:32:08.055Z",
+      "parent": {
+        "name": "Wire 3/29 sc pak Color",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345639/sadaat-electrical-store/products/wire_3_29_sc_pak_color.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "870"
+        }
+      ]
+    },
+    {
+      "parentSku": "1192",
+      "savedAt": "2026-12-27T08:32:08.055Z",
+      "parent": {
+        "name": "Wire 6mm single Red",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345648/sadaat-electrical-store/products/wire_6mm_single_red.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "1191"
+        }
+      ]
+    },
+    {
+      "parentSku": "1126",
+      "savedAt": "2026-12-27T08:32:08.055Z",
+      "parent": {
+        "name": "Wire Skyway 3/29 Red",
+        "main_image": "https://res.cloudinary.com/ihy8bmgv/image/upload/v1798345675/sadaat-electrical-store/products/wire_skyway_3_29_red.jpg",
+        "thumbnails": "[]",
+        "variants": "[]",
+        "is_variant_child": 0,
+        "merged_into_sku": null
+      },
+      "children": [
+        {
+          "sku": "1127"
+        },
+        {
+          "sku": "1303"
+        },
+        {
+          "sku": "1304"
+        }
+      ]
+    }
+  ]
+}

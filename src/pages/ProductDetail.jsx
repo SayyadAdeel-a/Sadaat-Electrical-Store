@@ -3,6 +3,7 @@ import { priceLabel } from "../lib/format";
 import { useParams, useNavigate, Link } from "react-router-dom";
 import { fetchProductBySlug } from "../lib/api";
 import { getOptimizedProductImage } from "../lib/images";
+import { defaultVariant } from "../lib/variants";
 import { STORE } from "../lib/store";
 import { usePageMeta } from "../lib/seo";
 import { track } from "../lib/track";
@@ -19,16 +20,28 @@ export default function ProductDetail({ products, handleAddToCart, toggleFavorit
     [products, slug]
   );
   const product = propProduct || fetchedProduct;
+  const [selectedSku, setSelectedSku] = useState(null);
+  const variants = useMemo(
+    () => (Array.isArray(product?.variants) ? product.variants : []),
+    [product],
+  );
+  const fallbackVariant = useMemo(() => defaultVariant(variants), [variants]);
+  const activeVariant = useMemo(
+    () => variants.find((v) => String(v.sku) === String(selectedSku)) || fallbackVariant,
+    [variants, selectedSku, fallbackVariant],
+  );
+
   const selectedImage = pickedImage ?? product?.mainImage ?? "";
   const isFav = useMemo(() => product ? favorites.some(f => f.id === product.id) : false, [product, favorites]);
-  const stock = useMemo(() => Number(product?.stock || 0), [product]);
+  const activePrice = activeVariant ? Number(activeVariant.price) : Number(product?.price || 0);
+  const stock = activeVariant ? Number(activeVariant.stock || 0) : Number(product?.stock || 0);
   const isOutOfStock = stock === 0;
   const isLowStock = stock > 0 && stock <= 5;
 
   usePageMeta({
     title: product ? product.name : "Product",
     description: product
-      ? `${product.name} at Sadaat Electrical Store, Saidu Sharif. Rs ${priceLabel(product.price).replace("Rs. ","")}. Call ${STORE.phoneLabel} or order on WhatsApp.`
+      ? `${product.name} at Sadaat Electrical Store, Saidu Sharif. Rs ${priceLabel(activePrice).replace("Rs. ","")}. Call ${STORE.phoneLabel} or order on WhatsApp.`
       : undefined,
     jsonLd: product
       ? {
@@ -40,7 +53,7 @@ export default function ProductDetail({ products, handleAddToCart, toggleFavorit
           category: product.category,
           offers: {
             "@type": "Offer",
-            price: String(product.price),
+            price: String(activePrice),
             priceCurrency: "PKR",
             availability: isOutOfStock ? "https://schema.org/OutOfStock" : "https://schema.org/InStock",
             seller: {
@@ -76,16 +89,19 @@ export default function ProductDetail({ products, handleAddToCart, toggleFavorit
 
   const handleWhatsAppOrder = () => {
     const cleanNumber = STORE.whatsapp;
+    const variationLine = activeVariant
+      ? `\nVariation: ${activeVariant.label} (SKU ${activeVariant.sku})`
+      : "";
     const message = `Hello Sadaat Electrical Store. I want this product.
 
-*${product.name}*
-Rs. ${product.price} x ${quantity} = Rs. ${product.price * quantity}
+*${product.name}*${variationLine}
+Rs. ${activePrice} x ${quantity} = Rs. ${activePrice * quantity}
 
 Link: ${window.location.href}
 
 Please confirm the price and delivery.`;
     const encodedMessage = encodeURIComponent(message);
-    track("whatsapp_order", { item_name: product.name, value: product.price * quantity, currency: "PKR" });
+    track("whatsapp_order", { item_name: product.name, value: activePrice * quantity, currency: "PKR" });
     window.location.assign(`https://wa.me/${cleanNumber}?text=${encodedMessage}`);
   };
 
@@ -157,7 +173,7 @@ Please confirm the price and delivery.`;
               <div>
                 <h1 className="text-2xl lg:text-3xl font-semibold mb-2" style={{color: '#0E2647'}}>{product.name}</h1>
                 <div className="flex items-center gap-3">
-                  <p className="text-xl font-semibold" style={{color: '#0E2647'}}>{priceLabel(product.price)}</p>
+                  <p className="text-xl font-semibold" style={{color: '#0E2647'}}>{priceLabel(activePrice)}</p>
                   {isOutOfStock && (
                     <span className="px-3 py-1 text-xs font-semibold rounded-md" style={{backgroundColor: '#fef2f2', color: '#DC2626'}}>Sold out</span>
                   )}
@@ -180,6 +196,38 @@ Please confirm the price and delivery.`;
                 </svg>
               </button>
             </div>
+
+            {variants.length > 1 && (
+              <div className="my-4 sm:my-5">
+                <span id="pd-variant-label" className="text-xs font-semibold mb-2.5 block" style={{ color: '#4B5563' }}>
+                  Choose variation
+                </span>
+                <div role="group" aria-labelledby="pd-variant-label" className="flex flex-wrap gap-2">
+                  {variants.map((variant) => {
+                    const out = Number(variant.stock || 0) === 0;
+                    const active = String(variant.sku) === String(activeVariant?.sku);
+                    return (
+                      <button
+                        type="button"
+                        key={variant.sku}
+                        aria-pressed={active}
+                        disabled={out}
+                        onClick={() => { setSelectedSku(String(variant.sku)); setQuantity(1); }}
+                        className={`step press px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors min-h-11 ${
+                          out ? 'cursor-not-allowed opacity-50' : ''
+                        }`}
+                        style={active
+                          ? { backgroundColor: '#0E2647', color: '#ffffff', border: '1px solid #0E2647' }
+                          : { backgroundColor: '#ffffff', color: '#0E2647', border: '1px solid #DCE3EE' }}
+                        title={out ? `${variant.label} — out of stock` : variant.label}
+                      >
+                        {variant.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
 
             {product.description && (
               <p className="text-sm leading-relaxed my-4 sm:my-6" style={{color: '#4B5563'}}>{product.description}</p>
@@ -214,7 +262,13 @@ Please confirm the price and delivery.`;
             {/* Actions */}
             <div className="flex flex-col min-[420px]:flex-row gap-3 mb-4 sm:mb-6">
               <button
-                onClick={() => !isOutOfStock && handleAddToCart(product)}
+                onClick={() => !isOutOfStock && handleAddToCart(
+                  product,
+                  quantity,
+                  activeVariant
+                    ? { sku: activeVariant.sku, label: activeVariant.label, price: activeVariant.price, stock: activeVariant.stock }
+                    : null,
+                )}
                 disabled={isOutOfStock}
                 className={`btn-cta flex-1 gap-2 ${isOutOfStock ? 'opacity-50 cursor-not-allowed' : 'hover:brightness-110'}`}
                 style={isOutOfStock ? {backgroundColor: '#4B5563', color: '#ffffff'} : {backgroundColor: '#0E2647', color: '#ffffff'}}

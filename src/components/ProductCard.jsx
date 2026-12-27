@@ -1,20 +1,30 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { getOptimizedProductImage } from "../lib/images";
 import { priceLabel } from "../lib/format";
 
-function getStockTag(product) {
-  const stock = product.stock !== undefined && product.stock !== null ? Number(product.stock) : null;
-  if (stock === 0) return { label: "Out of Stock", key: "outofstock" };
-  if (stock !== null && stock <= 5) return { label: `Only ${stock} left`, key: "lowstock" };
-  return null;
-}
-
 export default function ProductCard({ product, onAddToCart, isFavorite, onToggleFavorite }) {
+  const navigate = useNavigate();
   const [selectedImage, setSelectedImage] = useState(product.mainImage);
-  const stockTag = getStockTag(product);
-  const stock = product.stock !== undefined && product.stock !== null ? Number(product.stock) : null;
+  const variants = Array.isArray(product.variants) ? product.variants : [];
+  const isFamily = variants.length > 1;
+
+  const stock = isFamily
+    ? variants.reduce((sum, v) => sum + Number(v.stock || 0), 0)
+    : product.stock !== undefined && product.stock !== null ? Number(product.stock) : null;
   const isOutOfStock = stock === 0;
+  const stockTag = isOutOfStock
+    ? { label: "Out of Stock", key: "outofstock" }
+    : !isFamily && stock !== null && stock <= 5
+      ? { label: `Only ${stock} left`, key: "lowstock" }
+      : null;
+
+  const prices = variants.map((v) => Number(v.price)).filter(Number.isFinite);
+  const minPrice = prices.length ? Math.min(...prices) : Number(product.price);
+  const maxPrice = prices.length ? Math.max(...prices) : Number(product.price);
+  const priceText = minPrice === maxPrice
+    ? priceLabel(minPrice)
+    : `${priceLabel(minPrice)} – ${priceLabel(maxPrice).replace("Rs. ", "")}`;
 
   return (
     <div className="lift zoom group relative flex h-full flex-col rounded-xl bg-white p-2.5 sm:p-3" style={{border: '1px solid #DCE3EE'}}
@@ -82,22 +92,41 @@ export default function ProductCard({ product, onAddToCart, isFavorite, onToggle
               {product.name}
             </h3>
           </Link>
-          <p className="text-xs sm:text-[13px] font-semibold tabular-nums">{priceLabel(product.price)}</p>
+          <p className="text-xs sm:text-[13px] font-semibold tabular-nums">{priceText}</p>
+          {isFamily && (
+            <p className="text-[10px] sm:text-[11px]" style={{ color: "#8695A5" }}>
+              {variants.length} variations
+            </p>
+          )}
         </div>
         <button type="button"
-          aria-label={isOutOfStock ? `${product.name} is out of stock` : `Add ${product.name} to cart`}
-          onClick={() => (isOutOfStock ? undefined : onAddToCart(product))}
+          aria-label={isOutOfStock
+            ? `${product.name} is out of stock`
+            : isFamily
+              ? `Choose options for ${product.name}`
+              : `Add ${product.name} to cart`}
+          onClick={() => {
+            if (isOutOfStock) return;
+            if (isFamily) navigate(`/product/${product.slug}`);
+            else onAddToCart(product);
+          }}
           disabled={isOutOfStock}
           className={`step press shrink-0 w-9 h-9 sm:w-11 sm:h-11 flex items-center justify-center rounded-lg ${
             isOutOfStock
               ? "bg-brand-blue-light border border-outline text-subtle cursor-not-allowed"
               : "border border-outline hover:bg-ink hover:text-white hover:border-ink"
           }`}
-          title={isOutOfStock ? "Out of stock" : "Add to cart"}
+          title={isOutOfStock ? "Out of stock" : isFamily ? "Choose options" : "Add to cart"}
         >
-          <svg aria-hidden="true" className="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 4v16m8-8H4" />
-          </svg>
+          {isFamily ? (
+            <svg aria-hidden="true" className="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 5l7 7-7 7" />
+            </svg>
+          ) : (
+            <svg aria-hidden="true" className="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 4v16m8-8H4" />
+            </svg>
+          )}
         </button>
       </div>
     </div>

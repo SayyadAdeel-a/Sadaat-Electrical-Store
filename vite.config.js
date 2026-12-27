@@ -34,9 +34,16 @@ function localCatalogue() {
 
         if (url.searchParams.get('slug')) {
           const slug = url.searchParams.get('slug')
-          const found = items.find((p) => p.slug === slug)
+          let found = items.find((p) => p.slug === slug)
+          // A merged child's old URL resolves to its family parent.
+          if (found && found.isVariantChild) {
+            found = items.find((p) => p.sku === found.mergedInto) || found
+          }
           return found ? send(res, 200, found) : send(res, 404, { error: 'Product not found' })
         }
+
+        // Hidden variant children never appear in listings or category counts.
+        items = items.filter((p) => !p.isVariantChild)
 
         if (url.searchParams.get('categories') === 'true') {
           const seen = new Map()
@@ -65,13 +72,22 @@ function localCatalogue() {
             (p) =>
               p.name.toLowerCase().includes(search) ||
               p.category.toLowerCase().includes(search) ||
-              (p.description || '').toLowerCase().includes(search)
+              (p.description || '').toLowerCase().includes(search) ||
+              (Array.isArray(p.variants) && p.variants.some(
+                (v) => String(v.label || '').toLowerCase().includes(search)
+              ))
           )
         }
 
+        const priceOf = (p) => {
+          const prices = (Array.isArray(p.variants) ? p.variants : [])
+            .map((v) => Number(v.price))
+            .filter(Number.isFinite)
+          return prices.length ? Math.min(...prices) : Number(p.price) || 0
+        }
         const sorters = {
-          'price-low': (a, b) => a.price - b.price,
-          'price-high': (a, b) => b.price - a.price,
+          'price-low': (a, b) => priceOf(a) - priceOf(b),
+          'price-high': (a, b) => priceOf(b) - priceOf(a),
           name: (a, b) => a.name.localeCompare(b.name),
           latest: (a, b) => new Date(b.createdAt) - new Date(a.createdAt),
         }

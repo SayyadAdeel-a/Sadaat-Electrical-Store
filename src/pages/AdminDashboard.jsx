@@ -66,7 +66,7 @@ export default function AdminDashboard() {
   const loadProducts = useCallback(async () => {
     setLoading(true);
     try {
-      const data = await fetchProducts({ page: 1, limit: 100 });
+      const data = await fetchProducts({ admin: true, page: 1, limit: 100 });
       const items = Array.isArray(data) ? data : (data?.products || []);
       setProducts(items.map(p => ({ ...p, id: p._id })));
     } catch (err) { console.error("Error:", err); }
@@ -529,6 +529,16 @@ export default function AdminDashboard() {
                               </span>
                             )}
                             <span className="font-display font-semibold truncate max-w-[96px] sm:max-w-[200px] min-w-0" style={{ color: INK }}>{product.name}</span>
+                            {Boolean(product.isVariantChild) && (
+                              <span className="text-[10px] px-1.5 py-0.5 rounded shrink-0" style={{ backgroundColor: "#EEF2F8", color: "#4B5563" }}>
+                                variant
+                              </span>
+                            )}
+                            {!product.isVariantChild && Array.isArray(product.variants) && product.variants.length > 1 && (
+                              <span className="text-[10px] px-1.5 py-0.5 rounded shrink-0" style={{ backgroundColor: "#FDF1DE", color: "#B26A00" }}>
+                                {product.variants.length} options
+                              </span>
+                            )}
                           </div>
                         </td>
                         <td className="p-2 sm:p-4 hidden sm:table-cell">

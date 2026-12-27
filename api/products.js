@@ -21,6 +21,28 @@ function parseThumbnails(raw) {
   }
 }
 
+export function parseVariants(raw) {
+  try {
+    const parsed = JSON.parse(raw || '[]');
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+function cleanVariants(list) {
+  if (!Array.isArray(list)) return [];
+  return list
+    .filter((v) => v && v.sku && v.label)
+    .map((v) => ({
+      sku: String(v.sku),
+      label: String(v.label),
+      price: Number(v.price) || 0,
+      stock: Number.isInteger(Number(v.stock)) && Number(v.stock) >= 0 ? Number(v.stock) : 0,
+      primary: Boolean(v.primary),
+    }));
+}
+
 // Images live in Cloudinary. Turso stores only the link, never the photo data.
 // A data URL or a local path is dropped so photo bytes can never land in Turso.
 const CLOUDINARY_URL = /^https:\/\/res\.cloudinary\.com\//;
@@ -34,7 +56,7 @@ function cloudThumbnails(list) {
 }
 
 // Row -> API shape (keeps _id for backward compatibility with the frontend)
-function toProduct(row) {
+export function toProduct(row) {
   if (!row) return null;
   return {
     _id: String(row.id),
@@ -47,6 +69,10 @@ function toProduct(row) {
     mainImage: row.main_image || undefined,
     thumbnails: parseThumbnails(row.thumbnails),
     description: row.description || undefined,
+    sku: row.sku || undefined,
+    variants: parseVariants(row.variants),
+    isVariantChild: Boolean(row.is_variant_child),
+    mergedInto: row.merged_into_sku || undefined,
     createdAt: row.created_at,
     updatedAt: row.updated_at,
   };
@@ -123,7 +149,16 @@ export default async function handler(req, res) {
       } else {
         result = await db.execute({ sql: 'SELECT * FROM products WHERE slug = ?', args: [req.query.slug] });
       }
-      const product = toProduct(result.rows[0]);
+      let row = result.rows[0];
+      // A hidden child's old URL/link resolves to its parent family.
+      if (row?.is_variant_child && row.merged_into_sku) {
+        const parent = await db.execute({
+          sql: 'SELECT * FROM products WHERE sku = ?',
+          args: [row.merged_into_sku],
+        });
+        if (parent.rows[0]) row = parent.rows[0];
+      }
+      const product = toProduct(row);
       if (!product) return res.status(404).json({ error: 'Not found' });
       res.setHeader('Cache-Control', 'public, s-maxage=120, stale-while-revalidate=600');
       return res.json(product);
@@ -135,7 +170,8 @@ export default async function handler(req, res) {
       const limit = Math.min(50, Math.max(1, parseInt(req.query.limit) || 12));
       const { category, search, sort } = req.query;
 
-      const conditions = [];
+      // Variant children are hidden; their family parent represents them.
+      const conditions = ['is_variant_child = 0'];
       const args = [];
       if (category && category !== 'all') {
         conditions.push('category = ?');
@@ -143,8 +179,10 @@ export default async function handler(req, res) {
       }
       if (search) {
         const pattern = '%' + escapeLike(String(search)) + '%';
-        conditions.push("(name LIKE ? ESCAPE '\\' OR description LIKE ? ESCAPE '\\')");
-        args.push(pattern, pattern);
+        conditions.push(
+          "(name LIKE ? ESCAPE '\\' OR description LIKE ? ESCAPE '\\' OR variants LIKE ? ESCAPE '\\')",
+        );
+        args.push(pattern, pattern, pattern);
       }
       const where = conditions.length ? 'WHERE ' + conditions.join(' AND ') : '';
       const orderBy = SORTS[sort] || 'created_at DESC, id DESC';
@@ -354,6 +392,8 @@ export default async function handler(req, res) {
       if (data.mainImage !== undefined) set('main_image', cloudImageUrl(data.mainImage));
       if (data.description !== undefined) set('description', data.description || null);
       if (data.thumbnails !== undefined) set('thumbnails', JSON.stringify(cloudThumbnails(data.thumbnails)));
+      if (data.sku !== undefined) set('sku', data.sku || null);
+      if (data.variants !== undefined) set('variants', JSON.stringify(cleanVariants(data.variants)));
       fields.push('updated_at = CURRENT_TIMESTAMP');
       args.push(pid);
 
@@ -384,7 +424,18 @@ export default async function handler(req, res) {
     }
 
     if (req.method === 'DELETE' && !req.query?.categories) {
-      await db.execute({ sql: 'DELETE FROM products WHERE id = ?', args: [parseId(req.body.id) || 0] });
+      const pid = parseId(req.body.id) || 0;
+      // Deleting a family parent must not orphan its hidden children.
+      const target = await db.execute({ sql: 'SELECT sku FROM products WHERE id = ?', args: [pid] });
+      const targetSku = target.rows[0]?.sku;
+      if (targetSku) {
+        await db.execute({
+          sql: `UPDATE products SET is_variant_child = 0, merged_into_sku = NULL,
+                  updated_at = CURRENT_TIMESTAMP WHERE merged_into_sku = ?`,
+          args: [targetSku],
+        });
+      }
+      await db.execute({ sql: 'DELETE FROM products WHERE id = ?', args: [pid] });
       return res.json({ success: true });
     }
 

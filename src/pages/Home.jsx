@@ -202,9 +202,17 @@ function SectionHead({ title, subtitle, action, onAction, titleId }) {
 }
 
 function ProductTile({ product, favorites, toggleFavorite, handleAddToCart, navigate }) {
-  const stock = product.stock !== undefined && product.stock !== null ? Number(product.stock) : null;
+  const variants = Array.isArray(product.variants) ? product.variants : [];
+  const isFamily = variants.length > 1;
+  const stock = isFamily
+    ? variants.reduce((sum, v) => sum + Number(v.stock || 0), 0)
+    : product.stock !== undefined && product.stock !== null ? Number(product.stock) : null;
   const isOutOfStock = stock === 0;
   const fav = favorites?.some((f) => f.id === product.id);
+  const prices = variants.map((v) => Number(v.price)).filter(Number.isFinite);
+  const priceText = prices.length && Math.min(...prices) !== Math.max(...prices)
+    ? `${priceLabel(Math.min(...prices))} – ${priceLabel(Math.max(...prices)).replace("Rs. ", "")}`
+    : priceLabel(product.price);
 
   return (
     <article
@@ -266,12 +274,16 @@ function ProductTile({ product, favorites, toggleFavorite, handleAddToCart, navi
           {product.name}
         </h3>
         <p className="font-display text-[16px] tabular-nums mt-0.5" style={{ color: BLUE, fontWeight: 600 }}>
-          {priceLabel(product.price)}
+          {priceText}
         </p>
       </div>
 
       <button
-        onClick={() => !isOutOfStock && handleAddToCart(product)}
+        onClick={() => {
+          if (isOutOfStock) return;
+          if (isFamily) navigate(`/product/${product.slug}`);
+          else handleAddToCart(product);
+        }}
         disabled={isOutOfStock}
         className="step press w-full inline-flex items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-3 min-h-9 sm:min-h-11 rounded-lg text-[12px] sm:text-[14px] font-semibold"
         style={
@@ -281,7 +293,7 @@ function ProductTile({ product, favorites, toggleFavorite, handleAddToCart, navi
         }
       >
         <Icon name="cart" size={18} className="w-4 h-4 sm:w-[18px] sm:h-[18px] shrink-0" />
-        {isOutOfStock ? "Sold out" : "Add to Cart"}
+        {isOutOfStock ? "Sold out" : isFamily ? "Choose options" : "Add to Cart"}
       </button>
     </article>
   );

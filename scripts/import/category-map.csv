@@ -1,0 +1,61 @@
+﻿raw_category,row_count,proposed_slug,confidence,review,example_products,note
+Hardware,99,accessories,medium,,"Building Wire Cutter | Cuttor 6"" | Cuttor 6"" Pride | Daraz Locker | Disc 4"" SJL","Tools & general hardware: cutters, locks, fasteners."
+Panel box,98,switches,medium,YES,Amps meter | Brass connector 8 hole | Breaker 100 3 phase | breaker comb | Breaker ELCB 63 amps,"Distribution/switchgear: breakers, kWh meters, bus connectors, panel boxes. Closest nav is Switches & Sockets; owner may want a dedicated Distribution category."
+Fan,79,fans,high,,"AR Ceiling Fan Ac/Dc | Ball Bearing 6201 | Ball Bearing 6202 | Ball Bearing 6203 | Bracket Fan 18"" GFC",Ceiling/AC-DC fans + fan bearings/parts.
+Wire,73,wiring,high,,English 7/29 Black | English 7/29 Red | Opal 3/29 Black | Opal 3/29 Color | Opal 3/29 Red,"Electrical wire/cable (7/29, 3/29; English/Opal)."
+Washing Machine,67,appliances,high,,Baby machine pipe | Dryer cc | Dryer Motor CC | Dryer SM Metal | Dryer SM Plastic,"Washer/dryer spares: motors, pipes, timers, metal parts."
+Holder,46,switches,medium,YES,Gate ball | Gate ball holder | Gate ball pipe holder | Holder adopter B22 | Holder adopter B22 to B22,Mostly lamp/bulb holders & B22 adapters; some gate/pipe holders mixed in. Review.
+Electronic,45,accessories,medium,,Camera Charger | Carbon drill 30 | Carbon drill 40 | Carbon drill 50 | Carbon drill 52,"Mixed electronics/tool parts: carbon brushes, chargers, circuits."
+Lintel,43,wiring,medium,,Back Box 3×3 King | Back Box 3×3 Turkplast | Back Box 6×3 King | Back Box 6×3 Turkplast | Back Box cover 3×3,Flush/back boxes for wiring devices (King/Turkplast). Supplier label 'Lintel'.
+Heater,39,appliances,high,,"Ancher Plus 2200 | Ancher Plus Stand | Electric Stove RAF | Heater 1000 kitchen 7"" | Heater 1000 Vertical","Room heaters, electric stoves, stands & parts."
+Decore Light,36,lighting,high,,Chain 2mm | Chain 3mm | Decore Light Strip 17m | Decore Light Strip 5m | Decore Light Strip ac/dc,"Decorative light strips, chains & fittings."
+LED Light,35,lighting,high,,Chip DL | Chip WL | Circuit 15uf | DOB Chip 12w | DOB Chip 18w,"LED chips, DOB, drivers, circuits & lights."
+Shoe,31,accessories,low,YES,Computer shoe barq | Computer shoe german | Computer shoe Marken | Computer shoe Porcelain | Female Opal,'Computer shoe' (porcelain/terminal parts?) — unclear product; owner to confirm fittings vs wiring.
+Iron,27,appliances,high,,Iron adjusment | Iron Adjustment cover | Iron Adjustment Handle | Iron automatic | Iron automatic Al Badr,"Electric iron spares (adjustment, handle, thermostat)."
+Extension,26,wiring,high,,Extension 075 | Extension 808 | Extension 808 cc | Extension Apple | Extension box 2 hole,Extension leads / reels.
+DC,25,accessories,low,YES,Charge Controller 30A | DC Breaker 32 Amps | DC Breaker 63 Amps | DC Car Light | DC Come back,"Mixed DC/solar: charge controllers, DC breakers, car lights. Confirm aisle (switchgear vs power/accessories)."
+Appliances,24,appliances,medium,,Barqi Madhani | Fridge Light Bulb | Fridge Light LED | Gas Golden Fuji geyser 10L | Gas Golden Fuji geyser 8L,Appliance spares & small appliances (geyser/fridge/gas).
+Capacitor,22,accessories,medium,,Capacitor 1.6 Fuji | Capacitor 10uf | Capacitor 10uf Fuji | Capacitor 12uf | Capacitor 138-182,Fan/motor capacitors & small components.
+Blender,21,appliances,high,,110 Phool 5/8 | 110 Phool 6/8 | Blender Jug bosh | Blender Panasonic 2in1 | Blender Switch Round,"Blenders, jugs & parts."
+SMD,21,lighting,high,,COB 1w | COB 2w | SMD 12+12 | SMD 12w I-tec | SMD 18w I-tec adjustable,SMD/COB/LED components & bulbs.
+Battery,20,appliances,low,YES,AC Outdoor Stand | Battary thimble extra large | Battery 100Ah 9P | Battery Acid | Battery Clip Extra small,Batteries + stands/acid/terminals. No power/UPS aisle; confirm Appliances vs Accessories.
+Emergency Lights,20,lighting,high,,CHZM LED 20w | DP supply lead | Emergency Light JY978 | Eye Power LED 20w | Fanalkee LED 20w,Emergency lights & supply leads.
+Pak fitting,20,lighting,medium,,"Ceiling Hole Cover | Ceiling Rose | Channel  1"" KSA | Channel 1"" zalmi | Channel ¾"" KSA","Installation fittings: ceiling rose, hole cover, channel."
+Opal Copper,18,switches,high,,Opal Copper 1+1 | Opal Copper 10in1 | Opal Copper 2+1 | Opal Copper 2+2 | Opal Copper 32A Switch,Opal Copper switch/socket series.
+Opal Pearl White,17,switches,high,,Opal P 1+1 | Opal P 10in1 | Opal P 2+1 | Opal P 2+2 | Opal P 32A Switch,Opal Pearl White switch/socket series.
+Smart Orbit,17,switches,high,,Dimmer Smart Orbit | Smart Orbit 1+1 | Smart Orbit 10in1 | Smart Orbit 2+1 | Smart Orbit 2+2,Smart Orbit switch/dimmer series.
+ECM,16,switches,high,,Dimmer ECM | ECM 1+1 | ECM 2+1 | ECM 2+2 | ECM 4+2,Switch/socket/dimmer series (ECM).
+Gas,16,appliances,low,YES,Gas clip | Gas Clip Adjustable | Gas Compressor | Gas Compressor KADA | Gas Cross T,"Gas appliance spares: clips, compressor/geyser parts. Confirm aisle."
+Smart S1,16,switches,high,,Dimmer Smart S1 | Smart S1 1+1 | Smart S1 10in1 | Smart S1 2+1 | Smart S1 2+2,Smart S1 switch/dimmer series.
+Trust Magnum,16,switches,high,,Dimmer Trust Megnum | Trust Megnum 1+1 | Trust Megnum 2+1 | Trust Megnum 2+2 | Trust Megnum 32A Switch,Trust Magnum switch/dimmer series.
+Clip,15,accessories,high,,Channel Clip | Clip 10mm Taiwan | Clip 12mm Taiwan | Clip 14mm Taiwan | Clip 16mm Taiwan,Cable/conduit clips.
+Screws,15,accessories,high,,Geyser Screw #20 | Geyser Screw #24 | Rawal plug #12 Local | Rawal Plug KPI | Rawal Plug Opal,Screws & wall plugs.
+Cooler,14,appliances,medium,YES,Ac Cooler Blade | AC Cooler Swing | AC/DC adopter Relay | Baleno Motor | Cooler Ac,"Air-cooler parts (blade, swing, relay, motor). Mapped to Appliances; could sit in Fans."
+Nail,14,accessories,high,,"Nail 4"" inches | Nail 5"" inches | Steel Nail 1.5"" 3mm | Steel Nail 1.5"" Taiwan | Steel Nail 1"" 2mm",Steel nails.
+Olympic,14,switches,high,,Major Socket | Major Switch | Olympic Bell push Star | Olympic Board 10 | Olympic Board 12,"Olympic/Major switch, socket, bell & board series."
+Switch Socket,14,switches,high,,Bed Switch Karry | Bed Switch SK | China Fitting Socket | China Fitting Switch | Fuse porceline large,"Switches & sockets (bed switches, fittings)."
+DC Fan,13,fans,low,YES,"Baleno Stand | Cooler blade | Cycle Screw 1.25"" | Cycle Screw 2"" | DC Fan blade small",Label says DC Fan but rows are cooler/fan parts & screws. Mapped to Fans; review.
+ECM White,13,switches,high,,Dimmer ECM W | ECM W 1+1 | ECM W 2+1 | ECM W 2+2 | ECM W 4+2,ECM white finish switch/dimmer series.
+Power supply,13,accessories,medium,,Adopter Ac to Dc 3 amps HQ | Adopter Ac to Dc 6 amps | Adopter Ac to Dc Baleno | Adopter Ac/Dc 6 Amps | Adopter Ac/Dc 6 Amps LQ,AC/DC adapters & power supplies.
+Pride G,13,switches,high,,Pride G 1+1 | Pride G 10in1 | Pride G 2+1 | Pride G 2+2 | Pride G 32A Switch,Pride G switch/socket series.
+Cable TV,12,wiring,medium,,Cable TV DP 2 | Cable TV DP 3 | Cable TV DP 4 | Cable TV Jointer | Cable TV Pin,"CATV splitters, jointers & connectors."
+Curtain,12,accessories,medium,,Curtain Bracket | Curtain Bracket Angle | Curtain Bracket Chrome | Curtain Bracket Chrome Double | Curtain Bracket Round,Curtain brackets & hardware.
+Power Plug,11,switches,medium,,Light Plug Protector | Lite plug Major 9in1 | Main Switch Protector | Power plug 10in1 rc | Power Plug 3in1 SK,"Plugs, multi-plugs & protectors."
+Tools,11,accessories,medium,,Goti 10 | Goti 12 | Goti 13 | Goti 15 | Goti 16,Tools/hardware (goti/sizes).
+Bell,9,switches,high,,Bell Ceiling | Bell ding dung | Bell Excel Telephone | Bell KTC | Bell Push Major,Doorbells / buzzers (wiring fittings).
+Board,9,switches,medium,,Board 7x4 Hole 5 | Board 8x10 | Galaxy 4x4 Hole 1 | Galaxy 4x4 Hole 2 | Galaxy 4x4 Hole 3,Electrical switch/mounting & distribution boards.
+Tube,8,lighting,high,,Basin Light 10w | Basin Light 20w | Tube 18w Dai-Ichi | Tube 18w Maxlight | Tube Light 40w Maxlite,Tube & basin lights.
+Dimmer,7,switches,high,,Dimmer Futina | Dimmer Major | Dimmer Olympic nice | Dimmer Olympic star | Dimmer Opal Copper,Dimmers (Futina/Major/Olympic).
+Cable tie,6,accessories,high,,cable tie 100 | cable tie 150 | cable tie 200 | cable tie 250 | cable tie 300,Cable ties (consumable fasteners).
+Flood Light,6,lighting,high,,Flash Light Liteon 50w | Flood Light 100w | Flood Light china AC | Flood Light green light 100 watt | Flood Light Green Light 50 watt,Flood / flash lights.
+Main Switch,5,switches,high,,Main Switch 30A KM | Main Switch 4x4 Major | Main Switch Major pocilein | Main Switch Open | Main Swith 6x4 Major,Main switches / changeover / breakers.
+Sewing machine,5,appliances,medium,,Sewing machine belt | Sewing machine Connection | Sewing machine lead felco | Sewing machine motor | Sewing machine starter,"Sewing machine spares (belt, motor, lead)."
+Geyser,4,appliances,high,,Geyser Warshell | Geysur Thermostate Coaster | Geysur Thermostate Italy | Geysur Thermostate Reko,"Geyser parts (thermostat, element, housing)."
+Solar,4,appliances,medium,,Hot Plate Circuit | Hot Plate Element 2.2k | Hot Plate Fan | Hot Plate Sensor,"Supplier label 'Solar' but rows are hot-plate/stove parts (element, circuit, sensor)."
+Telephone,4,wiring,medium,,Telephone DP | Telephone DP2 | Telephone wire 10m | Telephone wire 2m,Telephone wire & distribution points.
+Rawal plug,3,accessories,high,,Rawal plug #12 Opal | Rawal plug #20 | Rawal plug #24,Wall plugs (rawl plugs) for screws.
+Century Brown,2,switches,high,,"Dimmer Century Brown | Pride 5"" Disc",Switch/dimmer finish series (brand).
+King Sw & SO,2,switches,high,,King Socket | King Switch,King switches & sockets.
+F20 Zalmi,1,switches,medium,,F20 Zalmi BP Double,Switch/socket series (1 row: 'BP Double').
+Opal Rose white,1,switches,high,,Dimmer Opal RW,Opal Rose dimmer/switch finish (1 row).
+Scale,1,accessories,low,YES,Scale wire,Single unclear row ('Scale wire'); confirm product/aisle.

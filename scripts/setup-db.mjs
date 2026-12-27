@@ -13,12 +13,32 @@ const db = createClient({
 });
 
 const schema = fs.readFileSync(new URL('./schema.sql', import.meta.url), 'utf8');
-await db.executeMultiple(schema);
-// Upgrade databases created before the stock column existed.
-const cols = await db.execute('PRAGMA table_info(products)');
-if (!cols.rows.some((r) => r.name === 'stock')) {
-  await db.execute('ALTER TABLE products ADD COLUMN stock INTEGER NOT NULL DEFAULT 0');
-  console.log('Added stock column to products.');
+
+// On a database that already has a products table, add the columns it is
+// missing BEFORE running schema.sql: schema.sql indexes new columns, and an
+// old table without them would fail there before the upgrades ran.
+const productsTable = await db.execute(
+  "SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'products'",
+);
+if (productsTable.rows.length) {
+  const cols = await db.execute('PRAGMA table_info(products)');
+  const have = new Set(cols.rows.map((r) => r.name));
+  const upgrades = [
+    ['stock', 'INTEGER NOT NULL DEFAULT 0'],
+    ['sku', 'TEXT'],
+    ['variants', "TEXT NOT NULL DEFAULT '[]'"],
+    ['is_variant_child', 'INTEGER NOT NULL DEFAULT 0'],
+    ['merged_into_sku', 'TEXT'],
+  ];
+  for (const [name, type] of upgrades) {
+    if (have.has(name)) continue;
+    await db.execute(`ALTER TABLE products ADD COLUMN ${name} ${type}`);
+    console.log(`Added ${name} column to products.`);
+  }
 }
+
+await db.executeMultiple(schema);
+await db.execute('CREATE UNIQUE INDEX IF NOT EXISTS idx_products_sku ON products (sku)');
+await db.execute('CREATE INDEX IF NOT EXISTS idx_products_variant_child ON products (is_variant_child)');
 
 console.log('Schema applied (products, categories, users).');
