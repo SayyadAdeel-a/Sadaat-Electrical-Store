@@ -11,6 +11,7 @@ import AdPopup from "./components/AdPopup";
 import MobileActionBar from "./components/MobileActionBar";
 import { initScrollReveal } from "./lib/scrollReveal";
 import { lineKey, itemStock } from "./lib/cartLines";
+import { useRobots } from "./lib/seo";
 
 const Home = lazy(() => import("./pages/Home"));
 const AllProducts = lazy(() => import("./pages/AllProducts"));
@@ -45,7 +46,18 @@ function readStoredList(key) {
 }
 
 function WithAdminShell({ children }) {
+  // Admin areas must stay out of the index. The shell covers /admin and all
+  // /admin/* routes in both the storefront and admin route blocks.
+  useRobots("noindex, follow");
   return <AdminShell>{children}</AdminShell>;
+}
+
+// Standalone non-indexed route wrapper for pages that render without
+// AdminShell (login, cart, favorites). Renders children unchanged while
+// applying the noindex robots tag through the shared seo manager.
+function NoIndex({ children }) {
+  useRobots("noindex, follow");
+  return children;
 }
 
 function PageSkeleton() {
@@ -222,9 +234,9 @@ function App() {
                   <Route path="/contact" element={<Contact />} />
                   <Route path="/privacy" element={<Privacy />} />
                   <Route path="/terms" element={<Terms />} />
-                  <Route path="/favorites" element={<Favorites favorites={favorites} addToCart={handleAddToCart} removeFromFavorites={(id) => setFavorites(favorites.filter((f) => f.id !== id))} />} />
-                  <Route path="/cart" element={<Cart cart={cart} products={products} removeFromCart={removeFromCart} updateQuantity={updateCartQuantity} />} />
-                  <Route path="/admin/login" element={<AdminLogin />} />
+                  <Route path="/favorites" element={<NoIndex><Favorites favorites={favorites} addToCart={handleAddToCart} removeFromFavorites={(id) => setFavorites(favorites.filter((f) => f.id !== id))} /></NoIndex>} />
+                  <Route path="/cart" element={<NoIndex><Cart cart={cart} products={products} removeFromCart={removeFromCart} updateQuantity={updateCartQuantity} /></NoIndex>} />
+                  <Route path="/admin/login" element={<NoIndex><AdminLogin /></NoIndex>} />
                   <Route path="/admin/dashboard" element={<WithAdminShell><AdminDashboard /></WithAdminShell>} />
                   <Route path="/admin/content" element={<WithAdminShell><AdminContent /></WithAdminShell>} />
                   <Route path="/admin/media" element={<WithAdminShell><AdminMedia /></WithAdminShell>} />
@@ -246,7 +258,7 @@ function App() {
           <main id="main">
             <Suspense fallback={<PageSkeleton />}>
               <Routes>
-                <Route path="/admin/login" element={<AdminLogin />} />
+                <Route path="/admin/login" element={<NoIndex><AdminLogin /></NoIndex>} />
                 <Route path="/admin/dashboard" element={<WithAdminShell><AdminDashboard /></WithAdminShell>} />
                   <Route path="/admin/content" element={<WithAdminShell><AdminContent /></WithAdminShell>} />
                   <Route path="/admin/media" element={<WithAdminShell><AdminMedia /></WithAdminShell>} />

@@ -1,4 +1,4 @@
-import { STORE, getOpenState, hourRows } from "../lib/store";
+import { STORE, getOpenState, hourRows, absoluteUrl } from "../lib/store";
 import { usePageMeta } from "../lib/seo";
 import { track } from "../lib/track";
 import { ASSETS } from "../lib/assets";
@@ -47,29 +47,22 @@ function WhatsAppIcon({ className = "" }) {
 export default function Contact() {
   const c = useSiteContent("contact");
   const faqs = buildFaqs(c);
+  const contactFaqs = faqs.filter((f) => f && f.q && f.a);
   usePageMeta({
     title: "Contact and store location",
     description: `Visit ${STORE.name} at ${STORE.address}. Open 8 AM to 7 PM, Friday closed. Call ${STORE.phoneLabel} or send a WhatsApp message.`,
-    jsonLd: {
-      "@context": "https://schema.org",
-      "@type": "ElectronicsStore",
-      name: STORE.name,
-      image: ASSETS.logoFull,
-      telephone: STORE.phone,
-      email: STORE.email,
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: "Faizabad Rd",
-        addressLocality: "Saidu Sharif",
-        postalCode: "19130",
-        addressCountry: "PK",
-      },
-      geo: { "@type": "GeoCoordinates", latitude: 34.758801, longitude: 72.3527794 },
-      openingHoursSpecification: [
-        { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday"], opens: "08:00", closes: "19:00" },
-        { "@type": "OpeningHoursSpecification", dayOfWeek: ["Saturday", "Sunday"], opens: "08:00", closes: "19:00" },
-      ],
-    },
+    canonical: absoluteUrl("/contact"),
+    jsonLd: contactFaqs.length
+      ? {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: contactFaqs.map((f) => ({
+            "@type": "Question",
+            name: f.q,
+            acceptedAnswer: { "@type": "Answer", text: f.a },
+          })),
+        }
+      : undefined,
   });
 
   const openState = getOpenState();

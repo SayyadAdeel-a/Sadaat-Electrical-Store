@@ -1,0 +1,9 @@
+# Sadaat Electrical Store — permissive crawl policy.
+# Utility, search, sort and filtered URLs are de-indexed with in-page
+# robots/noindex + canonical tags rather than Disallow rules: blocking them
+# here would stop crawlers fetching the HTML that carries those signals, and
+# blocking /api/ would block the product data the storefront needs to render.
+User-agent: *
+Allow: /
+
+Sitemap: https://sadaat-electrical-store.vercel.app/sitemap.xml

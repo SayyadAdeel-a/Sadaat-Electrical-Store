@@ -10,6 +10,7 @@ export default function NotFound() {
   usePageMeta({
     title: "Page not found",
     description: "This page does not exist. Browse the Sadaat Electrical Store catalogue or contact the shop.",
+    robots: "noindex, follow",
   });
 
   return (

@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import { getOptimizedProductImage } from "../lib/images";
 import { STORE, HOURS_TEXT } from "../lib/store";
 import { ASSETS } from "../lib/assets";
@@ -220,8 +220,8 @@ function ProductTile({ product, favorites, toggleFavorite, handleAddToCart, navi
       style={{ border: `1px solid ${LINE}` }}
     >
       <div className="relative">
-        <button
-          onClick={() => navigate(`/product/${product.slug}`)}
+        <Link
+          to={`/product/${product.slug}`}
           className="block w-full rounded-lg overflow-hidden p-1 sm:p-1.5 aspect-[4/3] sm:aspect-[4/3]"
           style={{ backgroundColor: WASH }}
           aria-label={product.name}
@@ -233,7 +233,7 @@ function ProductTile({ product, favorites, toggleFavorite, handleAddToCart, navi
             decoding="async"
             className="w-full h-full object-contain"
           />
-        </button>
+        </Link>
 
         {isOutOfStock && (
           <span
@@ -497,9 +497,9 @@ export default function Home({ products, handleAddToCart, toggleFavorite, favori
 
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 lg:gap-4">
             {categories.map((cat) => (
-              <button
+              <Link
                 key={cat.slug}
-                onClick={() => navigate(`/products?category=${cat.slug}`)}
+                to={`/products?category=${cat.slug}`}
                 className="lift zoom group relative rounded-xl overflow-hidden aspect-[4/3] lg:aspect-[4/5]" data-reveal
                 style={{ border: `1px solid ${LINE}` }}
               >
@@ -519,7 +519,7 @@ export default function Home({ products, handleAddToCart, toggleFavorite, favori
                     {cat.name}
                   </span>
                 </span>
-              </button>
+              </Link>
             ))}
           </div>
         </div>

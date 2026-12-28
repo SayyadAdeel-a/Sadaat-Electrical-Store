@@ -19,6 +19,25 @@ export const STORE = {
   ],
 };
 
+// Canonical public origin. The default Vercel alias is used until the custom
+// domain is purchased. To switch domains later: change SITE_URL here, then
+// regenerate public/sitemap.xml and update the absolute URLs hardcoded in
+// index.html, public/robots.txt and public/llms.txt.
+export const SITE_URL = "https://sadaat-electrical-store.vercel.app";
+
+export const SITE_NAME = "Sadaat Electrical Store";
+
+// Single JSON-LD node id for the one store business, so the static shell
+// entity, the contact page and product sellers all merge into one node.
+export const STORE_ENTITY_ID = `${SITE_URL}/#store`;
+
+export const STORE_SAME_AS = ["https://www.facebook.com/SadaatElectricalStore"];
+
+export const STORE_LOGO_URL = `${SITE_URL}/sadaat-electric-store-logo.png`;
+
+export const absoluteUrl = (path = "/") =>
+  `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;
+
 const DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
 const toLabel = (hour24) => {

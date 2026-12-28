@@ -1,0 +1,31 @@
+# Sadaat Electrical Store
+
+> Electrical and home-appliance shop in Saidu Sharif, Swat, Khyber Pakhtunkhwa, Pakistan. Lighting, switches and sockets, wiring and cable, fans, small home appliances and repair spares, and electrical accessories. Order by phone or WhatsApp, or visit the Faizabad Road shop. Open 8 AM to 7 PM, Monday to Thursday and Saturday to Sunday; closed Friday.
+
+Sadaat Electrical Store is a physical electrical retailer in Saidu Sharif. This file is a plain-text guide to the public website for AI assistants and answer engines. The canonical website is https://sadaat-electrical-store.vercel.app (a custom domain will be added later). Product prices, stock and variant availability are confirmed with the store by phone or WhatsApp before ordering; delivery scope and warranty terms are confirmed at purchase.
+
+## Key pages
+
+- [Home](https://sadaat-electrical-store.vercel.app/): Store overview, featured categories and latest products.
+- [All products](https://sadaat-electrical-store.vercel.app/products): Full catalogue with category filters, search and sorting.
+- [About](https://sadaat-electrical-store.vercel.app/about): About the shop and what it sells.
+- [Contact and location](https://sadaat-electrical-store.vercel.app/contact): Address, opening hours, phone, WhatsApp, email and map.
+- [Privacy policy](https://sadaat-electrical-store.vercel.app/privacy): How the site handles information.
+- [Terms and conditions](https://sadaat-electrical-store.vercel.app/terms): Ordering and site terms.
+
+## Product categories
+
+- [Lighting](https://sadaat-electrical-store.vercel.app/products?category=lighting): LED bulbs and drivers, tube and basin lights, flood and decorative strip lights, emergency lights, holders and fittings.
+- [Switches and sockets](https://sadaat-electrical-store.vercel.app/products?category=switches): Wall switches, sockets, dimmers, door bells, plugs and adapters, plus main switches, breakers and distribution items.
+- [Wiring](https://sadaat-electrical-store.vercel.app/products?category=wiring): Wire and cable, extension leads and reels, conduit and clips, mounting boxes, TV and telephone connectors.
+- [Fans](https://sadaat-electrical-store.vercel.app/products?category=fans): Ceiling, bracket and AC/DC fans, plus bearings, blades and selected cooler or motor spares.
+- [Home appliances](https://sadaat-electrical-store.vercel.app/products?category=appliances): Small appliances and repair spares — geysers, heaters, stoves, irons, blenders, washer/dryer and sewing-machine parts, gas and fridge components.
+- [Accessories](https://sadaat-electrical-store.vercel.app/products?category=accessories): Tools and hardware, cable ties and clips, fasteners, capacitors, adapters, brackets and installation consumables.
+
+## Products, ordering and store facts
+
+- Product pages use the form `https://sadaat-electrical-store.vercel.app/product/<slug>` and include name, price, variations, description and images.
+- Phone: +92 342 9619908. WhatsApp: 923429619908. Email: sayyadzada@hotmail.com.
+- Shop: Faizabad Rd, Saidu Sharif, 19130, Khyber Pakhtunkhwa, Pakistan.
+- Listed payment options include cash on delivery and bank transfer; delivery scope and timing are confirmed when ordering.
+- Sitemap: https://sadaat-electrical-store.vercel.app/sitemap.xml

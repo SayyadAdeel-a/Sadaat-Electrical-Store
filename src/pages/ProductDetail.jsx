@@ -1,16 +1,55 @@
 import { useState, useEffect, useMemo } from "react";
 import { priceLabel } from "../lib/format";
-import { useParams, useNavigate, Link } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
 import { fetchProductBySlug } from "../lib/api";
 import { getOptimizedProductImage } from "../lib/images";
 import { defaultVariant } from "../lib/variants";
-import { STORE } from "../lib/store";
+import { STORE, absoluteUrl, STORE_ENTITY_ID } from "../lib/store";
 import { usePageMeta } from "../lib/seo";
+import { categoryLabel } from "../lib/categoryContent";
 import { track } from "../lib/track";
+
+function plainProductText(description) {
+  if (!description) return "";
+  return String(description)
+    .replace(/\p{Extended_Pictographic}/gu, "")
+    .replace(/[\u{FE0F}\u{200D}]/gu, "")
+    .replace(/[*_#>•·–—-]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function metaDescriptionFor(product, activePrice) {
+  const text = plainProductText(product.description);
+  if (text) {
+    const max = 155;
+    if (text.length <= max) return text;
+    const cut = text.slice(0, max - 1);
+    const lastSpace = cut.lastIndexOf(" ");
+    const end = lastSpace > 80 ? cut.slice(0, lastSpace) : cut;
+    return `${end.trimEnd()}…`;
+  }
+  return `${product.name} at Sadaat Electrical Store, Saidu Sharif. Rs ${priceLabel(activePrice).replace("Rs. ", "")}. Call ${STORE.phoneLabel} or order on WhatsApp.`;
+}
+
+const storeSeller = {
+  "@id": STORE_ENTITY_ID,
+  "@type": "ElectronicsStore",
+  name: STORE.name,
+  telephone: STORE.phone,
+  url: absoluteUrl("/"),
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Faizabad Rd",
+    addressLocality: "Saidu Sharif",
+    addressRegion: "Khyber Pakhtunkhwa",
+    postalCode: "19130",
+    addressCountry: "PK",
+  },
+};
 
 export default function ProductDetail({ products, handleAddToCart, toggleFavorite, favorites }) {
   const { slug } = useParams();
-  const navigate = useNavigate();
   const [fetchedProduct, setFetchedProduct] = useState(null);
   const [pickedImage, setPickedImage] = useState(null);
   const [quantity, setQuantity] = useState(1);
@@ -38,32 +77,69 @@ export default function ProductDetail({ products, handleAddToCart, toggleFavorit
   const isOutOfStock = stock === 0;
   const isLowStock = stock > 0 && stock <= 5;
 
+  const productUrl = product ? absoluteUrl(`/product/${product.slug}`) : undefined;
+  const categorySlug = product?.category ? String(product.category) : "all";
+  const catLabel = categoryLabel(categorySlug);
+  const variantPrices = variants.map((v) => Number(v.price)).filter(Number.isFinite);
+  const lowPrice = variantPrices.length ? Math.min(...variantPrices) : activePrice;
+  const highPrice = variantPrices.length ? Math.max(...variantPrices) : activePrice;
+  const anyInStock = variants.length
+    ? variants.some((v) => Number(v.stock || 0) > 0)
+    : !isOutOfStock;
+
   usePageMeta({
     title: product ? product.name : "Product",
-    description: product
-      ? `${product.name} at Sadaat Electrical Store, Saidu Sharif. Rs ${priceLabel(activePrice).replace("Rs. ","")}. Call ${STORE.phoneLabel} or order on WhatsApp.`
-      : undefined,
+    description: product ? metaDescriptionFor(product, activePrice) : undefined,
+    canonical: productUrl,
+    ogImage: product?.mainImage || undefined,
+    ogType: product ? "product" : undefined,
+    robots: product ? "index, follow" : "noindex, follow",
     jsonLd: product
-      ? {
-          "@context": "https://schema.org",
-          "@type": "Product",
-          name: product.name,
-          image: product.mainImage ? [product.mainImage] : undefined,
-          description: product.description || `${product.name} available at ${STORE.name}.`,
-          category: product.category,
-          offers: {
-            "@type": "Offer",
-            price: String(activePrice),
-            priceCurrency: "PKR",
-            availability: isOutOfStock ? "https://schema.org/OutOfStock" : "https://schema.org/InStock",
-            seller: {
-              "@type": "ElectronicsStore",
-              name: STORE.name,
-              telephone: STORE.phone,
-              address: STORE.address,
-            },
+      ? [
+          {
+            "@context": "https://schema.org",
+            "@type": "Product",
+            "@id": `${productUrl}#product`,
+            name: product.name,
+            url: productUrl,
+            image: product.mainImage ? [product.mainImage] : undefined,
+            description: plainProductText(product.description) || `${product.name} available at ${STORE.name}.`,
+            category: product.category,
+            sku: product.sku ? String(product.sku) : undefined,
+            itemCondition: "https://schema.org/NewCondition",
+            offers: variants.length > 1
+              ? {
+                  "@type": "AggregateOffer",
+                  priceCurrency: "PKR",
+                  lowPrice: String(lowPrice),
+                  highPrice: String(highPrice),
+                  offerCount: variants.length,
+                  availability: anyInStock ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+                  itemCondition: "https://schema.org/NewCondition",
+                  url: productUrl,
+                  seller: storeSeller,
+                }
+              : {
+                  "@type": "Offer",
+                  price: String(activePrice),
+                  priceCurrency: "PKR",
+                  availability: isOutOfStock ? "https://schema.org/OutOfStock" : "https://schema.org/InStock",
+                  itemCondition: "https://schema.org/NewCondition",
+                  url: productUrl,
+                  sku: activeVariant?.sku ? String(activeVariant.sku) : (product.sku ? String(product.sku) : undefined),
+                  seller: storeSeller,
+                },
           },
-        }
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
+              { "@type": "ListItem", position: 2, name: catLabel, item: absoluteUrl(`/products?category=${encodeURIComponent(categorySlug)}`) },
+              { "@type": "ListItem", position: 3, name: product.name, item: productUrl },
+            ],
+          },
+        ]
       : undefined,
   });
 
@@ -117,21 +193,23 @@ Please confirm the price and delivery.`;
   return (
     <div className="min-h-screen" style={{backgroundColor: '#F4F6FA'}}>
       {/* Breadcrumb */}
-      <div className="py-3" style={{borderBottom: '1px solid #EEF2F8'}}>
+      <nav aria-label="Breadcrumb" className="py-3" style={{borderBottom: '1px solid #EEF2F8'}}>
         <div className="max-w-7xl mx-auto px-4 lg:px-6">
-          <button type="button"
-            aria-label="Go back to previous page"
-            onClick={() => navigate(-1)}
-            className="text-sm font-medium hover:underline inline-flex items-center gap-1 min-h-[44px]"
-            style={{color: '#0E2647'}}
-          >
-            <svg aria-hidden="true" className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-            </svg>
-            Back
-          </button>
+          <ol className="flex flex-wrap items-center gap-1.5 text-sm" style={{color: '#4B5563'}}>
+            <li>
+              <Link to="/" className="font-medium hover:underline" style={{color: '#0E2647'}}>Home</Link>
+            </li>
+            <li aria-hidden="true">/</li>
+            <li>
+              <Link to={`/products?category=${encodeURIComponent(product.category)}`} className="font-medium hover:underline" style={{color: '#0E2647'}}>{catLabel}</Link>
+            </li>
+            <li aria-hidden="true">/</li>
+            <li>
+              <span aria-current="page" className="font-medium" style={{color: '#0E2647'}}>{product.name}</span>
+            </li>
+          </ol>
         </div>
-      </div>
+      </nav>
 
       <div data-reveal className="max-w-7xl mx-auto px-4 lg:px-6 section-y">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-12">

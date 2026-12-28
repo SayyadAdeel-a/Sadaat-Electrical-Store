@@ -13,6 +13,7 @@ const shopLinks = [
   { name: "Wiring", path: "/products?category=wiring" },
   { name: "Fans", path: "/products?category=fans" },
   { name: "Home Appliances", path: "/products?category=appliances" },
+  { name: "Accessories", path: "/products?category=accessories" },
 ];
 
 const companyLinks = [
