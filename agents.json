@@ -1,0 +1,15 @@
+{
+  "name": "Sadaat Electrical Store Assistant",
+  "description": "AI assistant for Sadaat Electrical Store, Swat, Pakistan",
+  "version": "1.0",
+  "capabilities": [
+    "product_inquiry",
+    "order_placement",
+    "inventory_check",
+    "store_location"
+  ],
+  "endpoints": {
+    "product_search": "/products",
+    "store_contact": "/contact"
+  }
+}

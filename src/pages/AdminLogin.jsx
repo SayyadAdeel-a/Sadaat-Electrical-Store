@@ -97,7 +97,7 @@ export default function AdminLogin() {
             </div>
           )}
 
-          <form onSubmit={handleLogin} className="space-y-5">
+          <form onSubmit={handleLogin} data-mcp-action="login" data-mcp-description="Admin login form" className="space-y-5">
             <div>
               <label htmlFor="admin-email" className="block text-[12px] font-semibold mb-2" style={{ color: MUTED }}>Email address</label>
               <div className="relative">
@@ -108,7 +108,7 @@ export default function AdminLogin() {
                   onChange={(e) => setEmail(e.target.value)}
                   className={inputClass}
                   style={inputStyle}
-                  placeholder="you@example.com…"
+                  placeholder="you@example.comï¿½"
                   required
                 />
                 <svg aria-hidden="true" className="absolute right-4 top-3.5 w-5 h-5 pointer-events-none" style={{ color: MUTED }} fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">
@@ -127,7 +127,7 @@ export default function AdminLogin() {
                   onChange={(e) => setPassword(e.target.value)}
                   className={inputClass}
                   style={inputStyle}
-                  placeholder="Enter your password…"
+                  placeholder="Enter your passwordï¿½"
                   required
                 />
                 <svg aria-hidden="true" className="absolute right-4 top-3.5 w-5 h-5 pointer-events-none" style={{ color: MUTED }} fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">
@@ -145,7 +145,7 @@ export default function AdminLogin() {
               {loading ? (
                 <>
                   <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                  Signing in…
+                  Signing inï¿½
                 </>
               ) : (
                 <>

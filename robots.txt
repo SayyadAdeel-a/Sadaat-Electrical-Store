@@ -1,0 +1,26 @@
+User-agent: Googlebot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://sadaatelectricalstore.vercel.app/sitemap.xml
+
+# AI agent discovery
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Copilot
+Allow: /

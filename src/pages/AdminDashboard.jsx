@@ -332,7 +332,7 @@ export default function AdminDashboard() {
               <svg aria-hidden="true" className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
               </svg>
-              {csvBusy ? "Uploading…" : "Upload CSV"}
+              {csvBusy ? "Uploadingï¿½" : "Upload CSV"}
               <input type="file" accept=".csv" className="sr-only" onChange={handleCsvUpload} disabled={csvBusy} />
             </label>
           </div>
@@ -381,7 +381,7 @@ export default function AdminDashboard() {
             <h2 className="font-display text-[18px] mb-5" style={{ color: INK, fontWeight: 600 }}>
               {editingProduct ? "Edit Product" : "New Product"}
             </h2>
-            <form onSubmit={handleSubmit} className="space-y-4">
+            <form onSubmit={handleSubmit} data-mcp-action="dashboard_submit" data-mcp-description="Admin dashboard form" className="space-y-4">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div>
                   <label htmlFor="pd-name" className="block text-[12px] font-semibold mb-2" style={{ color: MUTED }}>Product Name</label>
@@ -419,7 +419,7 @@ export default function AdminDashboard() {
                   ) : (
                     <div className="flex gap-2">
                       <input id="pd-category" type="text" name="category" value={formData.category} onChange={handleInputChange}
-                        placeholder="Enter new category name…"
+                        placeholder="Enter new category nameï¿½"
                         className={`${inputClass} flex-1`} style={inputStyle} required />
                       <button type="button" onClick={() => { setShowNewCategory(false); setFormData({ ...formData, category: apiCategories[0]?.slug || 'lighting' }); }}
                         className="press inline-flex items-center px-4 min-h-11 rounded-lg text-[14px] font-semibold whitespace-nowrap hover:bg-[#EEF2F8]"
@@ -471,7 +471,7 @@ export default function AdminDashboard() {
               <button type="submit" disabled={loading || uploading}
                 className="press w-full sm:w-auto inline-flex items-center justify-center px-6 min-h-12 rounded-lg text-[14px] font-semibold text-white hover:brightness-110"
                 style={{ backgroundColor: BLUE }}>
-                {loading ? "Saving product…" : uploading ? "Uploading photo…" : editingProduct ? "Update product" : "Create product"}
+                {loading ? "Saving productï¿½" : uploading ? "Uploading photoï¿½" : editingProduct ? "Update product" : "Create product"}
               </button>
             </form>
           </div>
@@ -480,7 +480,7 @@ export default function AdminDashboard() {
         {/* Filters */}
         <div className="flex flex-col sm:flex-row gap-3 mb-6">
           <div className="relative flex-1 max-w-sm">
-            <input aria-label="Search products" name="admin-search" autoComplete="off" spellCheck={false} inputMode="search" type="search" placeholder="Search products…" value={searchQuery} onChange={e => setSearchQuery(e.target.value)}
+            <input aria-label="Search products" name="admin-search" autoComplete="off" spellCheck={false} inputMode="search" type="search" placeholder="Search productsï¿½" value={searchQuery} onChange={e => setSearchQuery(e.target.value)}
               className="w-full pl-11 pr-4 py-2.5 rounded-lg text-[14px] focus:outline-none focus:ring-2 focus:ring-[#F5A218] focus:border-transparent"
               style={inputStyle} />
             <svg aria-hidden="true" className="absolute left-4 top-3.5 w-5 h-5 pointer-events-none" style={{ color: MUTED }} fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">
@@ -499,7 +499,7 @@ export default function AdminDashboard() {
         {loading ? (
           <div className="text-center py-8" role="status" aria-live="polite">
             <div aria-hidden="true" className="w-8 h-8 border-2 rounded-full animate-spin mx-auto" style={{ borderColor: LINE, borderTopColor: BLUE }} />
-            <p className="text-[14px] mt-4" style={{ color: MUTED }}>Loading products…</p>
+            <p className="text-[14px] mt-4" style={{ color: MUTED }}>Loading productsï¿½</p>
           </div>
         ) : (
           <div className="bg-white rounded-xl overflow-hidden" style={{ border: `1px solid ${LINE}` }}>

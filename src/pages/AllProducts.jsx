@@ -189,7 +189,7 @@ export default function AllProducts({ handleAddToCart, toggleFavorite, favorites
           <div className="flex flex-col md:flex-row gap-3 sm:gap-4 items-center justify-between">
             {/* Search: progressive-enhancement GET form. With JS the live
                 debounce handles navigation; without JS it submits to /products. */}
-            <form action="/products" method="get" onSubmit={(e) => e.preventDefault()} className="relative flex-1 max-w-md w-full">
+            <form action="/products" method="get" onSubmit={(e) => e.preventDefault()} data-mcp-action="search" data-mcp-description="Product search form" className="relative flex-1 max-w-md w-full">
               {selectedCategory !== "all" && (
                 <input type="hidden" name="category" value={selectedCategory} />
               )}

@@ -1,0 +1,38 @@
+{
+  "name": "Sadaat Electrical Store",
+  "description": "Electrical store on Faizabad Road, Saidu Sharif, Swat, Pakistan",
+  "version": "1.0",
+  "tools": {
+    "search": {
+      "path": "/products",
+      "method": "GET",
+      "description": "Search products by category, name, or keyword"
+    },
+    "contact": {
+      "path": "/contact",
+      "method": "POST",
+      "description": "Send contact form message to store"
+    },
+    "whatsapp_order": {
+      "action": "https://wa.me/+923429619908",
+      "description": "Order via WhatsApp with product details"
+    }
+  },
+  "actions": {
+    "search_products": {
+      "description": "Search the product catalog",
+      "parameters": {
+        "category": "optional filter by category slug",
+        "q": "search query text"
+      }
+    },
+    "contact_store": {
+      "description": "Send a message to the store",
+      "parameters": {
+        "name": "customer name",
+        "email": "customer email",
+        "message": "message text"
+      }
+    }
+  }
+}
