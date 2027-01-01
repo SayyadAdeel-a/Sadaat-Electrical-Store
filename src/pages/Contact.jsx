@@ -49,8 +49,8 @@ export default function Contact() {
   const faqs = buildFaqs(c);
   const contactFaqs = faqs.filter((f) => f && f.q && f.a);
   usePageMeta({
-    title: "Contact and store location",
-    description: `Visit ${STORE.name} at ${STORE.address}. Open 8 AM to 7 PM, Friday closed. Call ${STORE.phoneLabel} or send a WhatsApp message.`,
+    title: "Contact Sadaat Electrical Store — Saidu Sharif, Swat",
+    description: `Visit Sadaat Electrical Store on Faizabad Road, Saidu Sharif, Swat. Open 8 AM–7 PM, Friday closed. Call +92 342 9619908 or WhatsApp. Serving Mingora and all of Swat district.`,
     canonical: absoluteUrl("/contact"),
     jsonLd: contactFaqs.length
       ? {

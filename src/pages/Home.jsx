@@ -913,6 +913,33 @@ export default function Home({ products, handleAddToCart, toggleFavorite, favori
         </div>
       </section>
 
+      {/* Serving Swat */}
+      <section data-reveal id="serving-swat" className="py-6 lg:py-10" style={{ backgroundColor: "#ffffff" }}>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="section-title" style={{ color: INK }}>
+            Serving Mingora, Saidu Sharif and all of Swat
+          </h2>
+          <p className="text-[14px] leading-[22px] mt-2 max-w-3xl" style={{ color: MUTED }}>
+            Sadaat Electrical Store is on Faizabad Road, Saidu Sharif — the administrative centre of Swat district.
+            We supply lighting, switches, wiring, fans, home appliances and electrical accessories to homes, shops
+            and contractors across Mingora, Saidu Sharif, Matta, Kabal, Khwaza Khela, Bahrain and Kalam. Order by
+            phone or WhatsApp, or visit the shop. Cash on delivery and bank transfer accepted; delivery scope and
+            warranty terms are confirmed with the store before ordering.
+          </p>
+          <div className="flex flex-wrap gap-2 mt-4">
+            {["Mingora", "Saidu Sharif", "Matta", "Kabal", "Khwaza Khela", "Bahrain", "Kalam"].map((area) => (
+              <span
+                key={area}
+                className="px-3 py-1.5 rounded-full text-[12px] font-semibold"
+                style={{ backgroundColor: LIGHT, color: BLUE, border: `1px solid ${LINE}` }}
+              >
+                {area}
+              </span>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Trusted brands */}
       <section data-reveal className="py-7 lg:py-8" style={{ backgroundColor: BLUE }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

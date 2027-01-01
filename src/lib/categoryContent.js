@@ -30,11 +30,11 @@ const ORDER_CTA =
 export const CATEGORY_CONTENT = {
   lighting: {
     metaDescription:
-      "LED bulbs, tube and flood lights, decorative strips, emergency lights and fittings at Sadaat Electrical Store, Saidu Sharif. Order by phone or WhatsApp.",
+      "LED bulbs, tube and flood lights, decorative strips, emergency lights and fittings at Sadaat Electrical Store, Saidu Sharif, Swat. Order by phone or WhatsApp.",
     heading: "Lighting, bulbs and fittings",
     intro:
       "The lighting aisle covers finished bulbs and fixtures together with the drivers, chips and holders used to install or repair them. Stock includes LED, SMD and COB light sources, tube and basin lights, flood and decorative strip lights, emergency lights and ceiling fittings, plus holders, ceiling roses and related installation parts. " +
-      ORDER_CTA,
+      ORDER_CTA + " Available at Sadaat Electrical Store, Faizabad Road, Saidu Sharif — serving Mingora and all of Swat district.",
     highlights: [
       "LED bulbs, drivers and light chips (SMD/COB/DOB types)",
       "Tube, panel and basin lights",
@@ -65,7 +65,7 @@ export const CATEGORY_CONTENT = {
     heading: "Switches, sockets and switchgear",
     intro:
       "This aisle brings together wall switches and power sockets, dimmers, door bells and buzzers, lamp holders, adapters and multi-plugs, along with main switches, breakers and distribution/protection items. Several decorative and value switch series are stocked. The broader breakers, ELCB, meter and panel-distribution range is currently grouped under this family in the store catalogue. " +
-      ORDER_CTA,
+      ORDER_CTA + " Available at Sadaat Electrical Store, Faizabad Road, Saidu Sharif — serving Mingora and all of Swat district.",
     highlights: [
       "Wall switches, sockets and dimmers across multiple series and finishes",
       "Door bells, buzzers and indicator fittings",
@@ -96,7 +96,7 @@ export const CATEGORY_CONTENT = {
     heading: "Wire, cable and wiring accessories",
     intro:
       "The wiring range covers the cable and installation materials used to connect and protect electrical circuits. It includes common wire and cable sizes, extension leads and reels, conduit, channel and fixing clips, flush and surface mounting boxes, plus cable-TV and telephone splitters, jointers and connection wire. " +
-      ORDER_CTA,
+      ORDER_CTA + " Available at Sadaat Electrical Store, Faizabad Road, Saidu Sharif — serving Mingora and all of Swat district.",
     highlights: [
       "Electrical wire and cable in common sizes",
       "Extension leads, reels and power connectors",
@@ -123,11 +123,11 @@ export const CATEGORY_CONTENT = {
 
   fans: {
     metaDescription:
-      "Ceiling, bracket and AC/DC fans plus bearings, blades and spare parts at Sadaat Electrical Store, Saidu Sharif. Order by phone or WhatsApp.",
+      "Ceiling, bracket and AC/DC fans plus bearings, blades and spare parts at Sadaat Electrical Store, Saidu Sharif, Swat. Order by phone or WhatsApp.",
     heading: "Fans and fan spare parts",
     intro:
       "The fan range includes ceiling, bracket and AC/DC fans together with common repair parts such as bearings and blades. Selected cooler and motor-related components are also listed, though availability of complete cooling appliances versus individual spares varies. " +
-      ORDER_CTA,
+      ORDER_CTA + " Available at Sadaat Electrical Store, Faizabad Road, Saidu Sharif — serving Mingora and all of Swat district.",
     highlights: [
       "Ceiling, bracket and AC/DC fan models",
       "Fan bearings, blades and common spare parts",
@@ -157,7 +157,7 @@ export const CATEGORY_CONTENT = {
     heading: "Small appliances and appliance spares",
     intro:
       "This family focuses on small home appliances and the replacement parts used to maintain and repair them. Listed items include gas and electric geysers and their thermostats/parts, room heaters and electric stoves/hot plates, electric irons and spare components, blenders, jugs and blender parts, plus washing-machine/dryer and sewing-machine spares, gas parts and fridge bulbs. It is primarily a small-appliance and repair-parts range rather than large white goods such as full-size refrigerators or washing machines. " +
-      ORDER_CTA,
+      ORDER_CTA + " Available at Sadaat Electrical Store, Faizabad Road, Saidu Sharif — serving Mingora and all of Swat district.",
     highlights: [
       "Gas/electric geysers, thermostats and geyser parts",
       "Room heaters, electric stoves and hot plates",
@@ -189,7 +189,7 @@ export const CATEGORY_CONTENT = {
     heading: "Accessories, tools and consumables",
     intro:
       "Accessories are the items that do not fit a single main aisle: tools and hardware, cable ties, clips, nails, screws and wall plugs, capacitors, AC/DC adapters and power supplies, mounting brackets, and assorted electrical and electronics components used in installation and repair. " +
-      ORDER_CTA,
+      ORDER_CTA + " Available at Sadaat Electrical Store, Faizabad Road, Saidu Sharif — serving Mingora and all of Swat district.",
     highlights: [
       "Tools, cutters and general electrical hardware",
       "Cable ties, clips, nails, screws and rawl/wall plugs",

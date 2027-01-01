@@ -130,6 +130,28 @@ export default function About() {
         </div>
       </section>
 
+      {/* Serving Swat */}
+      <section data-reveal className="section-y" style={{ backgroundColor: "#ffffff" }}>
+        <div className="max-w-7xl mx-auto px-4 lg:px-6">
+          <h2 className="section-title" style={{ color: "#0E2647" }}>Sadaat Electrical Store in Saidu Sharif, Swat</h2>
+          <p className="text-base leading-relaxed mt-3 max-w-3xl" style={{ color: "#4b5563" }}>
+            Sadaat Electrical Store is an electrical retailer on Faizabad Road, Saidu Sharif, Swat, Khyber Pakhtunkhwa, Pakistan.
+            We stock lighting, switches and sockets, wiring and cable, fans, home appliances and electrical accessories — over
+            1,200 products across six categories, including repair spares for geysers, heaters, stoves, irons and washing machines.
+          </p>
+          <p className="text-base leading-relaxed mt-3 max-w-3xl" style={{ color: "#4b5563" }}>
+            The shop is open 8 AM to 7 PM, Monday to Thursday and Saturday to Sunday; closed on Friday. Order by phone or
+            WhatsApp (+92 342 9619908) or visit in person. Cash on delivery and bank transfer are accepted; price, availability,
+            delivery and warranty terms are confirmed with the store before ordering.
+          </p>
+          <p className="text-base leading-relaxed mt-3 max-w-3xl" style={{ color: "#4b5563" }}>
+            We serve Mingora, Saidu Sharif and areas across Swat district. We do not claim authorised-dealer status for any
+            brand, and we do not promise free or same-day delivery. If you need a specific part, send a photo of the existing
+            item on WhatsApp and we will confirm availability and price.
+          </p>
+        </div>
+      </section>
+
       {/* Visit Store CTA */}
       <section data-reveal className="section-y">
         <div className="max-w-7xl mx-auto px-4 lg:px-6">

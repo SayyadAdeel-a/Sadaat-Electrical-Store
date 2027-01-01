@@ -29,7 +29,7 @@ function metaDescriptionFor(product, activePrice) {
     const end = lastSpace > 80 ? cut.slice(0, lastSpace) : cut;
     return `${end.trimEnd()}…`;
   }
-  return `${product.name} at Sadaat Electrical Store, Saidu Sharif. Rs ${priceLabel(activePrice).replace("Rs. ", "")}. Call ${STORE.phoneLabel} or order on WhatsApp.`;
+  return `${product.name} at Sadaat Electrical Store, Saidu Sharif, Swat. Rs ${priceLabel(activePrice).replace("Rs. ", "")}. Order by phone or WhatsApp ${STORE.phoneLabel}; availability confirmed before delivery.`;
 }
 
 const storeSeller = {
@@ -379,6 +379,7 @@ Please confirm the price and delivery.`;
 
             {/* Store contact */}
             <div className="p-4 rounded-xl" style={{backgroundColor: '#F7F9FC', border: '1px solid #DCE3EE'}}>
+              <p className="text-xs mb-2" style={{color: '#4B5563'}}>Available at Sadaat Electrical Store, Saidu Sharif, Swat. Price and availability confirmed before delivery. Cash on delivery and bank transfer accepted.</p>
               <a href={`tel:${STORE.phone}`} className="step press flex items-center gap-3">
                 <div className="w-10 h-10 rounded-full flex items-center justify-center shrink-0" style={{backgroundColor: 'rgba(14,38,71,0.1)'}}>
                   <svg aria-hidden="true" className="w-5 h-5" style={{color: '#0E2647'}} fill="none" stroke="currentColor" viewBox="0 0 24 24">

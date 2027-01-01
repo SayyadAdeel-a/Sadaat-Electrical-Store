@@ -27,6 +27,10 @@ export const SITE_URL = "https://sadaatelectricalstore.vercel.app";
 
 export const SITE_NAME = "Sadaat Electrical Store";
 
+// Service area — Swat district only. Owner to confirm exact delivery scope.
+export const STORE_SERVICE_AREA = "Mingora, Saidu Sharif, Matta, Kabal, Khwaza Khela, Bahrain and Kalam (Swat district, KPK, Pakistan)";
+export const STORE_SERVICE_AREA_SHORT = "Mingora, Saidu Sharif and all of Swat district";
+
 // Single JSON-LD node id for the one store business, so the static shell
 // entity, the contact page and product sellers all merge into one node.
 export const STORE_ENTITY_ID = `${SITE_URL}/#store`;
