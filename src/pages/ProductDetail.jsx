@@ -235,7 +235,7 @@ Please confirm the price and delivery.`;
                       selectedImage === img ? "border-ink" : "border-transparent opacity-60 hover:opacity-100"
                     }`}
                   >
-                    <img src={getOptimizedProductImage(img, 120)} alt="" loading="lazy" decoding="async" className="w-full h-full object-cover" />
+                    <img width="400" height="300" src={getOptimizedProductImage(img, 120)} alt="" loading="lazy" decoding="async" className="w-full h-full object-cover" />
                   </button>
                 ))}
               </div>

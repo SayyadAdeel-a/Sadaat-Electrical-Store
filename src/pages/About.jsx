@@ -12,7 +12,7 @@ export default function About() {
       {/* Hero Section */}
       <section className="relative py-8 lg:py-10 overflow-hidden" style={{backgroundColor: '#08182E'}}>
         <div className="absolute inset-0 opacity-20">
-          <img src={c.heroImage || ASSETS.shopFront} alt="" loading="eager" decoding="async" className="w-full h-full object-cover" />
+          <img width="800" height="600" src={c.heroImage || ASSETS.shopFront} alt="" loading="eager" decoding="async" className="w-full h-full object-cover" />
         </div>
         <div className="absolute inset-0" style={{background: 'linear-gradient(to right, rgba(8,24,46,0.94) 0%, rgba(8,24,46,0.74) 100%)'}} />
         <div className="relative max-w-7xl mx-auto px-4 lg:px-6">

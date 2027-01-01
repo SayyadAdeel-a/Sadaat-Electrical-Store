@@ -226,7 +226,7 @@ function ProductTile({ product, favorites, toggleFavorite, handleAddToCart, navi
           style={{ backgroundColor: WASH }}
           aria-label={product.name}
         >
-          <img
+          <img height="600" width="800"
             src={getOptimizedProductImage(product.mainImage, 500)}
             alt={product.name}
             loading="lazy"
@@ -311,7 +311,7 @@ export default function Home({ products, handleAddToCart, toggleFavorite, favori
     <div className="pb-16 lg:pb-0" style={{ backgroundColor: "#F4F6FA" }}>
       {/* Hero: full screen below the header */}
       <section className="relative overflow-hidden text-white">
-        <img
+        <img height="600" width="800"
           src={c.heroImage || ASSETS.hero}
           alt=""
           aria-hidden="true"
@@ -402,7 +402,7 @@ export default function Home({ products, handleAddToCart, toggleFavorite, favori
                       }}
                       aria-label={`${season.title}. ${season.cta}`}
                     >
-                      <img
+                      <img height="600" width="800"
                         src={season.image}
                         alt={season.alt}
                         loading="eager"
@@ -503,7 +503,7 @@ export default function Home({ products, handleAddToCart, toggleFavorite, favori
                 className="lift zoom group relative rounded-xl overflow-hidden aspect-[4/3] lg:aspect-[4/5]" data-reveal
                 style={{ border: `1px solid ${LINE}` }}
               >
-                <img
+                <img height="600" width="800"
                   src={cat.image}
                   alt={`${cat.name} sold at Sadaat Electrical Store`}
                   loading="lazy"
@@ -544,7 +544,7 @@ export default function Home({ products, handleAddToCart, toggleFavorite, favori
                 style={{ border: `1px solid ${LINE}` }}
               >
                 <div className="zoom relative h-36 sm:h-28 lg:h-32 overflow-hidden" style={{ backgroundColor: LIGHT }}>
-                  <img
+                  <img height="600" width="800"
                     src={f.image}
                     alt=""
                     loading="lazy"
@@ -645,7 +645,7 @@ export default function Home({ products, handleAddToCart, toggleFavorite, favori
                 className="w-20 h-20 sm:w-28 sm:h-28 rounded-lg overflow-hidden p-2 shrink-0"
                 style={{ backgroundColor: "#ffffff", border: `1px solid ${LINE}` }}
               >
-                <img src={promo.image} alt={promo.title} loading="lazy" decoding="async" className="w-full h-full object-cover" />
+                <img height="600" width="800" src={promo.image} alt={promo.title} loading="lazy" decoding="async" className="w-full h-full object-cover" />
               </div>
             </div>
           ))}
@@ -687,7 +687,7 @@ export default function Home({ products, handleAddToCart, toggleFavorite, favori
                   className="block rounded-lg p-2 overflow-hidden"
                   style={{ aspectRatio: "16 / 10", backgroundColor: WASH }}
                 >
-                  <img
+                  <img height="600" width="800"
                     src={item.image}
                     alt={item.name}
                     loading="lazy"
@@ -719,7 +719,7 @@ export default function Home({ products, handleAddToCart, toggleFavorite, favori
                 style={{ border: `1px solid ${LINE}` }}
               >
                 <div style={{ aspectRatio: "16 / 10", backgroundColor: WASH }}>
-                  <img
+                  <img height="600" width="800"
                     src={card.image}
                     alt={card.title}
                     loading="lazy"
@@ -760,7 +760,7 @@ export default function Home({ products, handleAddToCart, toggleFavorite, favori
               className="rounded-xl overflow-hidden bg-white"
               style={{ border: `1px solid rgba(255,255,255,0.14)`, boxShadow: "0 18px 40px -20px rgba(0,0,0,0.7)", aspectRatio: "16 / 10" }}
             >
-              <img
+              <img height="600" width="800"
                 src={c.switchesImage || ASSETS.electricalPoster}
                 alt="Premium switches and sockets"
                 loading="lazy"
