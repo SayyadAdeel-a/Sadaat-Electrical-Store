@@ -1,0 +1,17 @@
+{
+  "name": "Sadaat Electrical Store",
+  "description": "Electrical store on Faizabad Road, Saidu Sharif, Swat, Pakistan",
+  "url": "https://sadaatelectricalstore.vercel.app",
+  "icons": [
+    "https://res.cloudinary.com/ihy8bmgv/image/upload/f_auto/q_auto/v1796992719/sadaat-electrical-store/logo/favicon-master.png"
+  ],
+  "categories": [
+    "electronics",
+    "hardware",
+    "electrical"
+  ],
+  "contact": {
+    "phone": "+923429619908",
+    "email": "sayyadzada@hotmail.com"
+  }
+}
