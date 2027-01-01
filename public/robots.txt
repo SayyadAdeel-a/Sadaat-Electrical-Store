@@ -6,4 +6,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://sadaat-electrical-store.vercel.app/sitemap.xml
+Sitemap: https://sadaatelectricalstore.vercel.app/sitemap.xml

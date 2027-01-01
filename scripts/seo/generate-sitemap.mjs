@@ -15,7 +15,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { getDb } from "../../api/_lib/db.js";
 
-const SITE_URL = "https://sadaat-electrical-store.vercel.app";
+const SITE_URL = "https://sadaatelectricalstore.vercel.app";
 
 const STATIC_PATHS = [
   "/",

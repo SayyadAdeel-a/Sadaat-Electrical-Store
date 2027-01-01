@@ -23,7 +23,7 @@ export const STORE = {
 // domain is purchased. To switch domains later: change SITE_URL here, then
 // regenerate public/sitemap.xml and update the absolute URLs hardcoded in
 // index.html, public/robots.txt and public/llms.txt.
-export const SITE_URL = "https://sadaat-electrical-store.vercel.app";
+export const SITE_URL = "https://sadaatelectricalstore.vercel.app";
 
 export const SITE_NAME = "Sadaat Electrical Store";
 
