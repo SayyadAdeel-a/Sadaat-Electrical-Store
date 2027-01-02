@@ -1,6 +1,9 @@
-import { defineConfig } from 'vite'
+/* global process, Buffer */
+import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react-swc'
 import fs from 'node:fs'
+import path from 'node:path'
+import { pathToFileURL } from 'node:url'
 
 // Dev-only catalogue. The serverless API in api/ needs `vercel dev` and a Turso
 // database, so the preview reads a local list instead. Production is not changed.
@@ -27,6 +30,8 @@ function localCatalogue() {
     apply: 'serve',
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
+        // Real database configured (.env): let the serverless API answer.
+        if (process.env.TURSO_DATABASE_URL) return next()
         const url = new URL(req.url, 'http://local')
         if (url.pathname !== '/api/products' || req.method !== 'GET') return next()
 
@@ -108,18 +113,87 @@ function localCatalogue() {
   }
 }
 
-export default defineConfig({
-  plugins: [react(), localCatalogue()],
-  server: {
-    // Local dev: run `npx vercel dev` (port 3000) so /api/* hits the serverless functions in api/
-    proxy: {
-      '/api': {
-        target: 'http://localhost:3000',
-        changeOrigin: true,
-      }
-    }
-  },
-  build: {
+// Serve the Vercel handlers in api/ from the Vite dev server so admin login
+// and CRUD work locally without installing the Vercel CLI.
+function localApi() {
+  const root = process.cwd()
+  const routes = {
+    '/api/auth': 'api/auth.js',
+    '/api/products': 'api/products.js',
+    '/api/content': 'api/content.js',
+    '/api/ads': 'api/ads.js',
+    '/api/health': 'api/health.js',
+    '/api/upload/sign': 'api/upload/sign.js',
+  }
+
+  const readBody = (req) => new Promise((resolve, reject) => {
+    const chunks = []
+    req.on('data', (c) => chunks.push(c))
+    req.on('end', () => resolve(Buffer.concat(chunks).toString('utf8')))
+    req.on('error', reject)
+  })
+
+  return {
+    name: 'local-api',
+    apply: 'serve',
+    configureServer(server) {
+      server.middlewares.use(async (req, res, next) => {
+        const url = new URL(req.url, 'http://local')
+        const file = routes[url.pathname]
+        if (!file) return next()
+
+        try {
+          const raw = ['POST', 'PUT', 'PATCH'].includes(req.method) ? await readBody(req) : ''
+          let body = {}
+          if (raw) {
+            const type = String(req.headers['content-type'] || '')
+            if (type.includes('application/json')) {
+              try { body = JSON.parse(raw) } catch { body = {} }
+            } else {
+              body = raw
+            }
+          }
+          req.query = Object.fromEntries(url.searchParams.entries())
+          req.body = body
+          req.cookies = Object.fromEntries(
+            String(req.headers.cookie || '').split(';').map((c) => c.trim().split('=')).filter(([k]) => k).map(([k, ...v]) => [k, v.join('=')])
+          )
+
+          let statusCode = 200
+          let sent = false
+          const send = (payload) => {
+            if (sent) return
+            sent = true
+            res.statusCode = statusCode
+            res.setHeader('Content-Type', 'application/json; charset=utf-8')
+            res.end(JSON.stringify(payload))
+          }
+          res.status = (code) => { statusCode = code; return res }
+          res.json = (payload) => { send(payload); return res }
+          res.send = (payload) => { send(payload); return res }
+
+          const mod = await import(pathToFileURL(path.join(root, file)).href + `?t=${Date.now()}`)
+          await mod.default(req, res)
+          if (!sent) send({})
+        } catch (err) {
+          res.statusCode = 500
+          res.setHeader('Content-Type', 'application/json; charset=utf-8')
+          res.end(JSON.stringify({ error: err.message || 'Server error' }))
+        }
+      })
+    },
+  }
+}
+
+export default defineConfig(({ mode }) => {
+  const env = loadEnv(mode, process.cwd(), '')
+  for (const [key, value] of Object.entries(env)) {
+    if (value && process.env[key] === undefined) process.env[key] = value
+  }
+
+  return {
+    plugins: [react(), localCatalogue(), localApi()],
+    build: {
     rollupOptions: {
       output: {
         manualChunks: {
@@ -130,6 +204,7 @@ export default defineConfig({
     chunkSizeWarningLimit: 300,
     cssMinify: true,
     sourcemap: false,
-    minify: 'esbuild',
+      minify: 'esbuild',
+    },
   }
 })

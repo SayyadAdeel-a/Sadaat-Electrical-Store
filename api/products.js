@@ -110,33 +110,68 @@ export default async function handler(req, res) {
   try {
     const db = getDb();
 
-    // Admin: GET /api/products?admin=true[&page=1&limit=50] - all or paginated products
+    // Admin: GET /api/products?admin=true[&page=1&limit=50&search=...&category=...&sort=...]
+    // Filtered and paginated server-side so the dashboard can manage the whole catalogue.
     if (req.method === 'GET' && req.query?.admin === 'true') {
       const user = verifyToken(req);
       if (!user) return res.status(401).json({ error: 'Unauthorized' });
+      const { search, category, sort } = req.query;
+      const conditions = [];
+      const args = [];
+      if (category && category !== 'all') {
+        conditions.push('category = ?');
+        args.push(String(category));
+      }
+      if (search) {
+        const pattern = '%' + escapeLike(String(search)) + '%';
+        conditions.push(
+          "(name LIKE ? ESCAPE '\\' OR sku LIKE ? ESCAPE '\\' OR description LIKE ? ESCAPE '\\')",
+        );
+        args.push(pattern, pattern, pattern);
+      }
+      const where = conditions.length ? 'WHERE ' + conditions.join(' AND ') : '';
+      const orderBy = SORTS[sort] || 'created_at DESC, id DESC';
+
+      const summaryRes = await db.execute(
+        `SELECT
+           COUNT(*) AS total,
+           SUM(CASE WHEN is_variant_child = 0 AND stock = 0 THEN 1 ELSE 0 END) AS out_of_stock,
+           SUM(CASE WHEN is_variant_child = 0 AND stock > 0 AND stock <= 5 THEN 1 ELSE 0 END) AS low_stock
+         FROM products`,
+      );
+      const summary = {
+        total: Number(summaryRes.rows[0]?.total || 0),
+        outOfStock: Number(summaryRes.rows[0]?.out_of_stock || 0),
+        lowStock: Number(summaryRes.rows[0]?.low_stock || 0),
+      };
+
       const limit = parseInt(req.query.limit);
       if (limit > 0) {
         const page = Math.max(1, parseInt(req.query.page) || 1);
         const lim = Math.min(100, limit);
         const [productsRes, countRes] = await Promise.all([
           db.execute({
-            sql: 'SELECT * FROM products ORDER BY created_at DESC, id DESC LIMIT ? OFFSET ?',
-            args: [lim, (page - 1) * lim],
+            sql: `SELECT * FROM products ${where} ORDER BY ${orderBy} LIMIT ? OFFSET ?`,
+            args: [...args, lim, (page - 1) * lim],
           }),
-          db.execute('SELECT COUNT(*) AS total FROM products'),
+          db.execute({ sql: `SELECT COUNT(*) AS total FROM products ${where}`, args }),
         ]);
         const total = Number(countRes.rows[0]?.total || 0);
         return res.json({
           products: productsRes.rows.map(toProduct),
           total,
           page,
-          totalPages: Math.ceil(total / lim),
+          totalPages: Math.max(1, Math.ceil(total / lim)),
           limit: lim,
+          summary,
         });
       }
-      const productsRes = await db.execute('SELECT * FROM products ORDER BY created_at DESC, id DESC');
+      const productsRes = await db.execute({
+        sql: `SELECT * FROM products ${where} ORDER BY ${orderBy}`,
+        args,
+      });
       const products = productsRes.rows.map(toProduct);
-      return res.json({ products, total: products.length });
+      return res.json({ products, total: products.length, summary });
     }
 
     // Public: GET /api/products?id=xxx or ?slug=xxx - single product
@@ -338,14 +373,15 @@ export default async function handler(req, res) {
       const slug = req.body.slug || slugify(name);
       const stockValue = Number.isInteger(Number(stock)) && Number(stock) >= 0 ? Number(stock) : 0;
       const inserted = await db.execute({
-        sql: `INSERT INTO products (name, slug, price, stock, category, main_image, thumbnails, description)
-              VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+        sql: `INSERT INTO products (name, slug, price, stock, category, sku, main_image, thumbnails, description)
+              VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
         args: [
           name,
           slug,
           Number(price),
           stockValue,
           category,
+          req.body.sku ? String(req.body.sku).trim() : null,
           cloudImageUrl(req.body.mainImage),
           JSON.stringify(cloudThumbnails(req.body.thumbnails)),
           req.body.description || null,

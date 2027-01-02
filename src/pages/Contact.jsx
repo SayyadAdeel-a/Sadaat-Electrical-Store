@@ -1,17 +1,17 @@
-import { STORE, getOpenState, hourRows, absoluteUrl } from "../lib/store";
+import { STORE, HOURS_TEXT, getOpenState, hourRows, absoluteUrl } from "../lib/store";
 import { usePageMeta } from "../lib/seo";
 import { track } from "../lib/track";
-import { ASSETS } from "../lib/assets";
 import { useSiteContent } from "../lib/siteContent";
+import PageHeader from "../components/PageHeader";
 
+const NAVY = "#08182E";
 const INK = "#0E2647";
 const MUTED = "#4B5563";
 const LINE = "#DCE3EE";
 const WASH = "#F7F9FC";
-const MIST = "#C9D4E3";
+const LIGHT = "#EEF2F8";
 const WHATSAPP = "#15803D";
 const GOLD = "#F5A218";
-const CARD = "0 4px 20px rgba(0,0,0,0.08)";
 
 function buildFaqs(c) {
   return [
@@ -19,7 +19,7 @@ function buildFaqs(c) {
     { q: c.faq2Q, a: c.faq2A },
     { q: c.faq3Q, a: c.faq3A },
     { q: c.faq4Q, a: c.faq4A },
-  ];
+  ].filter((f) => f && f.q && f.a);
 }
 
 function Icon({ name, size = 20 }) {
@@ -28,9 +28,10 @@ function Icon({ name, size = 20 }) {
     location: "M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0zM15 11a3 3 0 11-6 0 3 3 0 016 0z",
     mail: "M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z",
     clock: "M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z",
+    arrow: "M17 8l4 4m0 0l-4 4m4-4H3",
   };
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d={paths[name]} />
     </svg>
   );
@@ -46,11 +47,10 @@ function WhatsAppIcon({ className = "" }) {
 
 export default function Contact() {
   const c = useSiteContent("contact");
-  const faqs = buildFaqs(c);
-  const contactFaqs = faqs.filter((f) => f && f.q && f.a);
+  const contactFaqs = buildFaqs(c);
   usePageMeta({
     title: "Contact Sadaat Electrical Store — Saidu Sharif, Swat",
-    description: `Visit Sadaat Electrical Store on Faizabad Road, Saidu Sharif, Swat. Open 8 AM–7 PM, Friday closed. Call +92 342 9619908 or WhatsApp. Serving Mingora and all of Swat district.`,
+    description: "Visit Sadaat Electrical Store on Faizabad Road, Saidu Sharif, Swat. Open 8 AM–7 PM, Friday closed. Call +92 342 9619908 or WhatsApp. Serving Mingora and all of Swat district.",
     canonical: absoluteUrl("/contact"),
     jsonLd: contactFaqs.length
       ? {
@@ -67,122 +67,131 @@ export default function Contact() {
 
   const openState = getOpenState();
 
+  const quickCards = [
+    {
+      key: "call",
+      href: `tel:${STORE.phone}`,
+      external: false,
+      icon: <Icon name="phone" size={24} />,
+      tint: { backgroundColor: LIGHT, color: INK },
+      title: c.cardCallText,
+      value: STORE.phoneLabel,
+      hint: "Tap to call the shop",
+      onClick: () => track("call_click", { place: "contact_card" }),
+    },
+    {
+      key: "whatsapp",
+      href: `https://wa.me/${STORE.whatsapp}`,
+      external: true,
+      icon: <WhatsAppIcon className="w-6 h-6" />,
+      tint: { backgroundColor: "rgba(21,128,61,0.1)", color: WHATSAPP },
+      title: "WhatsApp",
+      value: c.cardWhatsappText,
+      hint: "Send a photo of the part you need",
+      onClick: () => track("whatsapp_click", { place: "contact_card" }),
+    },
+    {
+      key: "visit",
+      href: STORE.mapsUrl,
+      external: true,
+      icon: <Icon name="location" size={24} />,
+      tint: { backgroundColor: LIGHT, color: INK },
+      title: "Visit Store",
+      value: c.cardVisitText,
+      hint: "Open in Google Maps",
+      onClick: () => track("directions_click", { place: "contact_card" }),
+    },
+  ];
+
   return (
-    <div className="min-h-screen" style={{ backgroundColor: "#F4F6FA" }}>
-      {/* Hero Section */}
-      <section className="relative py-8 lg:py-10 overflow-hidden" style={{ backgroundColor: "#08182E" }}>
-        <div className="absolute inset-0 opacity-15">
-          <img width="800" height="600" src={c.heroImage || ASSETS.electricalWires} alt="" loading="eager" decoding="async" className="w-full h-full object-cover" />
-        </div>
-        <div className="absolute inset-0" style={{ background: "linear-gradient(to right, rgba(8,24,46,0.94) 0%, rgba(8,24,46,0.74) 100%)" }} />
-        <div className="relative max-w-7xl mx-auto px-4 lg:px-6 text-center">
-                    <h1 className="text-2xl lg:text-3xl font-semibold mb-4 text-white">{c.heroTitle}</h1>
-          <p className="text-base max-w-xl mx-auto" style={{ color: MIST }}>
-            {c.heroBody}
-          </p>
-        </div>
-      </section>
+    <div className="min-h-screen" style={{ backgroundColor: "#ffffff" }}>
+      {/* Page header */}
+      <PageHeader eyebrow="Contact" title={c.heroTitle} subtitle={c.heroBody} />
 
-      {/* Quick Contact Cards */}
-      <section data-reveal className="section-y">
-        <div className="max-w-7xl mx-auto px-4 lg:px-6">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-5 -mt-16 relative z-10">
-            <a
-              href={`tel:${STORE.phone}`}
-              onClick={() => track("call_click", { place: "contact_card" })}
-              className="lift group p-4 sm:p-6 rounded-xl bg-white"
-              style={{ border: `1px solid ${LINE}` }}
-            >
-              <div className="w-11 h-11 sm:w-14 sm:h-14 rounded-xl flex items-center justify-center mb-2 sm:mb-4" style={{ backgroundColor: "rgba(14,38,71,0.1)", color: INK }}>
-                <Icon name="phone" size={28} />
-              </div>
-              <h3 className="text-sm font-semibold mb-1" style={{ color: INK }}>{c.cardCallText}</h3>
-              <p className="text-sm tabular-nums" style={{ color: MUTED }}>{STORE.phoneLabel}</p>
-            </a>
-
-            <a
-              href={`https://wa.me/${STORE.whatsapp}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => track("whatsapp_click", { place: "contact_card" })}
-              className="lift group p-4 sm:p-6 rounded-xl bg-white"
-              style={{ border: `1px solid ${LINE}` }}
-            >
-              <div className="w-11 h-11 sm:w-14 sm:h-14 rounded-xl flex items-center justify-center mb-2 sm:mb-4" style={{ backgroundColor: "rgba(21,128,61,0.1)", color: WHATSAPP }}>
-                <WhatsAppIcon className="w-7 h-7" />
-              </div>
-              <h3 className="text-sm font-semibold mb-1" style={{ color: INK }}>WhatsApp</h3>
-              <p className="text-sm" style={{ color: MUTED }}>{c.cardWhatsappText}</p>
-            </a>
-
-            <a
-              href={STORE.mapsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => track("directions_click", { place: "contact_card" })}
-              className="lift group p-4 sm:p-6 rounded-xl bg-white"
-              style={{ border: `1px solid ${LINE}` }}
-            >
-              <div className="w-11 h-11 sm:w-14 sm:h-14 rounded-xl flex items-center justify-center mb-2 sm:mb-4" style={{ backgroundColor: "rgba(14,38,71,0.1)", color: INK }}>
-                <Icon name="location" size={28} />
-              </div>
-              <h3 className="text-sm font-semibold mb-1" style={{ color: INK }}>Visit Store</h3>
-              <p className="text-sm" style={{ color: MUTED }}>Faizabad Road, Saidu Sharif</p>
-            </a>
+      {/* Quick contact cards */}
+      <section className="section-y" style={{ backgroundColor: "#ffffff" }}>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-5">
+            {quickCards.map((card) => (
+              <a
+                key={card.key}
+                href={card.href}
+                {...(card.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                onClick={card.onClick}
+                className="press group flex items-start gap-4 rounded-xl bg-white p-5 transition-colors"
+                style={{ border: `1px solid ${LINE}` }}
+              >
+                <span className="w-12 h-12 rounded-xl flex items-center justify-center shrink-0" style={card.tint}>
+                  {card.icon}
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block font-display text-[17px] font-semibold" style={{ color: INK }}>
+                    {card.title}
+                  </span>
+                  <span className="block text-[15px] mt-0.5" style={{ color: MUTED }}>
+                    {card.value}
+                  </span>
+                  <span className="mt-2 inline-flex items-center gap-1.5 text-[13px] font-semibold" style={{ color: INK }}>
+                    {card.hint}
+                    <Icon name="arrow" size={15} />
+                  </span>
+                </span>
+              </a>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Main Content */}
-      <section data-reveal className="section-y">
-        <div className="max-w-7xl mx-auto px-4 lg:px-6">
+      {/* Store info + FAQ */}
+      <section className="section-y" style={{ backgroundColor: WASH }}>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16">
-            {/* Left - Store Info */}
             <div>
-              <h2 className="section-title mb-4" style={{ color: INK }}>{c.storeTitle}</h2>
+              <h2 className="section-title mb-5" style={{ color: INK }}>{c.storeTitle}</h2>
 
-              <div className="space-y-3 sm:space-y-5 mb-4 sm:mb-6">
-                <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center shrink-0" style={{ backgroundColor: "rgba(14,38,71,0.1)", color: INK }}>
-                    <Icon name="location" />
+              <div className="flex flex-col gap-3 mb-5">
+                {[
+                  {
+                    icon: <Icon name="location" size={20} />,
+                    label: "Location",
+                    value: <span>{STORE.address}</span>,
+                  },
+                  {
+                    icon: <Icon name="phone" size={20} />,
+                    label: "Phone",
+                    value: (
+                      <a href={`tel:${STORE.phone}`} className="tabular-nums hover:underline" onClick={() => track("call_click", { place: "contact_info" })}>
+                        {STORE.phoneLabel}
+                      </a>
+                    ),
+                  },
+                  {
+                    icon: <Icon name="mail" size={20} />,
+                    label: "Email",
+                    value: <a href={`mailto:${STORE.email}`} className="hover:underline">{STORE.email}</a>,
+                  },
+                ].map((row) => (
+                  <div key={row.label} className="flex items-start gap-3.5 rounded-xl bg-white p-4" style={{ border: `1px solid ${LINE}` }}>
+                    <span className="w-10 h-10 rounded-lg flex items-center justify-center shrink-0" style={{ backgroundColor: LIGHT, color: INK }}>
+                      {row.icon}
+                    </span>
+                    <span>
+                      <span className="block text-[12px] font-semibold uppercase tracking-[0.08em]" style={{ color: MUTED }}>
+                        {row.label}
+                      </span>
+                      <span className="block text-[15px] font-semibold mt-0.5" style={{ color: INK }}>
+                        {row.value}
+                      </span>
+                    </span>
                   </div>
-                  <div>
-                    <p className="text-xs font-semibold mb-1" style={{ color: MUTED }}>Location</p>
-                    <p className="text-sm font-medium" style={{ color: INK }}>{STORE.address}</p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center shrink-0" style={{ backgroundColor: "rgba(14,38,71,0.1)", color: INK }}>
-                    <Icon name="phone" />
-                  </div>
-                  <div>
-                    <p className="text-xs font-semibold mb-1" style={{ color: MUTED }}>Phone</p>
-                    <a href={`tel:${STORE.phone}`} className="text-sm font-medium tabular-nums hover:underline" style={{ color: INK }}>
-                      {STORE.phoneLabel}
-                    </a>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center shrink-0" style={{ backgroundColor: "rgba(14,38,71,0.1)", color: INK }}>
-                    <Icon name="mail" />
-                  </div>
-                  <div>
-                    <p className="text-xs font-semibold mb-1" style={{ color: MUTED }}>Email</p>
-                    <a href={`mailto:${STORE.email}`} className="text-sm font-medium hover:underline" style={{ color: INK }}>
-                      {STORE.email}
-                    </a>
-                  </div>
-                </div>
+                ))}
               </div>
 
-              {/* {c.hoursTitle} */}
-              <div className="p-4 sm:p-6 rounded-xl" style={{ backgroundColor: WASH }}>
-                <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                  <h3 className="text-sm font-semibold flex items-center gap-2" style={{ color: INK }}>
-                    <Icon name="clock" size={16} />
-                    Business Hours
+              <div className="p-4 sm:p-5 rounded-xl bg-white" style={{ border: `1px solid ${LINE}` }}>
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                  <h3 className="font-display text-[16px] font-semibold flex items-center gap-2" style={{ color: INK }}>
+                    <Icon name="clock" size={17} />
+                    {c.hoursTitle}
                   </h3>
                   <span
                     className="text-[12px] font-semibold px-2.5 py-1 rounded-md"
@@ -195,31 +204,30 @@ export default function Contact() {
                     {openState.text}
                   </span>
                 </div>
-                <div className="space-y-3">
+                <div className="flex flex-col">
                   {hourRows.map((item) => (
-                    <div key={item.days} className="flex justify-between items-center py-1.5 sm:py-2 border-b last:border-0" style={{ borderColor: LINE }}>
-                      <span className="text-sm" style={{ color: MUTED }}>{item.days}</span>
-                      <span className="text-sm font-semibold" style={{ color: item.active ? INK : MUTED }}>{item.hours}</span>
+                    <div key={item.days} className="flex justify-between items-center py-2 border-b last:border-0" style={{ borderColor: LINE }}>
+                      <span className="text-[14px]" style={{ color: MUTED }}>{item.days}</span>
+                      <span className="text-[14px] font-semibold tabular-nums" style={{ color: item.active ? INK : MUTED }}>{item.hours}</span>
                     </div>
                   ))}
                 </div>
               </div>
             </div>
 
-            {/* Right - FAQ */}
             <div>
-              <h2 className="section-title mb-4" style={{ color: INK }}>{c.faqTitle}</h2>
+              <h2 className="section-title mb-5" style={{ color: INK }}>{c.faqTitle}</h2>
 
-              <div className="space-y-3">
-                {faqs.map((faq) => (
-                  <details key={faq.q} className="group p-4 sm:p-5 rounded-xl cursor-pointer" style={{ backgroundColor: WASH }}>
-                    <summary className="flex items-center justify-between text-sm font-semibold list-none" style={{ color: INK }}>
+              <div className="flex flex-col gap-3">
+                {contactFaqs.map((faq) => (
+                  <details key={faq.q} className="group rounded-xl bg-white p-4 sm:p-5" style={{ border: `1px solid ${LINE}` }}>
+                    <summary className="flex items-center justify-between gap-4 text-[15px] font-semibold list-none cursor-pointer" style={{ color: INK }}>
                       {faq.q}
-                      <svg className="w-5 h-5 shrink-0 ml-4 transition-transform group-open:rotate-180" style={{ color: INK }} fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <svg className="w-5 h-5 shrink-0 transition-transform group-open:rotate-180" style={{ color: INK }} fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                       </svg>
                     </summary>
-                    <p className="text-sm leading-relaxed mt-3" style={{ color: MUTED }}>{faq.a}</p>
+                    <p className="text-[15px] leading-[24px] mt-3" style={{ color: MUTED }}>{faq.a}</p>
                   </details>
                 ))}
               </div>
@@ -228,67 +236,70 @@ export default function Contact() {
         </div>
       </section>
 
-      {/* Map Section */}
-      <section data-reveal className="section-y" style={{ backgroundColor: WASH }}>
-        <div className="max-w-7xl mx-auto px-4 lg:px-6">
-          <div className="text-center mb-6">
+      {/* Map */}
+      <section className="section-y" style={{ backgroundColor: "#ffffff" }}>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-wrap items-end justify-between gap-3 mb-5">
             <h2 className="section-title" style={{ color: INK }}>{c.mapTitle}</h2>
+            <a
+              href={STORE.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => track("directions_click", { place: "contact_map" })}
+              className="step press inline-flex items-center gap-1.5 px-4 min-h-10 rounded-lg text-[14px] font-semibold"
+              style={{ backgroundColor: "#ffffff", border: `1px solid ${LINE}`, color: INK }}
+            >
+              Open in Google Maps
+              <Icon name="arrow" size={16} />
+            </a>
           </div>
-          <div
-            className="map-frame relative h-[240px] sm:h-[320px] lg:h-[400px] rounded-xl overflow-hidden"
-            style={{ border: `1px solid ${LINE}` }}
-          >
+          <div className="h-[240px] sm:h-[340px] lg:h-[400px] rounded-xl overflow-hidden" style={{ border: `1px solid ${LINE}` }}>
             <iframe
               src={STORE.mapsEmbedUrl}
               title="Sadaat Electrical Store on Google Maps"
               loading="lazy"
               referrerPolicy="strict-origin-when-cross-origin"
               allowFullScreen
+              className="w-full h-full"
             />
           </div>
-          <a
-            href={STORE.mapsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => track("directions_click", { place: "contact_map" })}
-            className="step press mt-4 inline-flex items-center justify-center gap-2 px-4 sm:px-5 min-h-9 sm:min-h-11 rounded-lg text-[13px] sm:text-[14px] font-semibold"
-            style={{ backgroundColor: "#ffffff", border: `1px solid ${LINE}`, color: INK }}
-          >
-            Open in Google Maps
-            <span aria-hidden="true">↗</span>
-          </a>
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section data-reveal className="section-y">
-        <div className="max-w-4xl mx-auto px-4 lg:px-6 text-center">
-          <h2 className="section-title mb-4" style={{ color: INK }}>{c.ctaTitle}</h2>
-          <p className="text-base mb-6 max-w-lg mx-auto" style={{ color: MUTED }}>
+      {/* CTA */}
+      <section className="section-y" style={{ backgroundColor: NAVY }}>
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center gap-4">
+          <h2 className="font-display text-[26px] sm:text-[32px] leading-[1.2]" style={{ color: "#ffffff", fontWeight: 700 }}>
+            {c.ctaTitle}
+          </h2>
+          <p className="text-[16px] leading-[24px] max-w-xl" style={{ color: "rgba(255,255,255,0.75)" }}>
             {c.ctaBody}
           </p>
-          <div className="flex flex-wrap justify-center gap-4">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 pt-1 w-full sm:w-auto">
             <a
               href={`tel:${STORE.phone}`}
               onClick={() => track("call_click", { place: "contact_cta" })}
-              className="btn-cta hover:brightness-110 flex items-center gap-2"
-              style={{ backgroundColor: INK, color: "#ffffff" }}
+              className="step press inline-flex items-center justify-center gap-2 px-6 min-h-11 sm:min-h-12 rounded-lg text-[14px] font-semibold"
+              style={{ backgroundColor: GOLD, color: NAVY }}
             >
-              <Icon name="phone" size={20} />
-              Call the shop
+              <Icon name="phone" size={18} />
+              Call {STORE.phoneLabel}
             </a>
             <a
               href={`https://wa.me/${STORE.whatsapp}`}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => track("whatsapp_click", { place: "contact_cta" })}
-              className="btn-cta hover:brightness-110 flex items-center gap-2"
+              className="step press inline-flex items-center justify-center gap-2 px-6 min-h-11 sm:min-h-12 rounded-lg text-[14px] font-semibold"
               style={{ backgroundColor: WHATSAPP, color: "#ffffff" }}
             >
               <WhatsAppIcon />
               Message on WhatsApp
             </a>
           </div>
+          <p className="text-[13px]" style={{ color: "#93A4BB" }}>
+            Faizabad Rd, Saidu Sharif · {HOURS_TEXT}
+          </p>
         </div>
       </section>
     </div>

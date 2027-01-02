@@ -84,12 +84,25 @@ export default function AdminShell({ children }) {
     navigate("/admin/login");
   };
 
-  if (!user) return null;
+  if (!user) {
+    return (
+      <div className="min-h-screen flex items-center justify-center" style={{ backgroundColor: "#F4F6FA" }}>
+        <div className="flex items-center gap-3 text-[14px]" style={{ color: MUTED }} role="status">
+          <span className="w-4 h-4 border-2 border-[#CBD5E1] border-t-[#0E2647] rounded-full animate-spin" aria-hidden="true" />
+          Checking your session…
+        </div>
+      </div>
+    );
+  }
 
   const linkClass = (active) =>
-    `flex items-center gap-3 px-3 min-h-11 rounded-lg text-[14px] font-semibold w-full text-left transition-colors ${
-      active ? "" : "hover:bg-[#FDF1DE]"
+    `relative flex items-center gap-3 px-3 min-h-11 rounded-lg text-[14px] font-semibold w-full text-left transition-colors ${
+      active ? "" : "hover:bg-[#F4F6FA]"
     }`;
+  const activeStyle = { backgroundColor: LIGHT, color: INK };
+  const activeBar = (
+    <span aria-hidden="true" className="absolute left-0 top-2 bottom-2 w-[3px] rounded-full" style={{ backgroundColor: GOLD }} />
+  );
 
   return (
     <div className="min-h-screen flex flex-col lg:flex-row" style={{ backgroundColor: "#F4F6FA" }}>
@@ -104,30 +117,32 @@ export default function AdminShell({ children }) {
           </span>
         </div>
 
-        <nav aria-label="Admin" className="flex-1 p-3 space-y-1">
-          {NAV_ITEMS.map((item) => {
-            const active = item.match(location.pathname);
-            return (
-              <Link
-                key={item.to}
-                to={item.to}
-                aria-current={active ? "page" : undefined}
-                className={linkClass(active)}
-                style={active ? { backgroundColor: LIGHT, color: INK } : { color: MUTED }}
-              >
-                <Icon d={item.icon} size={20} />
-                {item.label}
-              </Link>
-            );
-          })}
-          <Link
-            to="/"
-            className={linkClass(false)}
-            style={{ color: MUTED }}
-          >
-            <Icon d="M3 10h18M7 15V8h10v7M5 15a2 2 0 104 0m8 0a2 2 0 104 0m-8-1.5a2 2 0 104 0m-4 1.5a2 2 0 104 0" size={20} />
-            View store site
-          </Link>
+        <nav aria-label="Admin" className="flex-1 p-3">
+          <p className="px-3 pt-1 pb-2 text-[11px] font-semibold tracking-[0.12em] uppercase" style={{ color: MUTED }}>Manage</p>
+          <div className="space-y-1">
+            {NAV_ITEMS.map((item) => {
+              const active = item.match(location.pathname);
+              return (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  aria-current={active ? "page" : undefined}
+                  className={linkClass(active)}
+                  style={active ? activeStyle : { color: MUTED }}
+                >
+                  {active && activeBar}
+                  <Icon d={item.icon} size={20} />
+                  {item.label}
+                </Link>
+              );
+            })}
+          </div>
+          <div className="mt-5 pt-3" style={{ borderTop: `1px solid ${LINE}` }}>
+            <Link to="/" className={linkClass(false)} style={{ color: MUTED }}>
+              <Icon d="M3 10h18M7 15V8h10v7M5 15a2 2 0 104 0m8 0a2 2 0 104 0m-8-1.5a2 2 0 104 0m-4 1.5a2 2 0 104 0" size={20} />
+              View store site
+            </Link>
+          </div>
         </nav>
 
         <div className="p-4" style={{ borderTop: `1px solid ${LINE}` }}>
@@ -185,8 +200,9 @@ export default function AdminShell({ children }) {
                       onClick={() => setMenuOpen(false)}
                       aria-current={active ? "page" : undefined}
                       className={linkClass(active)}
-                      style={active ? { backgroundColor: LIGHT, color: INK } : { color: MUTED }}
+                      style={active ? activeStyle : { color: MUTED }}
                     >
+                      {active && activeBar}
                       <Icon d={item.icon} size={20} />
                       {item.label}
                     </Link>
@@ -216,7 +232,7 @@ export default function AdminShell({ children }) {
           )}
         </header>
 
-        <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-10">
+        <main className="flex-1 w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8">
           {children}
         </main>
       </div>

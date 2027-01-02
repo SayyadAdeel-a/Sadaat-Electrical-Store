@@ -56,17 +56,17 @@ export default function AdminMedia() {
     [items, filter]
   );
 
-  const copyUrl = async (url) => {
+  const copyUrl = async (item) => {
     try {
-      await navigator.clipboard.writeText(url);
-      setCopied(url);
+      await navigator.clipboard.writeText(item.url);
+      setCopied(item.id);
       window.setTimeout(() => setCopied(""), 2000);
     } catch { /* clipboard unavailable */ }
   };
 
   return (
     <div>
-      <h1 className="font-display text-[24px] sm:text-[28px]" style={{ color: INK, fontWeight: 600 }}>Images</h1>
+      <h1 className="font-display text-[28px] sm:text-[32px] font-bold" style={{ color: INK }}>Images</h1>
       <p className="mt-1 text-[14px]" style={{ color: MUTED }}>
         Every photo used on the homepage, About and Contact pages. Product photos are kept separate and are not listed here. All photos are stored in Cloudinary.
       </p>
@@ -87,7 +87,7 @@ export default function AdminMedia() {
               role="tab"
               aria-selected={active}
               onClick={() => setFilter(id)}
-              className={`press px-4 min-h-11 rounded-lg text-[14px] font-semibold ${active ? "" : "hover:bg-[#FDF1DE]"}`}
+              className="press px-4 min-h-11 rounded-lg text-[14px] font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B26A00]"
               style={active ? { backgroundColor: INK, color: "#ffffff" } : { backgroundColor: "#ffffff", border: `1px solid ${LINE}`, color: MUTED }}
             >
               {label}
@@ -148,7 +148,7 @@ export default function AdminMedia() {
                   </a>
                   <button
                     type="button"
-                    onClick={() => copyUrl(it.url)}
+                    onClick={() => copyUrl(it)}
                     className="press inline-flex items-center justify-center flex-1 px-3 min-h-11 rounded-lg text-[13px] font-semibold"
                     style={{ backgroundColor: LIGHT, color: INK }}
                   >

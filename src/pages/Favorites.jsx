@@ -1,7 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import ProductCard from "../components/ProductCard";
 import { STORE } from "../lib/store";
-import { ASSETS } from "../lib/assets";
+import PageHeader from "../components/PageHeader";
 
 export default function Favorites({ favorites, addToCart, removeFromFavorites }) {
   const navigate = useNavigate();
@@ -9,21 +9,7 @@ export default function Favorites({ favorites, addToCart, removeFromFavorites })
   if (favorites.length === 0) {
     return (
       <div className="min-h-screen" style={{backgroundColor: '#F4F6FA'}}>
-        {/* Hero Section */}
-        <section className="relative py-8 lg:py-10 overflow-hidden" style={{background: 'linear-gradient(135deg, #0E2647 0%, #08182E 100%)'}}>
-          <div className="absolute inset-0 opacity-15">
-            <img src={ASSETS.luxuryLighting} alt="" loading="lazy" decoding="async" className="w-full h-full object-cover" />
-          </div>
-          <div className="absolute inset-0" style={{background: 'linear-gradient(to right, rgba(8,24,46,0.94) 0%, rgba(8,24,46,0.74) 100%)'}} />
-          <div className="relative max-w-7xl mx-auto px-4 lg:px-6 text-center">
-            <h1 className="text-2xl lg:text-3xl font-semibold text-white mb-3">
-              Wishlist
-            </h1>
-            <p className="text-base text-mist">
-              Save items you love for later
-            </p>
-          </div>
-        </section>
+        <PageHeader eyebrow="Wishlist" title="Wishlist" subtitle="Save items you love for later" />
 
         {/* Empty State */}
         <section className="section-y">
@@ -52,21 +38,11 @@ export default function Favorites({ favorites, addToCart, removeFromFavorites })
 
   return (
     <div className="min-h-screen" style={{backgroundColor: '#F4F6FA'}}>
-      {/* Hero Section */}
-      <section className="relative py-8 lg:py-10 overflow-hidden" style={{background: 'linear-gradient(135deg, #0E2647 0%, #08182E 100%)'}}>
-        <div className="absolute inset-0 opacity-15">
-          <img src={ASSETS.luxuryLighting} alt="" loading="lazy" decoding="async" className="w-full h-full object-cover" />
-        </div>
-        <div className="absolute inset-0" style={{background: 'linear-gradient(to right, rgba(8,24,46,0.94) 0%, rgba(8,24,46,0.74) 100%)'}} />
-        <div className="relative max-w-7xl mx-auto px-4 lg:px-6 text-center">
-          <h1 className="text-2xl lg:text-3xl font-semibold text-white mb-3">
-            Wishlist
-          </h1>
-          <p className="text-base text-mist">
-            {favorites.length} {favorites.length === 1 ? "item" : "items"} saved
-          </p>
-        </div>
-      </section>
+      <PageHeader
+        eyebrow="Wishlist"
+        title="Wishlist"
+        subtitle={`${favorites.length} ${favorites.length === 1 ? "item" : "items"} saved`}
+      />
 
       {/* Actions Bar */}
       <section className="py-3" style={{borderBottom: '1px solid #DCE3EE'}}>

@@ -1,9 +1,9 @@
 import { Link } from "react-router-dom";
 import { usePageMeta } from "../lib/seo";
+import PageHeader from "./PageHeader";
 
 const INK = "#0E2647";
 const MUTED = "#4B5563";
-const MIST = "#C9D4E3";
 const LINE = "#DCE3EE";
 const GOLD = "#F5A218";
 
@@ -13,18 +13,7 @@ export default function LegalPage({ title, intro, updated, sections, description
 
   return (
     <div className="min-h-screen" style={{ backgroundColor: "#F4F6FA" }}>
-      <section
-        className="relative py-8 lg:py-10 overflow-hidden"
-        style={{ background: "linear-gradient(135deg, #0E2647 0%, #08182E 100%)" }}
-      >
-        <div className="relative max-w-7xl mx-auto px-4 lg:px-6 text-center">
-          
-          <h1 className="text-2xl lg:text-3xl font-semibold text-white mb-3">{title}</h1>
-          <p className="text-base max-w-xl mx-auto" style={{ color: MIST }}>
-            {intro}
-          </p>
-        </div>
-      </section>
+      <PageHeader eyebrow="Legal" title={title} subtitle={intro} />
 
       <section className="section-y">
         <div className="max-w-3xl mx-auto px-4 lg:px-6">

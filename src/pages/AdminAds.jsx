@@ -129,25 +129,30 @@ export default function AdminAds() {
     <div>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="font-display text-[24px] sm:text-[28px]" style={{ color: INK, fontWeight: 600 }}>Announcements</h1>
-          <p className="mt-1 text-[14px]" style={{ color: MUTED }}>Popup ads. Set the image, the time range, and which pages show the popup. Multiple locations are allowed.</p>
+          <h1 className="font-display text-[28px] sm:text-[32px] font-bold" style={{ color: INK }}>Announcements</h1>
+          <p className="mt-1 text-[14px]" style={{ color: MUTED }}>Popup ads shown on the storefront. Set the image, the time range, and which pages show the popup.</p>
         </div>
+        {ads.length > 0 && (
         <div className="flex flex-wrap gap-2">
           <select
-            aria-label="Choose an ad image for a new popup"
+            aria-label="Choose an image preset for the new popup"
             value={newAdImage}
             onChange={(e) => setNewAdImage(e.target.value)}
-            className="px-3 py-2.5 rounded-lg text-[14px]"
+            className="px-3 min-h-11 rounded-lg text-[14px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B26A00]"
             style={{ border: `1px solid ${LINE}`, backgroundColor: "#ffffff", color: INK }}
           >
-            {AD_IMAGES.map((url) => (
-              <option key={url} value={url}>Existing ad image</option>
+            {AD_IMAGES.map((url, i) => (
+              <option key={url} value={url}>Ad image preset {i + 1}</option>
             ))}
           </select>
-          <button type="button" onClick={handleAddNew} className="press px-4 min-h-11 rounded-lg text-[14px] font-semibold" style={{ backgroundColor: "#ffffff", border: `1px solid ${LINE}`, color: INK }}>
+          <button type="button" onClick={handleAddNew} className="press inline-flex items-center gap-2 px-5 min-h-11 rounded-lg text-[14px] font-semibold" style={{ backgroundColor: INK, color: "#ffffff" }}>
+            <svg aria-hidden="true" className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2} strokeLinecap="round">
+              <path d="M12 4v16m8-8H4" />
+            </svg>
             Add new popup
           </button>
         </div>
+        )}
       </div>
 
       {message && (
@@ -170,46 +175,46 @@ export default function AdminAds() {
                 <span className="text-[14px] font-semibold" style={{ color: INK }}>{ad.id ? `Popup #${ad.id}` : "New popup (not saved yet)"}</span>
               </div>
               <div className="flex flex-wrap gap-2">
-                <input
-                  type="file"
-                  accept="image/*"
-                  className="sr-only"
-                  aria-label="Upload a new popup image"
-                  onChange={async (e) => { const f = e.target.files && e.target.files[0]; if (f) await handleUploadImage(f, idx); e.target.value = ""; }}
-                />
-                <label className="press inline-flex items-center px-4 min-h-11 rounded-lg text-[14px] font-semibold cursor-pointer" style={{ backgroundColor: INK, color: "#ffffff" }}>
+                <label className="press inline-flex items-center px-4 min-h-11 rounded-lg text-[14px] font-semibold cursor-pointer" style={{ backgroundColor: LIGHT, color: INK }}>
                   Upload image
+                  <input
+                    type="file"
+                    accept="image/*"
+                    className="sr-only"
+                    aria-label="Upload a new popup image"
+                    onChange={async (e) => { const f = e.target.files && e.target.files[0]; if (f) await handleUploadImage(f, idx); e.target.value = ""; }}
+                  />
                 </label>
               </div>
             </div>
 
             <div className="mt-4 grid grid-cols-1 md:grid-cols-4 gap-4">
               <div>
-                <label htmlFor={`ad-${idx}-start`} className="block text-[12px] font-semibold mb-1.5" style={{ color: MUTED }}>Start time</label>
+                <label htmlFor={`ad-${idx}-start`} className="block text-[13px] font-semibold mb-1.5" style={{ color: INK }}>Start time</label>
                 <input
                   id={`ad-${idx}-start`}
                   type="datetime-local"
                   value={toLocalInput(ad.startTime)}
                   onChange={(e) => setVal(idx, "startTime", e.target.value)}
-                  className="w-full rounded-lg px-3 py-2.5 text-[14px] outline-none"
-                  style={{ border: `1px solid ${LINE}`, backgroundColor: "#F4F6FA", color: INK }}
+                  className="w-full min-h-11 rounded-lg px-3 py-2.5 text-[14px] outline-none focus-visible:ring-2 focus-visible:ring-[#B26A00]"
+                  style={{ border: `1px solid ${LINE}`, backgroundColor: "#ffffff", color: INK }}
                 />
               </div>
               <div>
-                <label htmlFor={`ad-${idx}-end`} className="block text-[12px] font-semibold mb-1.5" style={{ color: MUTED }}>End time</label>
+                <label htmlFor={`ad-${idx}-end`} className="block text-[13px] font-semibold mb-1.5" style={{ color: INK }}>End time</label>
                 <input
                   id={`ad-${idx}-end`}
                   type="datetime-local"
                   value={toLocalInput(ad.endTime)}
                   onChange={(e) => setVal(idx, "endTime", e.target.value)}
-                  className="w-full rounded-lg px-3 py-2.5 text-[14px] outline-none"
-                  style={{ border: `1px solid ${LINE}`, backgroundColor: "#F4F6FA", color: INK }}
+                  className="w-full min-h-11 rounded-lg px-3 py-2.5 text-[14px] outline-none focus-visible:ring-2 focus-visible:ring-[#B26A00]"
+                  style={{ border: `1px solid ${LINE}`, backgroundColor: "#ffffff", color: INK }}
                 />
               </div>
             </div>
 
             <div className="mt-4">
-              <p className="text-[12px] font-semibold mb-1.5" style={{ color: MUTED }}>Locations (multiple allowed)</p>
+              <p className="text-[13px] font-semibold mb-1.5" style={{ color: INK }}>Show on</p>
               <div className="flex flex-wrap gap-2">
                 {LOCATION_OPTIONS.map((opt) => {
                   const active = (ad.locations || []).includes(opt.id);
@@ -257,7 +262,36 @@ export default function AdminAds() {
           </div>
         ))}
         {ads.length === 0 && (
-          <p className="text-[14px]" style={{ color: MUTED }}>No announcements yet. Add a new popup with Add new popup.</p>
+          <div className="rounded-xl text-center px-6 py-12" style={{ backgroundColor: "#ffffff", border: `1px solid ${LINE}` }}>
+            <div className="w-14 h-14 mx-auto mb-4 rounded-full flex items-center justify-center" style={{ backgroundColor: LIGHT, color: MUTED }}>
+              <svg aria-hidden="true" className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round">
+                <path d="M3 11h18M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <h2 className="font-display text-[20px] font-semibold" style={{ color: INK }}>No announcements yet</h2>
+            <p className="text-[14px] leading-[22px] mt-1.5 max-w-md mx-auto" style={{ color: MUTED }}>
+              Announcements are popup images shown on the storefront for a set time. Create one, choose the pages it appears on, and save it.
+            </p>
+            <div className="mt-5 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-2">
+              <select
+                aria-label="Choose an image preset for the new popup"
+                value={newAdImage}
+                onChange={(e) => setNewAdImage(e.target.value)}
+                className="px-3 min-h-11 rounded-lg text-[14px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B26A00]"
+                style={{ border: `1px solid ${LINE}`, backgroundColor: "#ffffff", color: INK }}
+              >
+                {AD_IMAGES.map((url, i) => (
+                  <option key={url} value={url}>Ad image preset {i + 1}</option>
+                ))}
+              </select>
+              <button type="button" onClick={handleAddNew} className="press inline-flex items-center justify-center gap-2 px-5 min-h-11 rounded-lg text-[14px] font-semibold" style={{ backgroundColor: INK, color: "#ffffff" }}>
+                <svg aria-hidden="true" className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2} strokeLinecap="round">
+                  <path d="M12 4v16m8-8H4" />
+                </svg>
+                Create first popup
+              </button>
+            </div>
+          </div>
         )}
       </div>
     </div>

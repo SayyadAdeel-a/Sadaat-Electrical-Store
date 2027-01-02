@@ -25,14 +25,6 @@ const categoryLinks = [
   { name: "Accessories", path: "/products?category=accessories" },
 ];
 
-const announcements = [
-  "Sealed products. Keep your receipt for warranty",
-  "Cash on delivery in Saidu Sharif",
-  "Same day delivery across Swat",
-  `Open 8am to 7pm, Friday closed`,
-  STORE.phoneLabel,
-];
-
 function Icon({ name, size = 20, className = "" }) {
   const paths = {
     phone: "M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z",
@@ -63,13 +55,19 @@ function Icon({ name, size = 20, className = "" }) {
 
 export default function Navigation({ cartCount, favCount }) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isMobileSearchOpen, setIsMobileSearchOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
   const [suggestions, setSuggestions] = useState([]);
   const [showSuggestions, setShowSuggestions] = useState(false);
   const [searchLoading, setSearchLoading] = useState(false);
   const searchWrapRef = useRef(null);
+  const searchInputRef = useRef(null);
   const searchSeqRef = useRef(0);
   const menuButtonRef = useRef(null);
+
+  useEffect(() => {
+    if (isMobileSearchOpen) searchInputRef.current?.focus();
+  }, [isMobileSearchOpen]);
 
   useEffect(() => {
     if (!isMobileMenuOpen) return undefined;
@@ -129,6 +127,7 @@ export default function Navigation({ cartCount, favCount }) {
     setSearchTerm("");
     setShowSuggestions(false);
     setIsMobileMenuOpen(false);
+    setIsMobileSearchOpen(false);
   };
 
   const handleSearch = (e) => {
@@ -152,36 +151,13 @@ export default function Navigation({ cartCount, favCount }) {
         Skip to content
       </a>
 
-      {/* Announcement marquee */}
-      <div className="overflow-hidden" style={{ backgroundColor: NAVY }}>
-        <div className="flex items-center h-9">
-          <div className="marquee">
-            {[0, 1].map((copy) => (
-              <div key={copy} className="flex items-center shrink-0" aria-hidden={copy === 1}>
-                {announcements.map((text) => (
-                  <span key={text + copy} className="flex items-center shrink-0">
-                    <span
-                      className="text-[12px] font-semibold whitespace-nowrap px-5"
-                      style={{ color: "rgba(255,255,255,0.86)" }}
-                    >
-                      {text}
-                    </span>
-                    <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: GOLD }} />
-                  </span>
-                ))}
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-
       {/* Main header */}
       <div style={{ backgroundColor: "#ffffff", borderBottom: `1px solid ${LINE}` }}>
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-2 sm:gap-3">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 sm:py-3 flex flex-wrap items-center justify-between gap-2 sm:gap-3">
           <div className="flex items-center gap-2 sm:gap-3">
             <button type="button" ref={menuButtonRef}
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="lg:hidden w-9 h-9 sm:w-11 sm:h-11 rounded-lg flex items-center justify-center"
+              className="lg:hidden w-9 h-9 sm:w-10 sm:h-10 rounded-lg flex items-center justify-center"
               style={{ backgroundColor: LIGHT, color: INK }}
               aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
               aria-expanded={isMobileMenuOpen}
@@ -191,15 +167,15 @@ export default function Navigation({ cartCount, favCount }) {
 
             <Link to="/" aria-label="Sadaat Electrical Store — home" className="inline-flex items-center shrink-0">
               <BrandLockup
-                iconClass="h-11 sm:h-16"
-                wordmarkClass="w-36 sm:w-56"
-                gapClass="gap-2 sm:gap-3"
+                iconClass="h-9 sm:h-10 lg:h-14"
+                wordmarkClass="w-28 sm:w-40 lg:w-48"
+                gapClass="gap-2 sm:gap-2.5 lg:gap-3"
                 alt=""
               />
             </Link>
           </div>
 
-          <div ref={searchWrapRef} className="relative w-full lg:flex-1 lg:max-w-xl order-3 lg:order-2">
+          <div ref={searchWrapRef} className={`relative w-full lg:flex-1 lg:max-w-xl order-3 lg:order-2 ${isMobileSearchOpen ? "block" : "hidden lg:block"}`}>
             <div
               className="flex items-center w-full overflow-hidden rounded-lg focus-within:ring-2 focus-within:ring-[#F5A218]"
               style={{ backgroundColor: WASH, border: `1px solid ${LINE}` }}
@@ -208,7 +184,8 @@ export default function Navigation({ cartCount, favCount }) {
                 name="search" autoComplete="off" spellCheck={false}
                 type="search"
                 aria-label="Search for products"
-                placeholder="Search for products, brands and more�"
+                ref={searchInputRef}
+                placeholder="Search products, brands and more"
                 value={searchTerm}
                 onChange={(e) => { setSearchTerm(e.target.value); setShowSuggestions(true); }}
                 onFocus={() => setShowSuggestions(true)}
@@ -301,8 +278,8 @@ export default function Navigation({ cartCount, favCount }) {
             )}
           </div>
 
-          <div className="flex items-center gap-2 sm:gap-2.5 order-2 lg:order-3">
-            <div className="hidden sm:flex items-center gap-4 font-semibold">
+          <div className="flex items-center gap-1.5 sm:gap-2.5 order-2 lg:order-3">
+            <div className="hidden lg:flex items-center gap-4 font-semibold">
               <Link to="/about" className="nav-link inline-flex items-center min-h-11 text-[14px] hover:text-ink">
                 About Us
               </Link>
@@ -310,10 +287,20 @@ export default function Navigation({ cartCount, favCount }) {
                 Contact
               </Link>
             </div>
+            <button
+              type="button"
+              onClick={() => setIsMobileSearchOpen((open) => !open)}
+              aria-label={isMobileSearchOpen ? "Close search" : "Search products"}
+              aria-expanded={isMobileSearchOpen}
+              className="lg:hidden w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center"
+              style={{ backgroundColor: LIGHT, color: INK }}
+            >
+              <Icon name={isMobileSearchOpen ? "close" : "search"} size={20} />
+            </button>
             <Link
               to="/favorites"
               aria-label="Wishlist"
-              className="relative w-9 h-9 sm:w-11 sm:h-11 rounded-full flex items-center justify-center hover:bg-[#FDF1DE]"
+              className="relative hidden sm:flex w-9 h-9 sm:w-11 sm:h-11 rounded-full items-center justify-center hover:bg-[#FDF1DE]"
               style={{ backgroundColor: LIGHT, color: INK }}
             >
               <Icon name="heart" size={20} />
@@ -422,6 +409,16 @@ export default function Navigation({ cartCount, favCount }) {
                   style={{ color: MUTED, borderBottom: `1px solid ${LINE}` }}
                 >
                   <span className="nav-link">Contact</span>
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/favorites"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="nav-row flex items-center min-h-[52px] text-[16px] font-semibold"
+                  style={{ color: MUTED, borderBottom: `1px solid ${LINE}` }}
+                >
+                  <span className="nav-link">Favorites</span>
                 </Link>
               </li>
             </ul>

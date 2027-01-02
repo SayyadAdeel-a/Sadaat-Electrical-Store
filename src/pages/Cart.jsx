@@ -2,8 +2,8 @@ import { useNavigate } from "react-router-dom";
 import { track } from "../lib/track";
 import { priceLabel } from "../lib/format";
 import { STORE } from "../lib/store";
-import { ASSETS } from "../lib/assets";
 import { lineKey, itemStock, itemUnitPrice } from "../lib/cartLines";
+import PageHeader from "../components/PageHeader";
 
 export default function Cart({ cart, products, removeFromCart, updateQuantity }) {
   const navigate = useNavigate();
@@ -35,21 +35,7 @@ Please confirm the price and delivery.`;
   if (cart.length === 0) {
     return (
       <div className="min-h-screen" style={{backgroundColor: '#F4F6FA'}}>
-        {/* Hero Section */}
-        <section className="relative py-8 lg:py-10 overflow-hidden" style={{background: 'linear-gradient(135deg, #0E2647 0%, #08182E 100%)'}}>
-          <div className="absolute inset-0 opacity-15">
-            <img src={ASSETS.luxuryLighting} alt="" loading="lazy" decoding="async" className="w-full h-full object-cover" />
-          </div>
-          <div className="absolute inset-0" style={{background: 'linear-gradient(to right, rgba(8,24,46,0.94) 0%, rgba(8,24,46,0.74) 100%)'}} />
-          <div className="relative max-w-7xl mx-auto px-4 lg:px-6 text-center">
-            <h1 className="text-2xl lg:text-3xl font-semibold text-white mb-3">
-              Shopping Cart
-            </h1>
-            <p className="text-base text-mist">
-              Ready to place your order?
-            </p>
-          </div>
-        </section>
+        <PageHeader eyebrow="Cart" title="Shopping Cart" subtitle="Ready to place your order?" />
 
         {/* Empty State */}
         <section className="section-y">
@@ -78,21 +64,11 @@ Please confirm the price and delivery.`;
 
   return (
     <div className="min-h-screen" style={{backgroundColor: '#F4F6FA'}}>
-      {/* Hero Section */}
-      <section className="relative py-8 lg:py-10 overflow-hidden" style={{background: 'linear-gradient(135deg, #0E2647 0%, #08182E 100%)'}}>
-        <div className="absolute inset-0 opacity-15">
-          <img src={ASSETS.luxuryLighting} alt="" loading="lazy" decoding="async" className="w-full h-full object-cover" />
-        </div>
-        <div className="absolute inset-0" style={{background: 'linear-gradient(to right, rgba(8,24,46,0.94) 0%, rgba(8,24,46,0.74) 100%)'}} />
-        <div className="relative max-w-7xl mx-auto px-4 lg:px-6 text-center">
-          <h1 className="text-2xl lg:text-3xl font-semibold text-white mb-3">
-            Shopping Cart
-          </h1>
-          <p className="text-base text-mist">
-            {cart.length} {cart.length === 1 ? "item" : "items"} ready
-          </p>
-        </div>
-      </section>
+      <PageHeader
+        eyebrow="Cart"
+        title="Shopping Cart"
+        subtitle={`${cart.length} ${cart.length === 1 ? "item" : "items"} ready`}
+      />
 
       {/* Cart Content */}
       <section className="section-y">

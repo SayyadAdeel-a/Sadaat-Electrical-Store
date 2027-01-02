@@ -3,12 +3,22 @@ import { useSearchParams, Link } from "react-router-dom";
 import { fetchProducts, fetchCategories } from "../lib/api";
 import ProductCard from "../components/ProductCard";
 import { usePageMeta } from "../lib/seo";
-import { absoluteUrl } from "../lib/store";
+import { absoluteUrl, STORE } from "../lib/store";
 import { getCategoryContent, categoryLabel } from "../lib/categoryContent";
+import { track } from "../lib/track";
 import { ASSETS } from "../lib/assets";
 
 const ITEMS_PER_PAGE = 12;
 const SEARCH_DEBOUNCE_MS = 300;
+const CATEGORY_ORDER = ["lighting", "switches", "wiring", "fans", "appliances", "accessories"];
+
+const BLUE = "#0E2647";
+const INK = "#0E2647";
+const MUTED = "#4B5563";
+const LINE = "#DCE3EE";
+const WASH = "#F7F9FC";
+const GOLD = "#F5A218";
+const WHATSAPP = "#15803D";
 
 const fallbackCategories = [
   { name: "All Products", slug: "all", image: ASSETS.hero },
@@ -41,6 +51,10 @@ export default function AllProducts({ handleAddToCart, toggleFavorite, favorites
   }, []);
 
   useEffect(() => {
+    setSearchInput(searchTerm);
+  }, [searchTerm]);
+
+  useEffect(() => {
     if (searchInput === searchTerm) return undefined;
     const id = setTimeout(() => {
       const next = new URLSearchParams(searchParams);
@@ -65,7 +79,7 @@ export default function AllProducts({ handleAddToCart, toggleFavorite, favorites
         if (!alive) return;
         setResult({
           key: queryKey,
-          products: (data.products || []).map(p => ({ ...p, id: p._id })),
+          products: (data.products || []).map((p) => ({ ...p, id: p._id })),
           total: data.total || 0,
           totalPages: data.totalPages || 1,
         });
@@ -90,7 +104,7 @@ export default function AllProducts({ handleAddToCart, toggleFavorite, favorites
     setSearchParams(next);
   };
 
-  // href versions of the filter/page URL logic, so category pills and
+  // href versions of the filter/page URL logic, so category links and
   // pagination are real crawlable <a href> links while producing exactly the
   // same query string as the JS handlers.
   const buildHref = (updates) => {
@@ -113,7 +127,16 @@ export default function AllProducts({ handleAddToCart, toggleFavorite, favorites
     return `/products${qs ? `?${qs}` : ""}`;
   };
 
-  const currentCategory = categories.find(c => c.slug === selectedCategory) || categories[0];
+  const orderedCategories = [...categories].sort((a, b) => {
+    if (a.slug === "all") return -1;
+    if (b.slug === "all") return 1;
+    const ai = CATEGORY_ORDER.indexOf(a.slug);
+    const bi = CATEGORY_ORDER.indexOf(b.slug);
+    return (ai === -1 ? 99 : ai) - (bi === -1 ? 99 : bi);
+  });
+
+  const currentCategory = categories.find((c) => c.slug === selectedCategory) || categories[0];
+  const categoryTitle = selectedCategory === "all" ? "All Products" : categoryLabel(selectedCategory);
 
   // Indexability policy: the clean category/self URL is indexable; search,
   // deep pages and non-default sorts are de-indexed and consolidated to the
@@ -164,240 +187,368 @@ export default function AllProducts({ handleAddToCart, toggleFavorite, favorites
   });
 
   const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
+  const submitSearch = (e) => {
+    e.preventDefault();
+    handleFilterChange({ search: searchInput.trim() });
+  };
+  const clearSearch = () => handleFilterChange({ search: "" });
+
+  const rangeStart = total === 0 ? 0 : (page - 1) * ITEMS_PER_PAGE + 1;
+  const rangeEnd = Math.min(page * ITEMS_PER_PAGE, total);
+
+  const pageNumbers = (() => {
+    const count = Math.min(5, totalPages);
+    return Array.from({ length: count }, (_, i) => {
+      if (totalPages <= 5) return i + 1;
+      if (page <= 3) return i + 1;
+      if (page >= totalPages - 2) return totalPages - 4 + i;
+      return page - 2 + i;
+    });
+  })();
 
   return (
-    <div className="min-h-screen" style={{backgroundColor: '#F4F6FA'}}>
-      {/* Hero Header */}
-      <section className="relative py-8 lg:py-10 overflow-hidden" style={{backgroundColor: '#08182E'}}>
-        <div className="absolute inset-0 opacity-30">
-          <img src={currentCategory.image} alt="" width={1600} height={600} fetchPriority="high" decoding="async" className="w-full h-full object-cover" />
-        </div>
-        <div className="absolute inset-0" style={{background: 'linear-gradient(to right, rgba(8,24,46,0.94) 0%, rgba(8,24,46,0.74) 100%)'}} />
-        <div className="relative max-w-7xl mx-auto px-4 lg:px-6">
-          <h1 className="text-2xl lg:text-3xl font-semibold text-white mb-1 sm:mb-2">
-            {selectedCategory === 'all' ? 'All Products' : currentCategory.name}
+    <div className="min-h-screen" style={{ backgroundColor: WASH }}>
+      {/* Catalogue masthead */}
+      <section className="relative overflow-hidden" style={{ backgroundColor: "#ffffff", borderBottom: `1px solid ${LINE}` }}>
+        <span
+          aria-hidden="true"
+          className="absolute -top-32 -right-24 w-[440px] h-[440px] rounded-full pointer-events-none"
+          style={{ background: "radial-gradient(circle, rgba(245,162,24,0.14) 0%, rgba(245,162,24,0) 65%)" }}
+        />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-9 sm:pt-11 pb-7 sm:pb-8">
+          <h1 className="font-display text-[34px] sm:text-[44px] leading-[1.05]" style={{ color: INK, fontWeight: 700 }}>
+            {categoryTitle}
           </h1>
-          <p className="text-xs sm:text-base text-mist">
-            {total} {total === 1 ? "product" : "products"} available
+          <p className="text-[16px] sm:text-[17px] leading-[26px] mt-2 max-w-2xl" style={{ color: MUTED }}>
+            {loading
+              ? "Loading products…"
+              : `${total} ${total === 1 ? "product" : "products"} in stock at the shop on Faizabad Road, Saidu Sharif.`}
           </p>
-        </div>
-      </section>
 
-      {/* Search & Sort Bar */}
-      <section className="py-3 sm:py-6" style={{backgroundColor: '#F7F9FC'}}>
-        <div className="max-w-7xl mx-auto px-4 lg:px-6">
-          <div className="flex flex-col md:flex-row gap-3 sm:gap-4 items-center justify-between">
-            {/* Search: progressive-enhancement GET form. With JS the live
-                debounce handles navigation; without JS it submits to /products. */}
-            <form action="/products" method="get" onSubmit={(e) => e.preventDefault()} data-mcp-action="search" data-mcp-description="Product search form" className="relative flex-1 max-w-md w-full">
-              {selectedCategory !== "all" && (
-                <input type="hidden" name="category" value={selectedCategory} />
-              )}
-              <input
-                id="product-search" name="search" autoComplete="off" spellCheck={false}
-                aria-label="Search products" inputMode="search"
-                type="search"
-                placeholder="Search products…"
-                value={searchInput}
-                onChange={(e) => setSearchInput(e.target.value)}
-                className="w-full px-3.5 py-2 pr-10 sm:px-5 sm:py-2.5 lg:py-3 sm:pr-12 bg-white border rounded-lg text-sm focus-visible:ring-2 focus-visible:ring-[#B26A00] focus:border-transparent"
-                style={{borderColor: '#DCE3EE'}}
-              />
-              <svg aria-hidden="true" className="absolute right-3.5 sm:right-4 top-3 sm:top-3.5 w-4 h-4" style={{color: '#8695A5'}} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-              </svg>
-            </form>
-
-            {/* Sort */}
-            <div className="flex items-center gap-3 w-full md:w-auto">
-              <label htmlFor="product-sort" className="text-xs font-medium shrink-0" style={{color: '#4B5563'}}>Sort by:</label>
-              <select id="product-sort" name="sort"
-                value={sortBy}
-                onChange={(e) => handleFilterChange({ sort: e.target.value })}
-                className="flex-1 md:flex-none px-3 py-2 sm:px-4 sm:py-2.5 lg:py-3 bg-white border rounded-lg text-sm focus-visible:ring-2 focus-visible:ring-[#B26A00]"
-                style={{borderColor: '#DCE3EE'}}
+          <form
+            role="search"
+            action="/products"
+            method="get"
+            onSubmit={submitSearch}
+            data-mcp-action="search"
+            data-mcp-description="Product search form"
+            className="relative mt-6 max-w-2xl"
+          >
+            {selectedCategory !== "all" && (
+              <input type="hidden" name="category" value={selectedCategory} />
+            )}
+            <svg
+              aria-hidden="true"
+              className="w-5 h-5 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"
+              style={{ color: MUTED }}
+              fill="none" stroke="currentColor" viewBox="0 0 24 24"
+            >
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            <input
+              id="product-search"
+              name="search"
+              autoComplete="off"
+              spellCheck={false}
+              aria-label="Search products"
+              inputMode="search"
+              type="search"
+              placeholder="Search parts, brands or models"
+              value={searchInput}
+              onChange={(e) => setSearchInput(e.target.value)}
+              className="w-full min-h-12 pl-12 pr-12 py-3 bg-white border-2 rounded-xl text-[16px] focus-visible:ring-2 focus-visible:ring-[#B26A00] focus:border-transparent"
+              style={{ borderColor: LINE }}
+            />
+            {searchInput && (
+              <button
+                type="button"
+                onClick={clearSearch}
+                aria-label="Clear search"
+                className="step press absolute right-2.5 top-1/2 -translate-y-1/2 w-10 h-10 rounded-lg flex items-center justify-center"
+                style={{ color: MUTED }}
               >
-                <option value="latest">Latest</option>
-                <option value="price-low">Price: Low to High</option>
-                <option value="price-high">Price: High to Low</option>
-                <option value="name">Name: A to Z</option>
-              </select>
-            </div>
-          </div>
+                <svg aria-hidden="true" className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+            )}
+          </form>
         </div>
       </section>
 
-      {/* Category Pills (scrollable on mobile) */}
-      <section className="py-2.5 sm:py-4" style={{backgroundColor: '#ffffff', borderBottom: '1px solid #DCE3EE'}}>
-        <div className="max-w-7xl mx-auto px-4 lg:px-6">
-          <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1 -mx-4 px-4 lg:mx-0 lg:px-0">
-            {categories.map((cat) => (
-              <Link
-                key={cat.slug}
-                to={buildHref({ category: cat.slug })}
-                aria-pressed={selectedCategory === cat.slug}
-                className="step press shrink-0 px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors min-h-9 sm:min-h-11 flex items-center"
-                style={selectedCategory === cat.slug
-                  ? {backgroundColor: '#0E2647', color: '#ffffff'}
-                  : {backgroundColor: '#F7F9FC', color: '#4B5563', border: '1px solid #DCE3EE'}}
-              >
-                {cat.name}
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Products Grid */}
+      {/* Catalogue body */}
       <section className="section-y">
-        <div className="max-w-7xl mx-auto px-3 sm:px-4 lg:px-6">
-          {loading ? (
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-5" aria-busy="true" aria-label="Loading products">
-              {Array.from({ length: 8 }).map((_, i) => (
-                <div key={i} className="rounded-xl p-2.5 sm:p-4 bg-white" style={{ border: "1px solid #DCE3EE" }}>
-                  <div className="skeleton rounded-lg mb-3 aspect-square sm:aspect-auto" style={{ aspectRatio: "4 / 3" }} />
-                  <div className="skeleton h-3 w-14 rounded mb-2" />
-                  <div className="skeleton h-4 w-full rounded mb-2" />
-                  <div className="skeleton h-4 w-16 rounded" />
-                </div>
-              ))}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-[220px_minmax(0,1fr)] gap-6 lg:gap-10 items-start">
+          {/* Category rail */}
+          <aside className="lg:sticky lg:top-[150px] lg:self-start flex flex-col gap-4">
+            <nav aria-label="Filter by category" className="flex flex-col gap-2">
+              <h2 className="text-[14px] font-semibold" style={{ color: INK }}>Categories</h2>
+              <div className="flex lg:flex-col gap-2 overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 lg:overflow-visible pb-1 lg:pb-0">
+                {orderedCategories.map((cat) => {
+                  const active = selectedCategory === cat.slug;
+                  const label = cat.slug === "all" ? "All Products" : categoryLabel(cat.slug);
+                  return (
+                    <Link
+                      key={cat.slug}
+                      to={buildHref({ category: cat.slug })}
+                      aria-current={active ? "page" : undefined}
+                      className="step press shrink-0 inline-flex items-center gap-2.5 px-3.5 min-h-11 rounded-lg text-[14px] font-semibold lg:w-full transition-colors"
+                      style={active
+                        ? { backgroundColor: BLUE, color: "#ffffff", border: `1px solid ${BLUE}` }
+                        : { backgroundColor: "#ffffff", color: MUTED, border: `1px solid ${LINE}` }}
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="w-2 h-2 rounded-full shrink-0"
+                        style={{ backgroundColor: active ? GOLD : "#C7D0DC" }}
+                      />
+                      {label}
+                    </Link>
+                  );
+                })}
+              </div>
+            </nav>
+
+            <div className="hidden lg:flex flex-col gap-3 rounded-xl bg-white p-4" style={{ border: `1px solid ${LINE}` }}>
+              <p className="text-[14px] leading-[22px]" style={{ color: MUTED }}>
+                Can&rsquo;t find a part? We can check the stockroom for you.
+              </p>
+              <a
+                href={`tel:${STORE.phone}`}
+                onClick={() => track("call_click", { place: "catalogue_rail" })}
+                className="step press inline-flex items-center justify-center gap-2 px-3 min-h-10 rounded-lg text-[13px] font-semibold"
+                style={{ backgroundColor: BLUE, color: "#ffffff" }}
+              >
+                Call {STORE.phoneLabel}
+              </a>
+              <a
+                href={`https://wa.me/${STORE.whatsapp}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => track("whatsapp_click", { place: "catalogue_rail" })}
+                className="step press inline-flex items-center justify-center gap-2 px-3 min-h-10 rounded-lg text-[13px] font-semibold"
+                style={{ backgroundColor: WHATSAPP, color: "#ffffff" }}
+              >
+                WhatsApp us
+              </a>
             </div>
-          ) : products.length > 0 ? (
-            <>
-              <div data-reveal className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-5">
-                {products.map((product) => (
-                  <ProductCard
-                    key={product.id}
-                    product={product}
-                    onAddToCart={() => handleAddToCart(product)}
-                    isFavorite={favorites?.some(f => f.id === product.id)}
-                    onToggleFavorite={toggleFavorite}
-                  />
+          </aside>
+
+          {/* Results */}
+          <div className="min-w-0" aria-busy={loading}>
+            <h2 className="sr-only">{categoryTitle}</h2>
+
+            <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
+              <p className="text-[14px]" style={{ color: MUTED }} role="status" aria-live="polite">
+                {loading ? "Loading products…" : total === 0 ? "No products found" : `Showing ${rangeStart}–${rangeEnd} of ${total}`}
+              </p>
+              <div className="flex items-center gap-2">
+                {isSearch && (
+                  <span className="hidden sm:inline-flex items-center gap-1.5 px-3 min-h-9 rounded-full text-[13px] font-semibold" style={{ backgroundColor: "#FDF1DE", color: "#8A5300", border: "1px solid #F3DDB7" }}>
+                    “{searchTerm}”
+                  </span>
+                )}
+                {(isSearch || selectedCategory !== "all") && (
+                  <Link
+                    to={buildHref({ category: "all", search: "" })}
+                    className="text-[13px] font-semibold underline underline-offset-2 whitespace-nowrap"
+                    style={{ color: BLUE }}
+                  >
+                    Clear filters
+                  </Link>
+                )}
+                <label htmlFor="product-sort" className="sr-only">Sort products</label>
+                <select
+                  id="product-sort"
+                  name="sort"
+                  value={sortBy}
+                  onChange={(e) => handleFilterChange({ sort: e.target.value })}
+                  className="min-h-10 px-3 bg-white border rounded-lg text-[14px] focus-visible:ring-2 focus-visible:ring-[#B26A00]"
+                  style={{ borderColor: LINE, color: INK }}
+                >
+                  <option value="latest">Latest first</option>
+                  <option value="price-low">Price: Low to High</option>
+                  <option value="price-high">Price: High to Low</option>
+                  <option value="name">Name: A to Z</option>
+                </select>
+              </div>
+            </div>
+
+            {loading ? (
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-5" aria-hidden="true">
+                {Array.from({ length: 8 }).map((_, i) => (
+                  <div key={i} className="rounded-xl p-3 bg-white" style={{ border: `1px solid ${LINE}` }}>
+                    <div className="skeleton rounded-lg mb-3 aspect-square" />
+                    <div className="skeleton h-3 w-14 rounded mb-2" />
+                    <div className="skeleton h-4 w-full rounded mb-2" />
+                    <div className="skeleton h-4 w-16 rounded mb-4" />
+                    <div className="skeleton h-10 w-full rounded-lg" />
+                  </div>
                 ))}
               </div>
+            ) : products.length > 0 ? (
+              <>
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-5">
+                  {products.map((product) => (
+                    <ProductCard
+                      key={product.id}
+                      product={product}
+                      onAddToCart={() => handleAddToCart(product)}
+                      isFavorite={favorites?.some((f) => f.id === product.id)}
+                      onToggleFavorite={toggleFavorite}
+                    />
+                  ))}
+                </div>
 
-              {/* Pagination */}
-              {totalPages > 1 && (
-                <nav aria-label="Product pages" className="flex flex-wrap justify-center items-center gap-1.5 sm:gap-2 mt-6 pt-6 sm:mt-8 sm:pt-8" style={{borderTop: '1px solid #DCE3EE'}}>
-                  {page === 1 ? (
-                    <span aria-disabled="true" className="w-9 h-9 sm:w-11 sm:h-11 flex items-center justify-center text-xs sm:text-sm font-medium border rounded-lg opacity-30 cursor-not-allowed" style={{borderColor: '#DCE3EE'}}>
-                      <svg aria-hidden="true" className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-                      </svg>
-                    </span>
-                  ) : (
-                    <Link to={pageHref(page - 1)} aria-label="Previous page" onClick={scrollToTop} className="step press w-9 h-9 sm:w-11 sm:h-11 flex items-center justify-center text-xs sm:text-sm font-medium border rounded-lg hover:border-ink transition-colors" style={{borderColor: '#DCE3EE'}}>
-                      <svg aria-hidden="true" className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-                      </svg>
-                    </Link>
-                  )}
-                  {Array.from({ length: Math.min(5, totalPages) }, (_, i) => {
-                    let pageNum;
-                    if (totalPages <= 5) {
-                      pageNum = i + 1;
-                    } else if (page <= 3) {
-                      pageNum = i + 1;
-                    } else if (page >= totalPages - 2) {
-                      pageNum = totalPages - 4 + i;
-                    } else {
-                      pageNum = page - 2 + i;
-                    }
-                    const active = page === pageNum;
-                    return (
-                      <Link
-                        key={pageNum}
-                        to={pageHref(pageNum)}
-                        aria-label={`Page ${pageNum}`}
-                        aria-current={active ? "page" : undefined}
-                        onClick={scrollToTop}
-                        className="step press w-9 h-9 sm:w-11 sm:h-11 flex items-center justify-center text-sm font-medium rounded-lg"
-                        style={active
-                          ? {backgroundColor: '#0E2647', color: '#ffffff'}
-                          : {border: '1px solid #DCE3EE', color: '#4B5563'}}
-                      >
-                        {pageNum}
-                      </Link>
-                    );
-                  })}
-                  {page === totalPages ? (
-                    <span aria-disabled="true" className="w-9 h-9 sm:w-11 sm:h-11 flex items-center justify-center text-xs sm:text-sm font-medium border rounded-lg opacity-30 cursor-not-allowed" style={{borderColor: '#DCE3EE'}}>
-                      <svg aria-hidden="true" className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                      </svg>
-                    </span>
-                  ) : (
-                    <Link to={pageHref(page + 1)} aria-label="Next page" onClick={scrollToTop} className="step press w-9 h-9 sm:w-11 sm:h-11 flex items-center justify-center text-xs sm:text-sm font-medium border rounded-lg hover:border-ink transition-colors" style={{borderColor: '#DCE3EE'}}>
-                      <svg aria-hidden="true" className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                      </svg>
-                    </Link>
-                  )}
-                </nav>
-              )}
-
-              <p className="text-center text-xs mt-4" style={{color: '#4B5563'}}>
-                Page {page} of {totalPages}
-              </p>
-            </>
-          ) : (
-            <div className="text-center py-8">
-              <svg aria-hidden="true" className="w-16 h-16 mx-auto mb-4" style={{color: '#DCE3EE'}} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
-              </svg>
-              <p className="text-lg font-medium mb-2" style={{color: '#4B5563'}}>No products match your filters</p>
-                <p className="text-sm mb-5" style={{color: '#4B5563'}}>Try a different search or category.</p>
-              <button
-                onClick={() => handleFilterChange({ category: "all", search: "" })}
-                className="step press px-5 sm:px-6 py-2 sm:py-3 text-[13px] sm:text-sm font-semibold rounded-lg min-h-9 sm:min-h-11"
-                style={{backgroundColor: '#0E2647', color: '#ffffff'}}
-              >
-                Clear Filters
-              </button>
-            </div>
-          )}
+                {totalPages > 1 && (
+                  <nav aria-label="Product pages" className="flex flex-col items-center gap-3 mt-7 pt-6">
+                    <div className="flex flex-wrap justify-center items-center gap-2">
+                      {page === 1 ? (
+                        <span aria-disabled="true" aria-label="Previous page" className="w-11 h-11 flex items-center justify-center rounded-lg opacity-40 cursor-not-allowed" style={{ border: `1px solid ${LINE}`, backgroundColor: "#ffffff", color: MUTED }}>
+                          <svg aria-hidden="true" className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+                          </svg>
+                        </span>
+                      ) : (
+                        <Link to={pageHref(page - 1)} aria-label="Previous page" onClick={scrollToTop} className="step press w-11 h-11 flex items-center justify-center rounded-lg transition-colors" style={{ border: `1px solid ${LINE}`, backgroundColor: "#ffffff", color: INK }}>
+                          <svg aria-hidden="true" className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+                          </svg>
+                        </Link>
+                      )}
+                      {pageNumbers.map((pageNum) => {
+                        const active = page === pageNum;
+                        return (
+                          <Link
+                            key={pageNum}
+                            to={pageHref(pageNum)}
+                            aria-label={`Page ${pageNum}`}
+                            aria-current={active ? "page" : undefined}
+                            onClick={scrollToTop}
+                            className="step press w-11 h-11 flex items-center justify-center text-[14px] font-semibold rounded-lg"
+                            style={active
+                              ? { backgroundColor: BLUE, color: "#ffffff", border: `1px solid ${BLUE}` }
+                              : { border: `1px solid ${LINE}`, backgroundColor: "#ffffff", color: MUTED }}
+                          >
+                            {pageNum}
+                          </Link>
+                        );
+                      })}
+                      {page === totalPages ? (
+                        <span aria-disabled="true" aria-label="Next page" className="w-11 h-11 flex items-center justify-center rounded-lg opacity-40 cursor-not-allowed" style={{ border: `1px solid ${LINE}`, backgroundColor: "#ffffff", color: MUTED }}>
+                          <svg aria-hidden="true" className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                          </svg>
+                        </span>
+                      ) : (
+                        <Link to={pageHref(page + 1)} aria-label="Next page" onClick={scrollToTop} className="step press w-11 h-11 flex items-center justify-center rounded-lg transition-colors" style={{ border: `1px solid ${LINE}`, backgroundColor: "#ffffff", color: INK }}>
+                          <svg aria-hidden="true" className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                          </svg>
+                        </Link>
+                      )}
+                    </div>
+                    <p className="text-[13px]" style={{ color: MUTED }}>
+                      Page {page} of {totalPages}
+                    </p>
+                  </nav>
+                )}
+              </>
+            ) : (
+              <div className="rounded-xl bg-white max-w-lg mx-auto text-center px-6 py-10" style={{ border: `1px solid ${LINE}` }}>
+                <div className="w-14 h-14 rounded-full mx-auto mb-4 flex items-center justify-center" style={{ backgroundColor: WASH, color: MUTED, border: `1px solid ${LINE}` }}>
+                  <svg aria-hidden="true" className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                  </svg>
+                </div>
+                <h2 className="font-display text-[22px] font-semibold" style={{ color: INK }}>
+                  No products found
+                </h2>
+                <p className="text-[15px] leading-[24px] mt-2" style={{ color: MUTED }}>
+                  {isSearch
+                    ? `Nothing matches “${searchTerm}”${selectedCategory !== "all" ? ` in ${categoryLabel(selectedCategory)}` : ""}. Try a different word, or ask us on WhatsApp.`
+                    : "No products in this category yet. Try another category or browse all products."}
+                </p>
+                <div className="flex flex-col sm:flex-row items-center justify-center gap-2.5 mt-5">
+                  <Link
+                    to="/products"
+                    className="step press inline-flex items-center justify-center px-5 min-h-11 rounded-lg text-[14px] font-semibold"
+                    style={{ backgroundColor: BLUE, color: "#ffffff" }}
+                  >
+                    Browse all products
+                  </Link>
+                  <a
+                    href={`https://wa.me/${STORE.whatsapp}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="step press inline-flex items-center justify-center px-5 min-h-11 rounded-lg text-[14px] font-semibold"
+                    style={{ backgroundColor: WHATSAPP, color: "#ffffff" }}
+                  >
+                    Ask on WhatsApp
+                  </a>
+                </div>
+              </div>
+            )}
+          </div>
         </div>
       </section>
 
-      {/* Track B: unique category intro, answer-ready FAQs and internal hubs.
-          Only rendered on the clean, indexable category landing (no search,
-          page 1, default sort); faceted/paginated URLs are noindex+canonical. */}
+      {/* Category guide: intro, FAQs and internal hubs on clean category URLs only */}
       {showContent && content && (
-        <section className="py-8 lg:py-12" style={{ backgroundColor: '#ffffff', borderTop: '1px solid #DCE3EE' }}>
-          <div className="max-w-4xl mx-auto px-4 lg:px-6">
-            <h2 className="text-xl lg:text-2xl font-semibold mb-3" style={{ color: '#0E2647' }}>{content.heading}</h2>
-            <p className="text-sm lg:text-base leading-relaxed mb-4" style={{ color: '#4B5563' }}>{content.intro}</p>
+        <section className="section-y" style={{ backgroundColor: "#ffffff", borderTop: `1px solid ${LINE}` }}>
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 className="font-display text-[22px] sm:text-[26px] font-semibold mb-3" style={{ color: INK }}>
+              {content.heading}
+            </h2>
+            <p className="text-[15px] sm:text-[16px] leading-[26px] mb-4" style={{ color: MUTED }}>
+              {content.intro}
+            </p>
             {content.highlights?.length ? (
               <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-2 mb-6">
                 {content.highlights.map((h) => (
-                  <li key={h} className="flex gap-2 text-sm leading-relaxed" style={{ color: '#4B5563' }}>
-                    <span aria-hidden="true" style={{ color: '#0E2647' }}>•</span>
+                  <li key={h} className="flex gap-2.5 text-[15px] leading-[24px]" style={{ color: MUTED }}>
+                    <span aria-hidden="true" className="mt-[10px] w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: BLUE }} />
                     <span>{h}</span>
                   </li>
                 ))}
               </ul>
             ) : null}
             {content.faqs?.length ? (
-              <div className="space-y-3 mb-6">
-                <h3 className="text-lg font-semibold" style={{ color: '#0E2647' }}>Frequently asked questions</h3>
+              <div className="flex flex-col gap-3 mb-6">
+                <h3 className="font-display text-[18px] font-semibold" style={{ color: INK }}>
+                  Frequently asked questions
+                </h3>
                 {content.faqs.map((f) => (
-                  <details key={f.q} className="p-4 rounded-xl" style={{ backgroundColor: '#F7F9FC', border: '1px solid #DCE3EE' }}>
-                    <summary className="text-sm font-semibold cursor-pointer" style={{ color: '#0E2647' }}>{f.q}</summary>
-                    <p className="text-sm leading-relaxed mt-2" style={{ color: '#4B5563' }}>{f.a}</p>
+                  <details
+                    key={f.q}
+                    className="group rounded-xl p-4"
+                    style={{ backgroundColor: WASH, border: `1px solid ${LINE}` }}
+                  >
+                    <summary className="flex items-center justify-between gap-3 cursor-pointer list-none text-[15px] font-semibold" style={{ color: INK }}>
+                      {f.q}
+                      <svg aria-hidden="true" className="w-5 h-5 shrink-0 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                      </svg>
+                    </summary>
+                    <p className="text-[14px] leading-[22px] mt-2.5" style={{ color: MUTED }}>{f.a}</p>
                   </details>
                 ))}
               </div>
             ) : null}
             {content.related?.length ? (
-              <nav aria-label="Related categories" className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm pt-4" style={{ borderTop: '1px solid #EEF2F8' }}>
-                <span className="font-semibold" style={{ color: '#0E2647' }}>Related categories:</span>
-                {content.related.map((slug, i) => (
-                  <span key={slug} className="inline-flex items-center gap-2">
-                    {i > 0 && <span aria-hidden="true" style={{ color: '#8695A5' }}>·</span>}
-                    <Link to={`/products?category=${encodeURIComponent(slug)}`} className="font-medium hover:underline" style={{ color: '#0E2647' }}>
-                      {categoryLabel(slug)}
-                    </Link>
-                  </span>
+              <nav aria-label="Related categories" className="flex flex-wrap items-center gap-2 pt-4" style={{ borderTop: `1px solid ${LINE}` }}>
+                <span className="text-[14px] font-semibold mr-1" style={{ color: INK }}>
+                  Related categories:
+                </span>
+                {content.related.map((slug) => (
+                  <Link
+                    key={slug}
+                    to={`/products?category=${encodeURIComponent(slug)}`}
+                    className="step press inline-flex items-center px-3.5 min-h-9 rounded-full text-[13px] font-semibold"
+                    style={{ backgroundColor: WASH, color: BLUE, border: `1px solid ${LINE}` }}
+                  >
+                    {categoryLabel(slug)}
+                  </Link>
                 ))}
               </nav>
             ) : null}

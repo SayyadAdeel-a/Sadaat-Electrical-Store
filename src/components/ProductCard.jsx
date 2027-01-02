@@ -1,11 +1,18 @@
-import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { getOptimizedProductImage } from "../lib/images";
 import { priceLabel } from "../lib/format";
+import { categoryLabel } from "../lib/categoryContent";
+
+const BLUE = "#0E2647";
+const MUTED = "#4B5563";
+const LINE = "#DCE3EE";
+const WASH = "#F7F9FC";
+const LIGHT = "#EEF2F8";
+const DISCOUNT = "#DC2626";
+const LOW_STOCK = "#A35F00";
 
 export default function ProductCard({ product, onAddToCart, isFavorite, onToggleFavorite }) {
   const navigate = useNavigate();
-  const [selectedImage, setSelectedImage] = useState(product.mainImage);
   const variants = Array.isArray(product.variants) ? product.variants : [];
   const isFamily = variants.length > 1;
 
@@ -13,11 +20,7 @@ export default function ProductCard({ product, onAddToCart, isFavorite, onToggle
     ? variants.reduce((sum, v) => sum + Number(v.stock || 0), 0)
     : product.stock !== undefined && product.stock !== null ? Number(product.stock) : null;
   const isOutOfStock = stock === 0;
-  const stockTag = isOutOfStock
-    ? { label: "Out of Stock", key: "outofstock" }
-    : !isFamily && stock !== null && stock <= 5
-      ? { label: `Only ${stock} left`, key: "lowstock" }
-      : null;
+  const isLowStock = !isFamily && stock !== null && stock > 0 && stock <= 5;
 
   const prices = variants.map((v) => Number(v.price)).filter(Number.isFinite);
   const minPrice = prices.length ? Math.min(...prices) : Number(product.price);
@@ -26,109 +29,137 @@ export default function ProductCard({ product, onAddToCart, isFavorite, onToggle
     ? priceLabel(minPrice)
     : `${priceLabel(minPrice)} – ${priceLabel(maxPrice).replace("Rs. ", "")}`;
 
+  const handleAction = () => {
+    if (isOutOfStock) return;
+    if (isFamily) navigate(`/product/${product.slug}`);
+    else onAddToCart(product);
+  };
+
   return (
-    <div className="lift zoom group relative flex h-full flex-col rounded-xl bg-white p-2.5 sm:p-3" style={{border: '1px solid #DCE3EE'}}
->
-      {/* Image */}
-      <Link to={`/product/${product.slug}`} className="block relative aspect-square sm:aspect-[4/3] overflow-hidden mb-2 sm:mb-2 rounded-lg bg-brand-blue-light">
-        <img
-          src={getOptimizedProductImage(selectedImage, 400)}
-          alt={product.name}
-          loading="lazy" decoding="async" width={400} height={300}
-          className="w-full h-full object-cover"
-        />
-        {stockTag && (
+    <article
+      className="zoom bg-white rounded-xl p-3 sm:p-3.5 flex flex-col gap-2 h-full"
+      style={{ border: `1px solid ${LINE}` }}
+    >
+      <div className="relative">
+        <Link
+          to={`/product/${product.slug}`}
+          className="block w-full rounded-lg overflow-hidden p-2 aspect-square"
+          style={{ backgroundColor: WASH }}
+          aria-label={product.name}
+        >
+          <img
+            src={getOptimizedProductImage(product.mainImage, 400)}
+            alt={product.name}
+            loading="lazy"
+            decoding="async"
+            width="400"
+            height="300"
+            className="w-full h-full object-contain"
+          />
+        </Link>
+
+        {isOutOfStock && (
           <span
-            className="absolute top-1.5 left-1.5 sm:top-3 sm:left-3 px-1.5 py-0.5 sm:px-3 sm:py-1 text-[10px] sm:text-[11px] font-semibold rounded"
-            style={{ backgroundColor: stockTag.key === "outofstock" ? "#DC2626" : "#A35F00", color: "#ffffff" }}
+            className="absolute top-2 left-2 px-2.5 py-1 rounded-md text-[12px] font-semibold"
+            style={{ backgroundColor: DISCOUNT, color: "#ffffff" }}
           >
-            {stockTag.label}
+            Sold out
           </span>
         )}
+        {isLowStock && (
+          <span
+            className="absolute top-2 left-2 px-2.5 py-1 rounded-md text-[12px] font-semibold"
+            style={{ backgroundColor: "#FDF1DE", color: LOW_STOCK }}
+          >
+            Only {stock} left
+          </span>
+        )}
+
         {onToggleFavorite && (
-          <button type="button"
+          <button
+            type="button"
             aria-label={isFavorite ? `Remove ${product.name} from wishlist` : `Add ${product.name} to wishlist`}
             aria-pressed={Boolean(isFavorite)}
-            onClick={(e) => { e.preventDefault(); onToggleFavorite(product); }}
-            className="step press absolute top-1.5 right-1.5 sm:top-3 sm:right-3 w-8 h-8 sm:w-11 sm:h-11 flex items-center justify-center bg-white/90 hover:bg-white rounded-full transition-colors"
+            onClick={() => onToggleFavorite(product)}
+            className="step press absolute top-2 right-2 w-10 h-10 rounded-full flex items-center justify-center"
+            style={{
+              backgroundColor: "#ffffff",
+              border: `1px solid ${LINE}`,
+              color: isFavorite ? BLUE : MUTED,
+            }}
           >
-            <svg aria-hidden="true" className="w-3.5 h-3.5 sm:w-4 sm:h-4" viewBox="0 0 24 24" fill={isFavorite ? "currentColor" : "none"} stroke="currentColor" strokeWidth={2}>
-              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+            <svg
+              width="17"
+              height="17"
+              viewBox="0 0 24 24"
+              fill={isFavorite ? "currentColor" : "none"}
+              stroke="currentColor"
+              strokeWidth={1.7}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
             </svg>
           </button>
         )}
-      </Link>
+      </div>
 
-      {/* Thumbnails */}
-      {product.thumbnails && product.thumbnails.length > 0 && (
-        <div className="hidden sm:flex gap-1.5 mb-3">
-          {[product.mainImage, ...product.thumbnails]
-            .filter(Boolean)
-            .slice(0, 4)
-            .map((img, idx) => (
-              <button type="button"
-                key={idx}
-                aria-label={`View photo ${idx + 1} of ${product.name}`}
-                aria-pressed={selectedImage === img}
-                onMouseEnter={() => setSelectedImage(img)}
-                onClick={() => setSelectedImage(img)}
-                className={`step w-8 h-8 rounded overflow-hidden border transition-[border-color,opacity] ${
-                  selectedImage === img
-                    ? "border-ink"
-                    : "border-outline hover:border-ink"
-                }`}
-              >
-                <img src={getOptimizedProductImage(img, 80)} alt="" loading="lazy" decoding="async" width={80} height={80} className="w-full h-full object-cover" />
-              </button>
-            ))}
-        </div>
-      )}
-
-      {/* Info */}
-      <div className="flex items-start justify-between gap-2">
-        <div className="min-w-0">
-          <Link to={`/product/${product.slug}`}>
-            <h3 className="text-xs sm:text-[13px] font-medium leading-tight line-clamp-2 sm:truncate hover:underline">
-              {product.name}
-            </h3>
+      <div className="flex flex-col gap-1 flex-1">
+        {product.category && (
+          <span className="text-[12px] font-semibold" style={{ color: MUTED }}>
+            {categoryLabel(product.category)}
+          </span>
+        )}
+        <h3 className="font-display text-[15px] leading-tight line-clamp-2" style={{ color: BLUE, fontWeight: 600 }}>
+          <Link to={`/product/${product.slug}`} className="hover:underline">
+            {product.name}
           </Link>
-          <p className="text-xs sm:text-[13px] font-semibold tabular-nums">{priceText}</p>
-          {isFamily && (
-            <p className="text-[10px] sm:text-[11px]" style={{ color: "#8695A5" }}>
-              {variants.length} variations
-            </p>
-          )}
-        </div>
-        <button type="button"
-          aria-label={isOutOfStock
+        </h3>
+        <p className="font-display text-[17px] tabular-nums mt-0.5" style={{ color: BLUE, fontWeight: 600 }}>
+          {priceText}
+        </p>
+        {isFamily && (
+          <p className="text-[12px]" style={{ color: MUTED }}>
+            {variants.length} options
+          </p>
+        )}
+      </div>
+
+      <button
+        type="button"
+        onClick={handleAction}
+        disabled={isOutOfStock}
+        aria-label={
+          isOutOfStock
             ? `${product.name} is out of stock`
             : isFamily
               ? `Choose options for ${product.name}`
-              : `Add ${product.name} to cart`}
-          onClick={() => {
-            if (isOutOfStock) return;
-            if (isFamily) navigate(`/product/${product.slug}`);
-            else onAddToCart(product);
-          }}
-          disabled={isOutOfStock}
-          className={`step press shrink-0 w-9 h-9 sm:w-11 sm:h-11 flex items-center justify-center rounded-lg ${
-            isOutOfStock
-              ? "bg-brand-blue-light border border-outline text-subtle cursor-not-allowed"
-              : "border border-outline hover:bg-ink hover:text-white hover:border-ink"
-          }`}
-          title={isOutOfStock ? "Out of stock" : isFamily ? "Choose options" : "Add to cart"}
+              : `Add ${product.name} to cart`
+        }
+        className="step press w-full inline-flex items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-3 min-h-10 sm:min-h-11 rounded-lg text-[13px] sm:text-[14px] font-semibold whitespace-nowrap"
+        style={
+          isOutOfStock
+            ? { backgroundColor: LIGHT, color: "#8695A5", cursor: "not-allowed" }
+            : { backgroundColor: BLUE, color: "#ffffff" }
+        }
+      >
+        <svg
+          aria-hidden="true"
+          className="w-4 h-4 sm:w-[18px] sm:h-[18px] shrink-0"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
         >
-          {isFamily ? (
-            <svg aria-hidden="true" className="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 5l7 7-7 7" />
-            </svg>
-          ) : (
-            <svg aria-hidden="true" className="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 4v16m8-8H4" />
-            </svg>
-          )}
-        </button>
-      </div>
-    </div>
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth={1.8}
+            d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"
+          />
+        </svg>
+        {isOutOfStock ? "Sold out" : isFamily ? "Choose options" : "Add to cart"}
+      </button>
+    </article>
   );
 }

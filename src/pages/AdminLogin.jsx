@@ -99,7 +99,7 @@ export default function AdminLogin() {
 
           <form onSubmit={handleLogin} data-mcp-action="login" data-mcp-description="Admin login form" className="space-y-5">
             <div>
-              <label htmlFor="admin-email" className="block text-[12px] font-semibold mb-2" style={{ color: MUTED }}>Email address</label>
+              <label htmlFor="admin-email" className="block text-[13px] font-semibold mb-1.5" style={{ color: INK }}>Email address</label>
               <div className="relative">
                 <input
                   ref={emailRef} id="admin-email" name="email" autoComplete="username" spellCheck={false}
@@ -108,7 +108,7 @@ export default function AdminLogin() {
                   onChange={(e) => setEmail(e.target.value)}
                   className={inputClass}
                   style={inputStyle}
-                  placeholder="you@example.com�"
+                  placeholder="you@example.com"
                   required
                 />
                 <svg aria-hidden="true" className="absolute right-4 top-3.5 w-5 h-5 pointer-events-none" style={{ color: MUTED }} fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">
@@ -118,7 +118,7 @@ export default function AdminLogin() {
             </div>
 
             <div>
-              <label htmlFor="admin-password" className="block text-[12px] font-semibold mb-2" style={{ color: MUTED }}>Password</label>
+              <label htmlFor="admin-password" className="block text-[13px] font-semibold mb-1.5" style={{ color: INK }}>Password</label>
               <div className="relative">
                 <input
                   id="admin-password" name="password" autoComplete="current-password"
@@ -127,7 +127,7 @@ export default function AdminLogin() {
                   onChange={(e) => setPassword(e.target.value)}
                   className={inputClass}
                   style={inputStyle}
-                  placeholder="Enter your password�"
+                  placeholder="Enter your password"
                   required
                 />
                 <svg aria-hidden="true" className="absolute right-4 top-3.5 w-5 h-5 pointer-events-none" style={{ color: MUTED }} fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">
@@ -145,14 +145,14 @@ export default function AdminLogin() {
               {loading ? (
                 <>
                   <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                  Signing in�
+                  Signing in…
                 </>
               ) : (
                 <>
                   <svg aria-hidden="true" className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1" />
                   </svg>
-                  Sign In
+                  Sign in
                 </>
               )}
             </button>
